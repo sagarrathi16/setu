@@ -1,0 +1,371 @@
+================================================================================
+SCALER x WISPR FLOW HACKATHON ("INDIA RUNS ON VOICE")
+DETAILED COMPARISON: KHATAVOICE VS. DEALBOT & TOP-15 ADVERSARIAL WEAKNESS AUDIT
+================================================================================
+Generated: 2026-11-27
+Hackathon URL: https://hackos.scaler.com/wispr/
+Round 2 Deadline: 2026-11-30 23:59 IST (Single submission; live Round 2 FAQ states Round 1 is NOT scored and has no effect on your Round 2 score)
+Round 3 Finale: 2026-12-13 (Bengaluru, Scaler Campus — 24h in-person build + pitch)
+
+================================================================================
+SECTION 1: SCALER x WISPR FLOW HACKATHON OVERVIEW & LIVE ROUND 2 RULES
+================================================================================
+
+1. EVENT PURPOSE & ORGANIZERS
+- Title: "India Runs on Voice | A Scaler x Wispr Flow hackathon"
+- Organizers: Scaler (Amar Srivastava, CEO-Online & Group CPO; Bengaluru campus host)
+  and Wispr AI / Wispr Flow (Nimisha Mehta, India Head; Tanay Kothari & Sahaj Garg).
+- Participating Investors & Evaluators:
+  * Rahul Mathur (DeVC — Founder-turned-VC, ex-BimaPe/Verak; Round 2 Masterclass host)
+  * Together Fund (Strategic investor in Wispr's $280M Series B at $2B valuation)
+  * Nexus Venture Partners (Enterprise/Voice AI investor; Observe.AI backer)
+- Prize Pool (INR 30 Lakhs across Top 15 Teams):
+  * 1st Place: INR 7,00,000 + 12 months Wispr Flow Pro per member
+  * 2nd Place: INR 5,00,000 + 12 months Wispr Flow Pro per member
+  * 3rd Place: INR 3,00,000 + 12 months Wispr Flow Pro per member
+  * 4th-15th Place (12 teams): INR 1,25,000 per team + 12 months Wispr Flow Pro
+  * Additional Perks: Sponsored Singapore trip, Wispr & Scaler interview access,
+    and live Dec 13 Bengaluru pitch to Together Fund & Nexus Venture Partners.
+- Structure (Verified Live HackOS Dashboard FAQ, 2026-11-27):
+  * Round 1 (Unlock gate): Completing Round 1 unlocks Round 2. Live FAQ explicitly states:
+    "Round 1 is not scored and has no effect on your Round 2 score."
+  * Round 2 (100% of R2 Score): Working prototype build due Nov 30, 11:59 PM IST. No forced
+    common problem statement ("Build any idea that fits one of the five themes"); you may extend
+    your Round 1 idea or start a completely new one. Top 1,000 teams shortlist (announced Dec 2)
+    for the Dec 13 Bengaluru Finale.
+  * Round 3 (Finale, Dec 13): 24h on-campus build + live demo (teams may extend
+    their Round 2 prototype or start over).
+
+2. EXACT ROUND 2 EVALUATION RUBRIC (100% of Round 2 Score)
+- Voice-first experience: 30% (Main task done by speaking, ambient/zero-edit/action-first)
+- India relevance:         25% (Languages, Hinglish code-mixing, noise, real local workflow)
+- Working product:         25% (Starts reliably, real core flow end-to-end, non-stubbed)
+- Originality:             20% (Beyond ChatGPT/Whisper wrapper & homepage sample clones)
+- Screening Pipeline: AI pre-screens pain point, impact, and <=3 min demo video first;
+  human judges then evaluate the build against the rubric.
+
+3. MANDATORY ROUND 2 BUILD & SUBMISSION REQUIREMENTS (To Bake Into AGENTS.md)
+[1] Code on GitHub (Automated Boot Gate — "If your app does not start, build cannot move ahead"):
+    - Keep the GitHub repository PUBLIC so judges/runners can open and clone it.
+    - Add a root `docker-compose.yml` that starts the app with ONE command (`docker compose up`).
+    - Expose the app on a port in `docker-compose.yml` (e.g., `ports: - "3000:3000"`). Opening
+      that port in a browser MUST show the actual interactive application UI, NOT a default
+      API/server landing page.
+    - ZERO SECRET KEYS REQUIRED AT STARTUP: The app MUST start and display its main interactive
+      screen without any OpenAI, Gemini, Sarvam, Deepgram, or Wispr secret keys. If an optional
+      feature needs a key, show a graceful "key not set" notice while keeping core local flows working.
+    - Add a `.env.example` with placeholder values; the app MUST boot cleanly WITHOUT a `.env` file.
+    - Write >= 300 lines of original code during the hackathon window (no lightly modified templates).
+[2] Demo Video on YouTube:
+    - Public or Unlisted YouTube link, strictly 3 minutes (180 seconds) or less.
+    - Must show the real working product executing its core flow end-to-end.
+[3] Pitch Deck (PDF):
+    - "We read the words in your deck, not the pictures" -> keep key points as crisp selectable text!
+    - Must explicitly cover all 4 sections:
+      (a) Problem and solution: who has the problem and how your product solves it
+      (b) Who it is for: target users and realistic market size (TAM/SAM/ICP count)
+      (c) What it depends on: voice tools, AI models, external services, and fallback plan
+          if APIs get costly or stop working
+      (d) Launch plan: concrete distribution strategy to reach first users and grow
+[4] Live Link (Optional):
+    - Working public URL gives a small bonus; not having one never penalizes the submission.
+
+================================================================================
+SECTION 2: KHATAVOICE (PROJECT 101) — PROBLEMS SOLVED, STRENGTHS & TOP-15 CEILING
+================================================================================
+
+1. WHAT KHATAVOICE DOES & PROBLEMS IT SOLVES (Inspected in Project 101)
+- Target User: Neighborhood Indian kirana shopkeepers using 4GB RAM Android phones.
+- Core Problems Tackled:
+  1) Counter Friction at Rush Hour: Shopkeepers juggle weighing scales and cash while
+     logging customer credit (udhaar), repayments (jama), balance queries, and item bills.
+  2) Connectivity Dropouts in Shops: Cloud-only AI bots stall when mobile data drops.
+  3) Financial Accuracy & Hallucination Risk: Standard neural speech models misparse
+     Indian numerical idioms (e.g., neural INT8 mistaking "sava sau" [125] as 100) or
+     commit wrong rupees without confirmation.
+  4) Budget Hardware Limits: Many Indian shopkeepers carry low-RAM Android devices where
+     heavy 135M+ parameter on-device models (IndicBERT/DistilBERT) crash or stall.
+- Technical Solution Actually Built (`C:\Users\sagar\Projects\Project 101`):
+  * Stack: Flutter Android client (265 Dart files, 79 test files, v1.0.17+27 pilot APK)
+    + NestJS REST/Postgres backend (77 TS files, live health onRender) + Drift SQLite local store.
+  * Continuous Voice Billing Canvas + Catalogue & Packaging Unit Parser + Retail/Wholesale tiers.
+  * Hybrid NLU Safety & Benchmark: Built & quantized a 0.75M BiLSTM (`KhataVoice-JointIntentSlot-v1`,
+    0.76 MB ONNX INT8, 0.33 ms p50), benchmarked it against a deterministic Hindi/Marathi/Hinglish
+    grammar parser (93.75% intent accuracy, 0 financial hallucinations vs 10 on raw neural INT8),
+    and enforced a "Compound Financial Mutex" (integer-paise double-entry ledger, explicit user
+    review confirmation before commit, and zero false success until local disk write succeeds).
+
+2. WHY KHATAVOICE HITS A WALL IN ROUND 2 & YC TOP-15 JUDGING
+- Technical Round 2 Gate Risks (If Submitted As-Is):
+  1) NO root `docker-compose.yml` serving a web app UI on an exposed port (Project 101 is an
+     Android Flutter APK using `dart:io` + a backend API gateway returning JSON/health, not a
+     one-command browser UI). Automated grading would stop at "app does not start".
+  2) ZERO Wispr Flow integration right now (`git grep -i wispr` = 0 matches in Project 101).
+- YC / Top-15 Market & Originality Ceiling (Even If Docker-Wrapped):
+  1) Kiranatech VC Tarpit: Khatabook and OkCredit reached 8-10M+ MAUs giving kirana ledgers away
+     free and hit massive monetization walls (OkCredit accumulated >INR 400 Cr losses on ~INR 8.3 Cr
+     FY23 operating revenue; Khatabook >INR 100 Cr annual losses; micro-lending NPA traps). Finance-savvy
+     VC judges (Rahul Mathur at DeVC, Together Fund, Nexus VP) instinctively scrutinize kirana SaaS
+     willingness-to-pay. Pitching future B2B wholesale billing on slide 10 without active B2B workflow
+     in the product looks speculative.
+  2) Direct Existing Play Store Competitor: VoiceKhata (voicekhata.com) already ships Hindi/Hinglish
+     voice billing + WhatsApp reminders on Google Play (4.7 stars, 100k+ downloads).
+  3) Clone Congestion on Originality (20%): Scaler's own hackathon homepage literally displays
+     "kirana shopkeeper udhaar in Hindi" as the sample prompt, attracting dozens of superficial clones
+     and forcing KhataVoice to fight skepticism rather than delighting judges with fresh whitespace.
+  4) Counter Privacy Friction: Speaking customer debt totals ("Ramesh ka 750 rupaye baaki") aloud
+     over a shop counter speaker creates awkward privacy/dispute issues in busy stores.
+
+================================================================================
+SECTION 3: DEALBOT — PROBLEMS SOLVED, CORE SOLUTION & WHY IT FITS TOP 15
+================================================================================
+
+1. TARGET USER & HAIR-ON-FIRE PROBLEM (5M-8M Commission Agents; #1 Beachhead: 2M+ Property Brokers)
+- Who Has the Problem: India's urban rental & resale real estate brokers (beachhead; expandable later
+  to 3M+ loan/insurance DSAs and 500k+ used-car dealers).
+- Daily Pain Frequency (40-80x/day): Agents receive dozens of noisy, messy 20-second Hinglish WhatsApp
+  voice notes while driving scooters, climbing stairs, or standing on site visits (e.g., "Bhaiya
+  Koramangala mein 3BHK chahiye 45k nahi 52k max, family hai dog bhi hai, Saturday 4 baje visit").
+- Ugly Status Quo & Cost: Replying forces pulling over, scrubbing 15 chaotic WhatsApp groups for
+  matching flats, digging PDF photos, checking whether owners still have keys/availability, calling
+  about pet/bachelor/veg rules, checking calendar overlaps, and thumb-typing proposals (4-6 min/reply).
+  In Indian broking, a 15-minute late response means the buyer calls the next broker — losing an
+  INR 25,000 to INR 2,00,000 commission on a single deal.
+- Proven Budget / WTP: These agents ALREADY spend INR 3,000 to INR 25,000/month buying raw leads on
+  99acres, MagicBricks, NoBroker/Housing, Justdial, and Meta Ads.
+
+2. CORE SOLUTION LOOP ("VOICE-TO-DEAL-EXECUTION", NOT A CHATBOT)
+- Step 1 — Multi-Constraint Hinglish Extraction + Self-Correction: Single voice input parses
+  budget caps, self-corrections ("45k nahi 52k max"), locality phonetics ("Koramangla" -> "Koramangala"),
+  tenant rules (family/bachelor/pet-friendly), and requested visit timing in < 2.5s.
+- Step 2 — Private Inventory Matching + Staleness Hygiene: Queries the agent's local SQLite FTS5
+  inventory (populated from raw WhatsApp group dumps or CSVs + updated live via forwarded owner
+  notes like "Flat 402 rent ho gaya" + 14-day STALE_CHECK auto-flagging).
+- Step 3 — Calendar Conflict Check + Zero-Bypass Privacy Masking: Checks overlapping site visits on
+  Saturday 4 PM, prevents leaking exact unit numbers / owner phone numbers on buyer cards (stopping
+  "broker bypassing" where buyers cut out the agent), and prepares TWO outputs simultaneously:
+  a privacy-masked Buyer Shortlist Card (`wa.me` + PDF + `.ics`) and an Owner Keys-Confirm message.
+- Step 4 — Human Amber Guard (`AMBER_CONFIRM`): Budget stretch (>10% over cap), unverified pet/bachelor
+  clauses, 14-day `STALE_CHECK` listings, or calendar collisions stay locked in Amber until 1-tap review.
+- Step 5 — Wispr Flow Pro Desktop Deal Desk: Office PC runs Wispr Flow Pro + exported 1,000-term
+  Hyper-Local Dictionary (societies, localities, RERA terms) + Command Mode to turn rough owner
+  negotiation voice notes into polished bilingual proposals + Notetaker MCP discovery-call sync.
+- Unit Economics: No expensive INR 3-12/min outbound PSTN calling; short VAD-gated clips cost
+  ~INR 45/mo blended ASR/LLM COGS atop BYO Wispr Flow -> INR 799-1,499/mo SaaS (>92% gross margin).
+
+================================================================================
+SECTION 4: HEAD-TO-HEAD COMPARISON MATRIX (KHATAVOICE VS. DEALBOT)
+================================================================================
+
+Dimension                  | KhataVoice (Project 101)              | DealBot (Proposed Round 2 + Finale Build)
+---------------------------|---------------------------------------|-------------------------------------------
+Current Build Status       | 160 commits, Android APK v1.0.17,     | Specs/PRD locked; 0 lines of app code
+                           | NestJS API live, 79 test files        | built yet (~81h left in Round 2)
+Round 2 Docker Gate        | CURRENTLY FAILS (Android APK, no root | Built Docker-first (docker-compose.yml on
+(Public + Port + No Keys)  | docker-compose.yml web UI on port)    | :3000 with keyless full local engine)
+Wispr Flow Fit (`G2`)      | Currently 0% (no integration in code) | High (1,000-term Locality/RERA Dictionary,
+                           |                                       | Command Mode proposals, Notetaker MCP)
+Daily User Frequency       | 30-140x/day (kirana rush hour)        | 40-80x/day (inbound leads & site visits)
+Voice-First (`30%`)        | Continuous voice billing & mutex      | Compound multi-intent + self-correction ->
+                           | (strong on mobile counter)            | matching + conflict lock + dual cards
+India Relevance (`25%`)    | High (Hindi/Marathi, 4GB Android)     | High (Hinglish localities, WhatsApp groups,
+                           |                                       | broker-bypass privacy, scooter/traffic audio)
+Originality (`20%`)        | LOW/MEDIUM (VoiceKhata exists; matches| HIGH (Zero kirana clone overlap; solves
+                           | homepage kirana sample prompt)        | broker bypass, stale inventory & group chaos)
+Buyer Willingness-to-Pay   | VERY LOW (Khatabook/OkCredit history) | PROVEN HIGH (Already spend INR 3k-25k/mo
+(YC / VC Pitch Factor)     | High investor skepticism at Finale    | on 99acres/MagicBricks; 1 deal = INR 25k-2L)
+Dec 13 Finale Continuity   | Would require restarting DealBot in   | Extend same DealBot repo in 24h Finale ->
+(If targeting Top 15)      | just 24h on campus from zero          | strong continuity & depth advantage
+
+================================================================================
+SECTION 5: MULTI-PASS ADVERSARIAL WEAKNESS AUDIT OF DEALBOT (TO MAKE IT TOP 15)
+================================================================================
+
+Below are 12 real technical, product, UX, and VC weaknesses found across multiple
+adversarial audit passes on DealBot's current design — plus the exact fixes required
+before scaffolding and pitching:
+
+[PASS 1 — HARD ROUND 2 BUILD & GRADER FAILURES]
+
+WEAKNESS 1: Old Docs Explicitly Ban Docker ("Zero Docker Compose") — Instant Auto-Reject
+- Root Cause: Earlier pre-Nov-27 architecture specs said "Zero Docker Compose orchestration"
+  and separated backend (:8000) from Vite frontend (:5173).
+- Round 2 Reality: HackOS explicitly requires root `docker-compose.yml` opening the main app
+  UI on a mapped port (e.g. `3000:3000`): "If your app does not start, your build cannot move ahead."
+- Mandatory Fix: Ship ONE clean `docker-compose.yml` at repo root that builds & serves the
+  unified FastAPI + compiled React SPA directly on `http://localhost:3000` (with optional
+  dev hot-reload documented separately). Zero separate Postgres/Redis containers needed.
+
+WEAKNESS 2: Secret-Key Dependency Would Break Keyless Judge Boot
+- Root Cause: Round 2 rules mandate booting & showing the main screen WITHOUT `.env` and
+  WITHOUT any secret keys ("We do not add keys for you. If a feature needs one, it can show a
+  'key not set' message"). Relying only on a hidden `--offline-fallback` CLI flag fails judges.
+- Mandatory Fix: By default on boot with ZERO env vars, DealBot MUST run 100% functionally via:
+  (a) Real pre-seeded SQLite FTS5 property inventory (`500+` Bengaluru/Mumbai/Pune listings),
+  (b) Real deterministic Python Hinglish constraint parser + self-correction reducer + calendar
+      conflict engine + zero-bypass PDF/wa.me generator working on ANY typed or Wispr-dictated text,
+  (c) Pre-loaded realistic noisy Hinglish audio clips (.wav) playable through the full pipeline,
+  (d) Non-blocking status chip: "Live Cloud ASR / LLM keys not set — Deterministic Local Engine Active".
+  When `SARVAM_API_KEY` / `DEEPGRAM_API_KEY` / `GEMINI_API_KEY` ARE present, live mic ASR upgrades seamlessly.
+
+WEAKNESS 3: Pitch Deck PDF Readability & Missing API Cost/Failure Contingency
+- Root Cause: Judges explicitly state "We read the words in your deck, not the pictures" and demand
+  explicit answers on external dependencies ("what happens if they get costly or stop working").
+- Mandatory Fix: Author a clean text-first PDF (10-12 crisp slides, no text-baked-into-images)
+  with dedicated explicit fallback chains: Sarvam (`₹100` free) -> Deepgram (`$200` free) ->
+  Groq Whisper -> Always-available Deterministic Local Parser + FTS5; Desktop Wispr Pro -> Zero-install Web PTT.
+
+[PASS 2 — BRUTAL YC / INDIA REAL ESTATE VC ATTACKS (DeVC / Together / Nexus)]
+
+WEAKNESS 4: The "Day-1 Empty Inventory CSV" Cold-Start Lie
+- Attack: Brokers do NOT maintain clean 500-row spreadsheets on Excel! Their real inventory lives
+  inside messy WhatsApp broker groups ("3BHK Koramangala 52k keys owner 9845...") pasted daily.
+  Forcing CSV upload feels unrealistic to Indian VCs.
+- Mandatory Fix: Build **"Paste / Drop Messy WhatsApp Broker Group Dump"** right alongside CSV import!
+  Show a broker pasting 4 raw chaotic Hinglish WhatsApp group messages -> DealBot auto-parses,
+  extracts price/locality/deposit/rules/freshness into SQLite FTS5 live -> immediately matches queries
+  (AND handles voice updates like "Pinewood 3BHK rent ho gaya"). Keep CSV preset ONLY as bulk demo seed.
+
+WEAKNESS 5: Missing "Zero-Bypass Owner Privacy Masking" (Instant Red Flag for Indian Brokers)
+- Attack: Current inventory schema includes `owner_phone` & flat unit details. If a shortlist card
+  or PDF accidentally exposes building flat number or owner contact to a tenant before the site visit,
+  tenants bypass the broker directly — losing the broker INR 50,000!
+- Mandatory Fix: Build **Dual-View Privacy Enforcement**:
+  * Agent Deal Desk shows full private details (Owner Ramesh, Flat 402, keys, brokerage split).
+  * Generated Buyer Shortlist Card / PDF / `wa.me` automatically MASKS unit number & owner phone
+    (displaying Zone/Landmark, Ref ID `#DB-204`, specs, rent, verified availability). Highlighting this
+    in the demo proves genuine Bharat brokerage insight.
+
+WEAKNESS 6: Manual ".ogg Drag-and-Drop" Audio UX Sounds Clumsy on a Scooter
+- Attack: Telling judges "an agent riding a scooter drags `.ogg` files out of WhatsApp into a web page"
+  is a UX joke unless clearly framed.
+- Mandatory Fix: Design the UI explicitly around **2 realistic surfaces**:
+  (1) **"Forwarded Lead Queue / Web PTT"** simulating zero-install mobile/WhatsApp-forwarded messages
+      queued for 1-tap instant match while on the move (clearly showing Twilio/Meta WABA webhook
+      architecture in production without blocking on 48h Meta Business verification), and
+  (2) **Desktop Deal Desk** for evening group cleanup + client proposals via Wispr Flow Pro.
+
+WEAKNESS 7: "Isn't Voice Search Over Flats Just MagicBricks With a Microphone?"
+- Attack: Single-slot queries ("Koramangala 3BHK 50k") look like trivial voice search filters.
+- Mandatory Fix: Demo and optimize **4 simultaneous outputs from 1 messy 7-second utterance**:
+  "Rahul ko Koramangala mein 3BHK dikhana hai — 45 nahi 52k max, bachelor nahi family hai dog ke saath,
+  Saturday 4 baje visit lock kar do aur owner ko keys ke liye ping ready rakho."
+  -> (1) Self-correction extraction, (2) Multi-constraint FTS5 ranking, (3) Live calendar conflict warning
+  + suggested alternative slot, (4) Two synced privacy-masked `wa.me` dispatches (Buyer Shortlist + Owner
+  Key Check) behind `AMBER_CONFIRM`. That is multi-step workflow execution, not voice search.
+
+[PASS 3 — WISPR FLOW "DELETE TEST" & SPONSOR LOAD-BEARING AUDIT]
+
+WEAKNESS 8: Risk That Wispr Flow Looks Bolted-On Instead of Essential
+- Attack: If Sarvam/local parser handles road queries and Wispr only sits in an optional notes box,
+  Nimisha Mehta (Wispr) asks: "If we delete Wispr Flow, doesn't DealBot still work?"
+- Mandatory Fix: Make Wispr Flow visibly irreplaceable in the **Desktop Deal Desk**:
+  (1) **1,000-Term Micro-Market Dictionary Pack (`Export Wispr Pack`) + Snippets (`/visit`, `/shortlist`,
+      `/owner-terms`):** Build a crisp interactive **"Without Dictionary vs With Wispr Dictionary"**
+      proof card on screen showing generic ASR mangling Indian names (*"Prestige Shantiniketan"* ->
+      *"Prestige Shanti ne ke tan"*, *"E-Khata"*, *"11-month lock-in"*) vs accurate structured capture.
+  (2) **Command Mode Proposal Rewriter:** Highlight rough Hinglish owner constraints inside the
+      cursor-aware Deal Bar and transform them into polished bilingual client terms cleanly.
+  (3) **Wispr Notetaker MCP Shift/Call Sync:** Ingest discovery-call buyer criteria into live leads
+      (backed by real MCP client code + deterministic sample transcript preview when offline in Docker).
+  (4) Keep **Android UPI Safety Guard** visible (Wispr runs on Desktop Deal Desk; mobile uses Web PTT
+      so GPay/BHIM UPI never gets blocked by Android Accessibility).
+
+[PASS 4 — SCOPE DISCIPLINE, DETERMINISM & GRADING RELIABILITY]
+
+WEAKNESS 9: Multi-Vertical Horizontal Bloat ("Real Estate + Used Cars + Loan DSAs + Travel")
+- Attack: Shipping half-baked dropdowns for 4 unrelated industries in 72 hours violates both
+  HackOS ("One core flow that works end to end") and YC ("Do one narrow thing deeply").
+- Mandatory Fix: Make the working Round 2 prototype **100% obsessively deep on Real Estate Rental/Resale
+  Brokers** (deposit months, bachelor/family/pet/veg policies, brokerage %, co-broking split, key tracking,
+  visit conflicts). Mention Used Cars & Loan DSAs ONLY in the Pitch Deck's **Launch & Expansion Plan**!
+
+WEAKNESS 10: Arbitrary User Input Failure Without API Keys
+- Attack: If a judge skips preset buttons and types or dictates a brand-new query into the keyless
+  Docker container, fragile exact-string regexes fail and expose mocked UI illusions.
+- Mandatory Fix: Engineer a clean, unit-tested Python deterministic Hinglish/English parser handling
+  flexible word order, budget formats (`45k`, `50 hazar`, `1.2L`, `lakhs`), correction markers
+  (`nahi`, `wait`, `actually`, `make it`), BHK variants, rules (`pet`, `dog`, `bachelor`, `family`,
+  `veg`, `furnished`/`semi`/`unfurnished`), locality fuzzy spelling (`fts5` + phonetic + alias map),
+  and relative visit times (`Sat 4pm`, `kal 11am`, `tomorrow evening`) — validated across 25+ pytest cases.
+
+WEAKNESS 11: Headless Docker Asset & Browser Mic Traps
+- Attack: Frontend CDN downloads (`vad-web` ONNX / external fonts / scripts) can fail inside sandboxed
+  grading containers or incognito environments; unguarded `Web Speech API` breaks headless browsers.
+- Mandatory Fix: Never use `Web Speech API` (`SpeechRecognition`) or raw `.webm` streaming as primary paths.
+  Self-host all UI assets inside the Docker image, verify offline `docker compose up` with internet disabled
+  for static asset loading, and use standard `AudioWorkletNode` (16 kHz Int16 PCM) + text/sample audio parity.
+
+WEAKNESS 12: Round 1 Continuity Choice (`basis` Field) & Timeline Discipline
+- Action Check: Round 2's form explicitly asks `This build is: "An extension of my Round 1 idea" vs "A new idea"`.
+  Live HackOS Round 2 FAQ (checked 2026-11-27) confirms there is NO forced common problem statement,
+  you may "start a completely new one," and "Round 1 is not scored and has no effect on your Round 2
+  score." Pick `"A new idea"` honestly if Round 1 was not DealBot, under `"Livelihoods and small
+  business"`, and maintain clean atomic git commits across the 3-day build (>= 300 lines of code).
+
+================================================================================
+SECTION 6: FINAL VERDICT SUMMARY
+================================================================================
+- KhataVoice (`Project 101`) is genuinely impressive mobile engineering, NOT thrown together,
+  but faces structural Top-15 VC headwinds (Kiranatech monetization skepticism, VoiceKhata overlap,
+  homepage kirana clone crowding) AND lacks Round 2's Docker/web-UI + Wispr Flow requirements as-is.
+- Since your goal is **Top 15 + extending the winning product at the Dec 13 Bengaluru Finale**,
+  committing cleanly to **DealBot** right now (fixing all 12 weaknesses above from Day 1, especially
+  `docker-compose.yml` keyless boot on `:3000`, WhatsApp group paste ingestion, Zero-Bypass Privacy Masking,
+  and deep single-vertical Real Estate depth) gives you the highest probability of clearing Top 1,000
+  and seriously competing for the INR 30L Top-15 prizes.
+
+================================================================================
+SECTION 7: LIVE GROUND-REPORT MARKET RESEARCH (INDIA BROKERS 2025-2026)
+================================================================================
+
+1. HOW INDIAN BROKERS ACTUALLY OPERATE ON WHATSAPP GROUPS
+- Micro-Market Cadence (Whitefield, Koramangala, Thane, Gurgaon Sector 50, etc.):
+  * 9-11 AM Morning Broadcasts: Brokers flood groups with inventory tagged by source:
+    "Direct Owner", "Exclusive Mandate (1-2% fixed)", or "Open Market CP (Co-Broking)".
+    Orphan forward chains without clear mandate attribution get rejected/mistrusted.
+  * 11 AM-4 PM Requirement Matching: When a buyer calls/messages, brokers drop a requirement
+    template into broker groups BEFORE checking portals; competing brokers reply in DMs.
+  * 2-7 PM Site Visits: Coordinating keys, watchman/builder gate passes, and client slots.
+  * 8-10 PM Holds & Closings: Pushing status updates like "Token received for Unit 402" or
+    24-48h "Hold" expiries. Tools like KolossusAI exist on WhatsApp specifically because >7-14
+    day stale ghost listings flood every group.
+
+2. WHY 4B NETWORKS DIED & WHY BROKERS ABANDON CRMS
+- 4B Networks (Broker Network, ~INR 280+ Cr Info Edge write-off): Failed via cash-burn
+  subsidies forcing app downloads without organic daily utility or unit economics.
+- 5 Core Reasons Independent Brokers Reject Standard CRMs (Sell.do, Zoho, etc.):
+  (1) Poaching Paranoia: Brokers treat direct owner numbers & hot buyer leads as crown jewels
+      and distrust centralized aggregator marketplaces fearing platform/rival poaching.
+  (2) Field Mobility Tax: Agents ride bikes between site visits and will not type multi-screen
+      forms on laptops/phones; unused CRMs become "expensive digital decoration".
+  (3) Complex Multi-Month Deals: Family decision-makers, RERA, site-visit chaos, hold rules.
+  (4) Portal Resentment: Agents already pay INR 2k-10k+ packages on MagicBricks/99acres/Housing
+      but suffer duplicate cross-posted buyers and junk numbers, forcing speed-to-call races
+      measured by Cost-Per-Site-Visit (CPSV) rather than raw enquiries.
+  (5) Commission Cashflow Sensitivity: Solo brokers resist fixed SaaS fees in slow quarters;
+      2-15 agent Boutique Brokerages / Channel Partner (CP) Teams pay when ROI ties directly to
+      preventing lead leakage and closing site visits faster.
+
+3. REAL 2025-2026 PROPTECH AI VOICE COMPETITORS & DEALBOT'S DIFFERENTIATION
+- Existing Players Found:
+  * CallSathi.ai / Optivio360 / Augnix CRM / JS PropTech / Kraya AI: Focus mainly on automated
+    outbound AI voice bots (approx INR 4/min telephony) calling Meta/99acres/MagicBricks web
+    leads for larger builders & big CPs, or rigid Meta WhatsApp Business API team inboxes.
+  * KolossusAI: WhatsApp text monitoring for stale listings.
+- Unclaimed Gap DealBot Owns:
+  1) Anti-4B Private Ownership: Broker-owned SQLite/local workspace (zero centralized marketplace
+     poaching risk).
+  2) Unofficial WhatsApp Ban Safety: Never uses risky Baileys/unofficial WA Web scraping that
+     could get a broker's 10-year-old personal WhatsApp number banned; relies on Safe Group
+     Paste / Web PTT / Forwarded Audio Queue / `wa.me` deep-links / official Sandbox webhook.
+  3) Co-Broking 50:50 CP Lock & Zero-Bypass Privacy Guard: When matching a Co-Broker flat,
+     auto-drafts the Pre-Visit 50:50 CP Registration WhatsApp message ("Sharing client Mr. X,
+     co-broking agreed 50:50"); when showing a Direct Owner flat, auto-masks Flat # & Owner
+     Phone from the Buyer Shortlist Card.
+  4) Voice Status Mutations: Real "Token received -> CLOSED", "24h HOLD", and Mandate Tags
+     (`Direct Owner` vs `Co-Broker 50:50`) parsed straight from voice or WhatsApp paste.
+  5) Better Buyer Target (ICP Calibration): Launch Wedge targets active 2-10 agent Channel
+     Partner / Resale & Rental Boutique Desks (who already track CPSV and pay INR 999-2,499/mo),
+     with a free solo-broker tier powered by BYO Wispr Flow Pro on desktop.
+================================================================================
