@@ -101,3 +101,13 @@ def test_bundled_wav_fixtures_serve_valid_16khz_pcm(client: TestClient):
             assert wf.getframerate() == 16000
             assert wf.getnframes() > 16000
 
+
+def test_placeholder_env_keys_do_not_trigger_cloud_mode(client: TestClient, monkeypatch):
+    monkeypatch.setenv("SARVAM_API_KEY", "your_sarvam_api_key_here")
+    monkeypatch.setenv("DEEPGRAM_API_KEY", "your_deepgram_api_key_here")
+    monkeypatch.setenv("GROQ_API_KEY", "your_groq_api_key_here")
+    st = client.get("/api/status").json()
+    assert st["mode"] == "local_deterministic"
+    assert st["providers"]["sarvam"]["configured"] is False
+    assert st["badge_text"] == "Cloud ASR/LLM keys not set — Deterministic Local Engine Active"
+

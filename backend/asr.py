@@ -39,11 +39,18 @@ BUNDLED_WAV_FIXTURES: list[dict[str, Any]] = [
 ]
 
 
+def _read_active_key(env_name: str) -> str:
+    val = (os.getenv(env_name) or "").strip()
+    if not val or val.lower().startswith("your_") or "placeholder" in val.lower():
+        return ""
+    return val
+
+
 def get_runtime_asr_status() -> dict[str, Any]:
     """Inspect optional cloud API keys cleanly; never crash or block when absent."""
-    sarvam_set = bool((os.getenv("SARVAM_API_KEY") or "").strip())
-    deepgram_set = bool((os.getenv("DEEPGRAM_API_KEY") or "").strip())
-    groq_set = bool((os.getenv("GROQ_API_KEY") or "").strip())
+    sarvam_set = bool(_read_active_key("SARVAM_API_KEY"))
+    deepgram_set = bool(_read_active_key("DEEPGRAM_API_KEY"))
+    groq_set = bool(_read_active_key("GROQ_API_KEY"))
 
     any_cloud = sarvam_set or deepgram_set or groq_set
     mode = "cloud_assisted" if any_cloud else "local_deterministic"
@@ -119,7 +126,7 @@ async def transcribe_audio_bytes(
 
 
 async def _try_cloud_asr_chain(audio_bytes: bytes, filename: str) -> dict[str, Any] | None:
-    sarvam_key = (os.getenv("SARVAM_API_KEY") or "").strip()
+    sarvam_key = _read_active_key("SARVAM_API_KEY")
     if sarvam_key:
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
@@ -143,7 +150,7 @@ async def _try_cloud_asr_chain(audio_bytes: bytes, filename: str) -> dict[str, A
         except Exception:
             pass
 
-    deepgram_key = (os.getenv("DEEPGRAM_API_KEY") or "").strip()
+    deepgram_key = _read_active_key("DEEPGRAM_API_KEY")
     if deepgram_key:
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
@@ -175,7 +182,7 @@ async def _try_cloud_asr_chain(audio_bytes: bytes, filename: str) -> dict[str, A
         except Exception:
             pass
 
-    groq_key = (os.getenv("GROQ_API_KEY") or "").strip()
+    groq_key = _read_active_key("GROQ_API_KEY")
     if groq_key:
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
