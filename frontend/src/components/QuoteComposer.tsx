@@ -15,14 +15,22 @@ interface QuoteComposerProps {
   onRunRateCommand: () => void;
   fixtures: WavFixture[];
   onPlayAndParseFixture: (fixture: WavFixture) => void;
-  onLiveMicAudio: (wavBlob: Blob) => void;
+  onLiveMicAudio: (wavBlob: Blob, provider?: 'auto' | 'sarvam' | 'groq' | 'deepgram') => void;
   micNotice: string | null;
+  activeProviderKey?: string | null;
+  configuredProviders?: ReadonlyArray<'sarvam' | 'groq' | 'deepgram'>;
 }
 
 const SHORT_CLIP_LABELS: Record<string, string> = {
   rfq_ss304_bhiwandi: 'SS 304 · 800m',
   rfq_copper_stale_margin: 'Copper Cable',
   rfq_flanges_moq_margin: 'Pipe + Flange',
+};
+
+const RETRY_LABELS: Record<'sarvam' | 'groq' | 'deepgram', string> = {
+  sarvam: 'Try Sarvam',
+  groq: 'Try Whisper',
+  deepgram: 'Try Deepgram',
 };
 
 export function QuoteComposer({
@@ -39,11 +47,17 @@ export function QuoteComposer({
   onPlayAndParseFixture,
   onLiveMicAudio,
   micNotice,
+  activeProviderKey = null,
+  configuredProviders = [],
 }: QuoteComposerProps) {
   const [micCap, setMicCap] = useState(() => canRecordLiveAudio());
   const [isRecording, setIsRecording] = useState(false);
+  const [micLevel, setMicLevel] = useState(0);
+  const [localMicWarning, setLocalMicWarning] = useState<string | null>(null);
   const [activeWavUrl, setActiveWavUrl] = useState<string | null>(null);
   const recorderRef = useRef<ActiveRecorder | null>(null);
+  const recordedBlobRef = useRef<Blob | null>(null);
+  const recordedObjectUrlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -52,29 +66,52 @@ export function QuoteComposer({
       if (recorderRef.current) {
         void recorderRef.current.cancel();
       }
+      if (recordedObjectUrlRef.current) {
+        URL.revokeObjectURL(recordedObjectUrlRef.current);
+      }
     };
   }, []);
 
   const handleMicToggle = async () => {
     if (isRecording && recorderRef.current) {
       setIsRecording(false);
+      setMicLevel(0);
       const recorder = recorderRef.current;
       recorderRef.current = null;
-      const wavBlob = await recorder.stop();
-      onLiveMicAudio(wavBlob);
+      const result = await recorder.stop();
+      if (recordedObjectUrlRef.current) {
+        URL.revokeObjectURL(recordedObjectUrlRef.current);
+      }
+      const nextUrl = URL.createObjectURL(result.wavBlob);
+      recordedObjectUrlRef.current = nextUrl;
+      recordedBlobRef.current = result.wavBlob;
+      setActiveWavUrl(nextUrl);
+
+      if (result.durationMs < 350 || result.isLikelySilent) {
+        setLocalMicWarning('No clear voice detected — check your microphone input and speak closer.');
+        return;
+      }
+      setLocalMicWarning(null);
+      onLiveMicAudio(result.wavBlob, 'auto');
       return;
     }
     try {
-      const rec = await startLiveMicRecorder();
+      setLocalMicWarning(null);
+      const rec = await startLiveMicRecorder({
+        onLevel: (lvl) => setMicLevel(lvl),
+      });
       recorderRef.current = rec;
       setIsRecording(true);
     } catch {
       setIsRecording(false);
+      setMicLevel(0);
       setMicCap({ supported: false, reason: 'Mic denied — type text or play a sample clip.' });
     }
   };
 
   const handleSampleTrigger = (fix: WavFixture) => {
+    recordedBlobRef.current = null;
+    setLocalMicWarning(null);
     const url = `/api/fixtures/${fix.filename}`;
     setActiveWavUrl(url);
     if (audioRef.current) {
@@ -84,6 +121,11 @@ export function QuoteComposer({
     }
     onPlayAndParseFixture(fix);
   };
+
+  const retryProviders =
+    !localMicWarning && recordedBlobRef.current
+      ? configuredProviders.filter((p) => p !== activeProviderKey)
+      : [];
 
   return (
     <section className="hero-surface" aria-labelledby="composer-heading">
@@ -138,7 +180,7 @@ export function QuoteComposer({
         }}
         placeholder={
           mode === 'rfq'
-            ? 'Paste WhatsApp buyer message or speak with Wispr Flow...'
+            ? 'Click here to dictate via Wispr Flow, tap Speak, or paste WhatsApp RFQ...'
             : 'Example: copper cable cost 805 kar do'
         }
       />
@@ -167,14 +209,28 @@ export function QuoteComposer({
         )}
 
         {micCap.supported ? (
-          <button
-            type="button"
-            className={`btn ${isRecording ? 'btn-recording' : 'btn-tonal'}`}
-            onClick={handleMicToggle}
-          >
-            {isRecording ? <Square size={14} /> : <Mic size={15} />}
-            <span>{isRecording ? 'Stop' : 'Speak'}</span>
-          </button>
+          <>
+            <button
+              type="button"
+              className={`btn ${isRecording ? 'btn-recording' : 'btn-tonal'}`}
+              onClick={handleMicToggle}
+            >
+              {isRecording ? <Square size={14} /> : <Mic size={15} />}
+              <span>{isRecording ? 'Stop' : 'Speak'}</span>
+            </button>
+            {isRecording && (
+              <span className="mic-live-meter" role="status" aria-label="Listening to microphone">
+                <span className="mic-live-dot" />
+                <span>Listening</span>
+                <span className="mic-level-track" aria-hidden="true">
+                  <span
+                    className="mic-level-fill"
+                    style={{ width: `${Math.max(14, Math.round(micLevel * 100))}%` }}
+                  />
+                </span>
+              </span>
+            )}
+          </>
         ) : (
           <button type="button" className="btn btn-outline" disabled aria-disabled="true" title={micCap.reason}>
             <MicOff size={14} />
@@ -203,10 +259,29 @@ export function QuoteComposer({
         </div>
       )}
 
-      {(!micCap.supported || micNotice) && (
+      {(!micCap.supported || localMicWarning || micNotice) && (
         <div className="mic-fallback-note" role="status">
           <Volume2 size={14} style={{ flexShrink: 0 }} />
-          <span>{micNotice || micCap.reason}</span>
+          <span style={{ flex: 1 }}>{localMicWarning || micNotice || micCap.reason}</span>
+          {retryProviders.length > 0 && (
+            <span className="mic-retry-row">
+              {retryProviders.map((prov) => (
+                <button
+                  key={prov}
+                  type="button"
+                  className="mic-retry-pill"
+                  disabled={isBusy}
+                  onClick={() => {
+                    if (recordedBlobRef.current) {
+                      onLiveMicAudio(recordedBlobRef.current, prov);
+                    }
+                  }}
+                >
+                  {RETRY_LABELS[prov]}
+                </button>
+              ))}
+            </span>
+          )}
         </div>
       )}
 

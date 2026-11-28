@@ -411,8 +411,68 @@ body {
   font-size: 13px;
   color: var(--md-on-surface-variant);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.mic-live-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--md-shape-pill);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mic-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--md-error);
+}
+
+.mic-level-track {
+  width: 54px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.mic-level-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--md-secondary);
+  transition: width 70ms linear;
+}
+
+.mic-retry-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mic-retry-pill {
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-pill);
+  cursor: pointer;
+}
+
+.mic-retry-pill:hover:not(:disabled) {
+  background: var(--md-surface-high);
 }
 
 /* ---------- Consumer Guard Banner & Safe Profit Strip ---------- */

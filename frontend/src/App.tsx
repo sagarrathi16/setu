@@ -26,6 +26,12 @@ import type {
 const INITIAL_SAMPLE =
   'SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive';
 
+const PROVIDER_DISPLAY_NAMES: Record<string, string> = {
+  sarvam_saaras_v4: 'Sarvam Hindi+English',
+  groq_whisper_large_v3_turbo: 'Whisper (Groq)',
+  deepgram_nova_3: 'Deepgram Nova-3',
+};
+
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>('light');
   const [activeTab, setActiveTab] = useState<DeskTab>('quote');
@@ -39,6 +45,7 @@ export function App() {
   const [dispatchedData, setDispatchedData] = useState<DispatchQuoteResponse | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [micNotice, setMicNotice] = useState<string | null>(null);
+  const [activeProviderKey, setActiveProviderKey] = useState<string | null>(null);
   const [bannerMsg, setBannerMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -110,6 +117,7 @@ export function App() {
   const handlePlayAndParseFixture = async (fix: WavFixture) => {
     setIsBusy(true);
     setMicNotice(null);
+    setActiveProviderKey(null);
     setBannerMsg(null);
     try {
       const asr = await transcribeFixtureOrAudio({ fixtureId: fix.id });
@@ -124,16 +132,28 @@ export function App() {
     }
   };
 
-  const handleLiveMicAudio = async (wavBlob: Blob) => {
+  const handleLiveMicAudio = async (
+    wavBlob: Blob,
+    provider: 'auto' | 'sarvam' | 'groq' | 'deepgram' = 'auto',
+  ) => {
     setIsBusy(true);
     setBannerMsg(null);
     try {
-      const asr = await transcribeFixtureOrAudio({ wavBlob, filename: 'live_mic.wav' });
+      const asr = await transcribeFixtureOrAudio({ wavBlob, filename: 'live_mic.wav', provider });
       if (asr.ok && asr.transcript) {
+        const prettyProvider = PROVIDER_DISPLAY_NAMES[asr.provider_used] || asr.provider_used;
         setRawText(asr.transcript);
-        setMicNotice(`Transcribed via ${asr.provider_used}`);
-        await handleEvaluate(asr.transcript, 'live_mic');
+        setActiveProviderKey(asr.provider_key || null);
+        setMicNotice(
+          asr.rescued_by_fallback
+            ? `Heard via ${prettyProvider} (auto-rescued)`
+            : `Heard via ${prettyProvider}`,
+        );
+        if (composerMode === 'rfq') {
+          await handleEvaluate(asr.transcript, 'live_mic');
+        }
       } else {
+        setActiveProviderKey(null);
         setMicNotice(asr.notice || 'Cloud ASR key not set — paste text or use bundled WAV clips.');
       }
     } catch (err) {
@@ -142,6 +162,10 @@ export function App() {
       setIsBusy(false);
     }
   };
+
+  const configuredProviders = (['sarvam', 'groq', 'deepgram'] as const).filter(
+    (k) => status?.providers?.[k]?.configured,
+  );
 
   const handleQuickFixRate = async (skuId: number, newCost: number) => {
     setIsBusy(true);
@@ -243,6 +267,8 @@ export function App() {
               onPlayAndParseFixture={handlePlayAndParseFixture}
               onLiveMicAudio={handleLiveMicAudio}
               micNotice={micNotice}
+              activeProviderKey={activeProviderKey}
+              configuredProviders={configuredProviders}
             />
 
             <DeskPrivatePanel

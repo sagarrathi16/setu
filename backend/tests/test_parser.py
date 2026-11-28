@@ -115,3 +115,24 @@ def test_parser_performance_under_40ms(isolated_db: Path):
         parse_rfq_text("SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive", db_path=isolated_db)
     avg_ms = ((time.perf_counter() - t0) / 10.0) * 1000.0
     assert avg_ms < 40.0, f"Parser averaged {avg_ms:.2f}ms > 40ms NFR-002 cap"
+
+
+def test_codemix_spoken_number_words_and_devanagari(isolated_db: Path):
+    res = parse_rfq_text(
+        "SS 304 pipe 1 inch schedule 40, 100 and 20 meter + four pieces SS 304 two inch flange Chakan, 15% discount de do",
+        db_path=isolated_db,
+    )
+    assert res.buyer_city == "Chakan"
+    assert len(res.clauses) == 2
+    assert "PIPE-SS304-ERW-25NB-SCH40" in res.clauses[0].sku["sku_code"]
+    assert res.clauses[0].requested_qty == pytest.approx(120.0)
+    assert res.clauses[0].requested_unit == "meter"
+    assert "FIT-SS304-SOF-50NB" in res.clauses[1].sku["sku_code"]
+    assert res.clauses[1].requested_qty == pytest.approx(4.0)
+
+    dev = parse_rfq_text("ढाई टन SS 304 3 इंच Sch 40 पाइप मनसीरो भेजो", db_path=isolated_db)
+    assert dev.buyer_city == "Manesar"
+    assert len(dev.clauses) == 1
+    assert "PIPE-SS304-ERW-80NB-SCH40" in dev.clauses[0].sku["sku_code"]
+    assert dev.clauses[0].requested_qty == pytest.approx(2.5)
+    assert dev.clauses[0].requested_unit == "ton"

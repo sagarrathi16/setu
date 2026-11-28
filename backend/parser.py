@@ -10,7 +10,7 @@ from typing import Any
 from backend.db import get_all_hubs, get_all_skus
 
 
-CORRECTION_MARKERS = r"(?:nahi|nahin|nhi|not|no|cancel|sorry|actually|instead of|replace with|make it|change to)"
+CORRECTION_MARKERS = r"(?:nahi|nahin|nhi|nhe|nahe|nahee|not|no|cancel|sorry|actually|instead of|replace with|make it|change to)"
 
 HINDI_NUM_WORDS: dict[str, float] = {
     "ek": 1.0,
@@ -126,11 +126,20 @@ DEVANAGARI_AND_ASR_MAP: tuple[tuple[str, str], ...] = (
     ("नहीं", " nahi "),
     ("ढाई", " 2.5 "),
     ("डेढ़", " 1.5 "),
+    ("सवा", " 1.25 "),
+    ("पौने", " 0.75 "),
     ("हजार", " hazar "),
     ("लाख", " lakh "),
     ("टन", " ton "),
     ("मीटर", " meter "),
     ("पाइप", " pipe "),
+    ("इंच", " inch "),
+    ("फ्लैंज", " flange "),
+    ("फ्लेंज", " flange "),
+    ("केबल", " cable "),
+    ("कॉपर", " copper "),
+    ("चाहिए", " chahiye "),
+    ("भेजो", " bhejo "),
     ("मनसीरो", " Manesar "),
     ("मानेसर", " Manesar "),
     ("मानसर", " Manesar "),
@@ -139,6 +148,25 @@ DEVANAGARI_AND_ASR_MAP: tuple[tuple[str, str], ...] = (
     ("चाकन", " Chakan "),
     ("पीन्या", " Peenya "),
 )
+
+ENGLISH_NUM_WORDS: dict[str, int] = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "twelve": 12,
+    "fifteen": 15,
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+}
 
 
 def _normalize_indian_numbers(text: str) -> str:
@@ -151,6 +179,23 @@ def _normalize_indian_numbers(text: str) -> str:
 
     # Rescue common English ASR collision for Hinglish 'dhai ton' ("Triton" / "tri-ton")
     s = re.sub(r"\b(?:tri[\s-]*ton)\b", "2.5 ton", s, flags=re.IGNORECASE)
+
+    # Recombine split hundreds from ASR ("100 and 20 meter" -> "120 meter", avoiding clause splits on "and")
+    s = re.sub(
+        r"\b([1-9])00\s+and\s+([1-9]\d?)\b",
+        lambda m: str(int(m.group(1)) * 100 + int(m.group(2))),
+        s,
+        flags=re.IGNORECASE,
+    )
+
+    # Convert spoken English number words directly preceding units/dimensions ("four pieces", "two inch")
+    eng_num_pat = "|".join(ENGLISH_NUM_WORDS.keys())
+    s = re.sub(
+        rf"\b({eng_num_pat})\s+(inch|inches|in|nb|meter|meters|metre|metres|mtr|ton|tons|kg|kgs|pc|pcs|piece|pieces|coil|coils|core|ply)\b",
+        lambda m: f"{ENGLISH_NUM_WORDS[m.group(1).lower()]} {m.group(2)}",
+        s,
+        flags=re.IGNORECASE,
+    )
 
     # Expand standalone 'do/teen/dedh hazar' etc.
     def _word_mult(m: re.Match[str]) -> str:

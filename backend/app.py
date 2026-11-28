@@ -191,6 +191,7 @@ def create_app() -> FastAPI:
     async def api_asr_transcribe(
         file: UploadFile | None = File(default=None),
         fixture_id: str | None = Form(default=None),
+        provider: str = Form(default="auto"),
     ) -> dict[str, Any]:
         audio_bytes = b""
         fname = "mic.wav"
@@ -205,7 +206,12 @@ def create_app() -> FastAPI:
                         audio_bytes = fpath.read_bytes()
                         fname = fix["filename"]
                     break
-        return await transcribe_audio_bytes(audio_bytes=audio_bytes, filename=fname, fixture_id=fixture_id)
+        return await transcribe_audio_bytes(
+            audio_bytes=audio_bytes,
+            filename=fname,
+            fixture_id=fixture_id,
+            preferred_provider=provider,
+        )
 
     # Self-hosted React SPA mount (active when built frontend/dist exists)
     assets_dir = STATIC_DIST_DIR / "assets"

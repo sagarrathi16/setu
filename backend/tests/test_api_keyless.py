@@ -119,3 +119,52 @@ def test_placeholder_env_keys_do_not_trigger_cloud_mode(client: TestClient, monk
     assert st["providers"]["sarvam"]["configured"] is False
     assert st["badge_text"] == "Cloud ASR/LLM keys not set — Deterministic Local Engine Active"
 
+
+def test_asr_keyterms_limits_and_hallucination_rescue():
+    from backend.asr import (
+        SARVAM_B2B_KEYTERMS,
+        looks_like_asr_hallucination,
+        rescue_asr_transcript,
+    )
+
+    assert len(SARVAM_B2B_KEYTERMS) <= 50
+    assert all(len(t) <= 64 for t in SARVAM_B2B_KEYTERMS)
+
+    # Detect number-spam gibberish when no industrial anchor exists
+    assert looks_like_asr_hallucination("Dhai double six teen chhah chaar teen paanch chhiyasi ek chaalis point paanch.") is True
+    assert looks_like_asr_hallucination("SS 304 pipe 3 inch Sch 40 Manesar bhejo") is False
+
+    rescued = rescue_asr_transcript("Triton double s 304 pipe chahi 500 Nhe 100 and 20 meter 25 Square MM Vivandi, 15% discount to do")
+    assert "dhai ton" in rescued
+    assert "SS 304" in rescued
+    assert "chahiye" in rescued
+    assert "500 nahi 120 meter" in rescued
+    assert "sqmm" in rescued
+    assert "Bhiwandi" in rescued
+    assert "discount de do" in rescued
+
+
+def test_cloud_asr_chain_auto_rescues_sarvam_hallucination(monkeypatch):
+    import asyncio
+    from backend import asr
+
+    monkeypatch.setenv("SARVAM_API_KEY", "fake_sarvam")
+    monkeypatch.setenv("GROQ_API_KEY", "fake_groq")
+    monkeypatch.delenv("DEEPGRAM_API_KEY", raising=False)
+
+    async def fake_sarvam(_client, _key, _bytes, _fn):
+        return "Dhai double six teen chhah chaar teen paanch chhiyasi."
+
+    async def fake_groq(_client, _key, _bytes, _fn):
+        return "dhai ton SS 304 3 inch Sch 40 pipe Manesar bhejo"
+
+    monkeypatch.setattr(asr, "_call_sarvam_stt", fake_sarvam)
+    monkeypatch.setattr(asr, "_call_groq_stt", fake_groq)
+
+    out = asyncio.run(asr.transcribe_audio_bytes(b"RIFF0000WAVE", filename="mic.wav", preferred_provider="auto"))
+    assert out["ok"] is True
+    assert out["provider_used"] == "groq_whisper_large_v3_turbo"
+    assert out["rescued_by_fallback"] is True
+    assert "SS 304" in out["transcript"]
+
+

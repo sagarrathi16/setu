@@ -3,6 +3,7 @@ import {
   canRecordLiveAudio,
   downsampleFloat32ToInt16PCM,
   encodeWavPcm16,
+  prepareFloat32ForSpeech,
 } from '../audio/capture';
 
 describe('AudioWorklet Safety & 16 kHz Downsampler', () => {
@@ -41,5 +42,21 @@ describe('AudioWorklet Safety & 16 kHz Downsampler', () => {
     const wav = encodeWavPcm16(pcm, 16000);
     expect(wav.type).toBe('audio/wav');
     expect(wav.size).toBe(44 + 1600 * 2);
+  });
+
+  it('flags muted silence and boosts quiet speech without clipping', () => {
+    const muted = new Float32Array(16000); // 1s zeros
+    const mutedRes = prepareFloat32ForSpeech(muted, 16000);
+    expect(mutedRes.isLikelySilent).toBe(true);
+
+    // 1.2s total: 0.4s silence + 0.4s quiet sine + 0.4s silence
+    const quiet = new Float32Array(19200);
+    for (let i = 6400; i < 12800; i += 1) {
+      quiet[i] = Math.sin((2 * Math.PI * 300 * i) / 16000) * 0.08;
+    }
+    const boosted = prepareFloat32ForSpeech(quiet, 16000);
+    expect(boosted.isLikelySilent).toBe(false);
+    expect(boosted.peak).toBeGreaterThan(0.5);
+    expect(boosted.cleaned.length).toBeLessThan(quiet.length);
   });
 });

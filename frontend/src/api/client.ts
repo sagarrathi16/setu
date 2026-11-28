@@ -117,11 +117,17 @@ export async function fetchFixtures(): Promise<WavFixture[]> {
 }
 
 export async function transcribeFixtureOrAudio(
-  opts: { fixtureId: string } | { wavBlob: Blob; filename?: string },
+  opts:
+    | { fixtureId: string }
+    | { wavBlob: Blob; filename?: string; provider?: 'auto' | 'sarvam' | 'groq' | 'deepgram' },
 ): Promise<{
   ok: boolean;
   provider_used: string;
+  provider_key?: string;
   transcript?: string;
+  raw_transcript?: string;
+  available_providers?: string[];
+  rescued_by_fallback?: boolean;
   keyless_fallback: boolean;
   notice?: string;
   error_code?: string;
@@ -131,6 +137,9 @@ export async function transcribeFixtureOrAudio(
     fd.append('fixture_id', opts.fixtureId);
   } else {
     fd.append('file', opts.wavBlob, opts.filename || 'mic.wav');
+    if (opts.provider) {
+      fd.append('provider', opts.provider);
+    }
   }
   const res = await fetch('/api/asr/transcribe', {
     method: 'POST',

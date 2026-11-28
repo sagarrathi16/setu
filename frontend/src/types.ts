@@ -154,6 +154,7 @@ export interface RuntimeStatus {
   freight_hub_count: number;
   mode: 'local_deterministic' | 'cloud_assisted';
   badge_text: string;
+  providers?: Record<string, { configured: boolean; model: string; cogs_per_min: string }>;
   fallback_chain: string[];
   unit_economics: {
     rep_monthly_cogs_inr: string;
