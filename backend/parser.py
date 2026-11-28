@@ -122,9 +122,35 @@ class ParsedRFQ:
     clauses: list[ParsedLineClause] = field(default_factory=list)
 
 
+DEVANAGARI_AND_ASR_MAP: tuple[tuple[str, str], ...] = (
+    ("नहीं", " nahi "),
+    ("ढाई", " 2.5 "),
+    ("डेढ़", " 1.5 "),
+    ("हजार", " hazar "),
+    ("लाख", " lakh "),
+    ("टन", " ton "),
+    ("मीटर", " meter "),
+    ("पाइप", " pipe "),
+    ("मनसीरो", " Manesar "),
+    ("मानेसर", " Manesar "),
+    ("मानसर", " Manesar "),
+    ("भिवंडी", " Bhiwandi "),
+    ("भिवांडी", " Bhiwandi "),
+    ("चाकन", " Chakan "),
+    ("पीन्या", " Peenya "),
+)
+
+
 def _normalize_indian_numbers(text: str) -> str:
-    """Expand '500 hazar', '1.2L', '50k', Hindi digits cleanly without corrupting dimensions."""
+    """Expand '500 hazar', '1.2L', '50k', Hindi digits & Devanagari ASR outputs cleanly."""
     s = text
+
+    for src, dst in DEVANAGARI_AND_ASR_MAP:
+        if src in s:
+            s = s.replace(src, dst)
+
+    # Rescue common English ASR collision for Hinglish 'dhai ton' ("Triton" / "tri-ton")
+    s = re.sub(r"\b(?:tri[\s-]*ton)\b", "2.5 ton", s, flags=re.IGNORECASE)
 
     # Expand standalone 'do/teen/dedh hazar' etc.
     def _word_mult(m: re.Match[str]) -> str:
@@ -365,8 +391,8 @@ def _extract_size_hint(clause: str) -> str | None:
     dim = re.search(r"\b(\d+\s*x\s*\d+\s*x\s*\d+)\b", low)
     if dim:
         return dim.group(1).replace(" ", "")
-    # Inch forms: 0.5", 1.5 inch, 2 in, 2"
-    inch = re.search(r'(\b0\.5|\b1\.5|\b[1234])\s*(?:\"|inch|inches|in\b)', low)
+    # Inch forms: 0.5", 1.5 inch, 2 in, 2", 3-inch
+    inch = re.search(r'(\b0\.5|\b1\.5|\b[1234])\s*[-–]?\s*(?:\"|inch|inches|in\b)', low)
     if inch:
         return f"{inch.group(1)} inch"
     # Fractional text: half inch, 1/2 inch, 1 1/2 inch

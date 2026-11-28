@@ -24,6 +24,7 @@ from backend.parser import parse_rate_update_command, parse_rfq_text
         ("7-Ply heavy box 24x18x18 1.5k pcs Faridabad", "PKG-7PLY-24x18x18", 1500.0, "pcs", "Faridabad", "extra"),
         ("XLPE Copper Armoured 4 Core 25 sqmm cable teen coil Peenya", "CAB-CU-4CORE-25SQMM", 3.0, "coil", "Peenya", "extra"),
         ("SS 304 3 inch Sch 40 pipe dhai ton Manesar", "SS304-ERW-80NB-SCH40", 2.5, "ton", "Manesar", "extra"),
+        ("Triton SS304 3-inch SCH40 pipe मनसीरो भेजू.", "SS304-ERW-80NB-SCH40", 2.5, "ton", "Manesar", "extra"),
         # 11-15: Dimensions aliases (50nb, 2", 40nb, 100mm, half inch)
         ("Need 50nb 304 welded pipe schedule 40 400 meters for Taloja site", "SS304-ERW-50NB-SCH40", 400.0, "meter", "Taloja", "extra"),
         ('Urgent RFQ: 4" SS 316L seamless sch 40 pipe, 60 lengths, Coimbatore', "SS316L-SMLS-100NB-SCH40", 60.0, "length", "Coimbatore", "extra"),
