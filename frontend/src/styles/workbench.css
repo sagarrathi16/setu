@@ -664,6 +664,33 @@ html[data-theme='dark'] .guard-reason-item {
   gap: 8px;
 }
 
+.term-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.term-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 11px 14px;
+  border-radius: var(--md-shape-inner);
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-variant);
+}
+
+.term-list-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,

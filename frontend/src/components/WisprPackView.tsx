@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, Search, Sparkles } from 'lucide-react';
+import { CheckCircle2, Download, LayoutGrid, List, Search, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { fetchWisprPack } from '../api/client';
 import type { WisprPack } from '../types';
@@ -13,6 +13,7 @@ export function WisprPackView() {
   const [pack, setPack] = useState<WisprPack | null>(null);
   const [catFilter, setCatFilter] = useState<string>('All');
   const [query, setQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'box' | 'list'>('box');
   const [activeCompareId, setActiveCompareId] = useState<string>('cmp-ss304');
 
   useEffect(() => {
@@ -105,16 +106,39 @@ export function WisprPackView() {
             Included Words ({visibleTerms.length} of {pack.term_count})
           </h2>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 240 }}>
-            <Search size={16} style={{ color: 'var(--md-on-surface-variant)' }} />
-            <input
-              aria-label="Filter dictionary words"
-              className="field-input"
-              style={{ minHeight: 36, padding: '6px 12px' }}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Find word (e.g. 304, Bhiwandi, HSN)"
-            />
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 220 }}>
+              <Search size={16} style={{ color: 'var(--md-on-surface-variant)' }} />
+              <input
+                aria-label="Filter dictionary words"
+                className="field-input"
+                style={{ minHeight: 36, padding: '6px 12px' }}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Find word (e.g. 304, Bhiwandi)"
+              />
+            </div>
+
+            <div className="mode-toggle-row" role="group" aria-label="Dictionary view layout">
+              <button
+                type="button"
+                className={`mode-btn ${viewMode === 'box' ? 'is-active' : ''}`}
+                style={{ minHeight: 32, padding: '0 12px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                onClick={() => setViewMode('box')}
+              >
+                <LayoutGrid size={14} />
+                <span>Boxes</span>
+              </button>
+              <button
+                type="button"
+                className={`mode-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+                style={{ minHeight: 32, padding: '0 12px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                onClick={() => setViewMode('list')}
+              >
+                <List size={14} />
+                <span>List</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -132,21 +156,42 @@ export function WisprPackView() {
           ))}
         </div>
 
-        <div className="term-grid">
-          {visibleTerms.map((t) => (
-            <div key={t.term} className="term-card">
-              <div className="term-card-top">
-                <strong style={{ fontSize: 14 }}>{t.term}</strong>
-                <span className="tag-chip" style={{ fontSize: 11, padding: '2px 8px' }}>
-                  {t.category}
-                </span>
+        {viewMode === 'box' ? (
+          <div className="term-grid">
+            {visibleTerms.map((t) => (
+              <div key={t.term} className="term-card">
+                <div className="term-card-top">
+                  <strong style={{ fontSize: 14 }}>{t.term}</strong>
+                  <span className="tag-chip" style={{ fontSize: 11, padding: '2px 8px' }}>
+                    {t.category}
+                  </span>
+                </div>
+                <div className="section-desc" style={{ fontSize: 12.5 }}>
+                  &ldquo;{t.spoken_hint}&rdquo;
+                </div>
               </div>
-              <div className="section-desc" style={{ fontSize: 12.5 }}>
-                &ldquo;{t.spoken_hint}&rdquo;
+            ))}
+          </div>
+        ) : (
+          <div className="term-list">
+            {visibleTerms.map((t, idx) => (
+              <div key={t.term} className="term-list-row">
+                <div className="term-list-left">
+                  <span className="section-desc tabular" style={{ minWidth: 26 }}>
+                    {idx + 1}.
+                  </span>
+                  <strong style={{ fontSize: 14 }}>{t.term}</strong>
+                  <span className="tag-chip" style={{ fontSize: 11, padding: '2px 8px' }}>
+                    {t.category}
+                  </span>
+                </div>
+                <div className="section-desc" style={{ fontSize: 13 }}>
+                  Say: &ldquo;{t.spoken_hint}&rdquo;
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -84,11 +85,14 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         wa_link = page.get_by_role("link", name="Open WhatsApp")
         assert wa_link.get_attribute("href", timeout=5000).startswith("https://wa.me/?text=")
 
-        # Toggle Dark Mode and capture Voice Pack tab
+        # Toggle Dark Mode and capture Voice Pack tab (Box + List layouts)
         page.get_by_role("button", name="Switch to Dark theme").click()
         page.get_by_role("button", name="Voice Pack").click()
         page.get_by_text("Normal Voice Typing vs. Wispr Dictionary").wait_for(timeout=10000)
         page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
+        page.get_by_role("button", name="List", exact=True).click()
+        page.get_by_text(re.compile(r"Say:.*stainless steel three zero four")).wait_for(timeout=5000)
+        page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr-list.png"), full_page=True)
 
         # Verify 0 private vault strings inside Customer Quote sheet
         page.get_by_role("button", name="Quotes").click()
