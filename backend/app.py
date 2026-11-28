@@ -47,7 +47,7 @@ from backend.schemas import (
     RateCommandRequest,
     RateUpdateRequest,
 )
-from backend.wispr import get_wispr_pack_payload
+from backend.wispr import get_wispr_dictionary_csv, get_wispr_pack_payload
 
 
 STATIC_DIST_DIR = Path(os.getenv("BHAAVBOL_STATIC_DIR") or (Path(__file__).resolve().parent.parent / "frontend" / "dist"))
@@ -163,6 +163,15 @@ def create_app() -> FastAPI:
         payload = get_wispr_pack_payload()
         headers = {"Content-Disposition": 'attachment; filename="wispr-bhaavbol-100.json"'} if download else {}
         return JSONResponse(content=payload, headers=headers)
+
+    @app.get("/api/wispr/dictionary.csv")
+    def api_wispr_dictionary_csv():
+        csv_txt = get_wispr_dictionary_csv()
+        return PlainTextResponse(
+            content=csv_txt,
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="wispr-bhaavbol-100.csv"'},
+        )
 
     @app.get("/api/fixtures")
     def api_fixtures() -> dict[str, Any]:

@@ -47,15 +47,25 @@ export function WisprPackView() {
               Teaches Wispr Flow Desktop all {pack.term_count} Indian pipe grades, cable ratings, HSN codes &amp; industrial hubs.
             </p>
           </div>
-          <a
-            className="btn btn-primary"
-            href="/api/wispr/dictionary.json?download=true"
-            download="wispr-bhaavbol-100.json"
-            style={{ textDecoration: 'none' }}
-          >
-            <Download size={15} />
-            <span>Download {pack.term_count}-Word Pack</span>
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <a
+              className="btn btn-primary"
+              href="/api/wispr/dictionary.csv"
+              download="wispr-bhaavbol-100.csv"
+              style={{ textDecoration: 'none' }}
+            >
+              <Download size={15} />
+              <span>Download CSV for Wispr ({pack.term_count} words)</span>
+            </a>
+            <a
+              className="btn btn-outline"
+              href="/api/wispr/dictionary.json?download=true"
+              download="wispr-bhaavbol-100.json"
+              style={{ textDecoration: 'none' }}
+            >
+              <span>JSON</span>
+            </a>
+          </div>
         </div>
 
         <div className="mode-toggle-row" style={{ marginBottom: 16 }} role="tablist" aria-label="Voice accuracy examples">

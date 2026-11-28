@@ -17,6 +17,14 @@ def test_wispr_dictionary_exact_100_unique_terms(client: TestClient):
     assert len(data["command_snippets"]) >= 3
     assert len(data["comparisons"]) >= 3
 
+    csv_resp = client.get("/api/wispr/dictionary.csv")
+    assert csv_resp.status_code == 200
+    assert csv_resp.headers["content-type"].startswith("text/csv")
+    lines = [ln for ln in csv_resp.text.splitlines() if ln.strip()]
+    assert len(lines) == 100
+    assert lines[0] == "SS 304"
+    assert all(len(ln) <= 60 for ln in lines)
+
 
 def test_keyless_status_and_full_api_flow(client: TestClient):
     st = client.get("/api/status")

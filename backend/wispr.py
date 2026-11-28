@@ -186,3 +186,15 @@ def get_wispr_pack_payload() -> dict[str, Any]:
         "command_snippets": WISPR_COMMAND_SNIPPETS,
         "comparisons": GENERIC_VS_WISPR_COMPARISONS,
     }
+
+
+def get_wispr_dictionary_csv() -> str:
+    """Return exact 1-column headerless CSV (<= 60 chars/term) matching Wispr Flow bulk import format."""
+    import csv
+    import io
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    for item in WISPR_INDUSTRIAL_TERMS:
+        writer.writerow([item["term"]])
+    return buf.getvalue()
