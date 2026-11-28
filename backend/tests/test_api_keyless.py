@@ -1,0 +1,103 @@
+"""Verify Wispr 100-Term Dictionary contract & keyless API endpoints end-to-end."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+
+def test_wispr_dictionary_exact_100_unique_terms(client: TestClient):
+    resp = client.get("/api/wispr/dictionary.json")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["term_count"] == 100
+    terms = data["terms"]
+    assert len(terms) == 100
+    assert len({t["term"] for t in terms}) == 100
+    assert all(len(t["term"]) <= 60 for t in terms)
+    assert len(data["command_snippets"]) >= 3
+    assert len(data["comparisons"]) >= 3
+
+
+def test_keyless_status_and_full_api_flow(client: TestClient):
+    st = client.get("/api/status")
+    assert st.status_code == 200
+    sjson = st.json()
+    assert sjson["mode"] == "local_deterministic"
+    assert sjson["badge_text"] == "Cloud ASR/LLM keys not set — Deterministic Local Engine Active"
+    assert sjson["sku_count"] == 160
+    assert sjson["freight_hub_count"] == 10
+
+    # Evaluate stale Copper RFQ via API -> hit 409 lock -> bulk update via command -> re-evaluate -> 200 dispatch
+    eval_r = client.post(
+        "/api/quotes/evaluate",
+        json={"raw_text": "XLPE Copper Armoured 4 Core 25 sqmm cable 200m Peenya", "buyer_name": "Metro Build"},
+    )
+    assert eval_r.status_code == 200
+    q1 = eval_r.json()
+    assert q1["guard_status"] == "AMBER_LOCKED"
+
+    lock_r = client.post(f"/api/quotes/{q1['quote_id']}/dispatch", json={"override_approved": False})
+    assert lock_r.status_code == 409
+
+    # Rate command refresh
+    cmd_r = client.post("/api/catalog/rate-command", json={"command_text": "copper cable cost 805 kar do"})
+    assert cmd_r.status_code == 200
+    assert cmd_r.json()["updated_count"] == 21
+
+    eval_r2 = client.post(
+        "/api/quotes/evaluate",
+        json={"raw_text": "XLPE Copper Armoured 4 Core 25 sqmm cable 200m Peenya", "buyer_name": "Metro Build"},
+    )
+    q2 = eval_r2.json()
+    assert q2["guard_status"] == "GREEN_READY"
+
+    disp_r = client.post(f"/api/quotes/{q2['quote_id']}/dispatch", json={"override_approved": False})
+    assert disp_r.status_code == 200
+    assert "COMMERCIAL QUOTATION" in disp_r.json()["whatsapp_text"]
+    assert "factory_cost_inr" not in disp_r.json()["whatsapp_text"]
+
+    html_r = client.get(f"/api/quotes/{q2['quote_id']}/export/html")
+    assert html_r.status_code == 200
+    assert "COMMERCIAL QUOTATION" in html_r.text
+    assert "Polycab Halol Plant" not in html_r.text
+
+    csv_r = client.get(f"/api/quotes/{q2['quote_id']}/export/tally_csv")
+    assert csv_r.status_code == 200
+    assert "QuoteRef,Date,BuyerName" in csv_r.text
+
+
+def test_asr_transcribe_graceful_keyless_fallback(client: TestClient):
+    resp = client.post("/api/asr/transcribe", data={"fixture_id": "rfq_ss304_bhiwandi"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["ok"] is True
+    assert "800 meter" in data["transcript"]
+
+    live_no_key = client.post(
+        "/api/asr/transcribe",
+        files={"file": ("mic.wav", b"RIFF0000WAVE", "audio/wav")},
+    )
+    assert live_no_key.status_code == 200
+    lj = live_no_key.json()
+    assert lj["error_code"] == "key_not_set"
+
+
+def test_bundled_wav_fixtures_serve_valid_16khz_pcm(client: TestClient):
+    import io
+    import wave
+
+    fx_list = client.get("/api/fixtures")
+    assert fx_list.status_code == 200
+    fixtures = fx_list.json()["fixtures"]
+    assert len(fixtures) == 3
+
+    for fx in fixtures:
+        r = client.get(f"/api/fixtures/{fx['filename']}")
+        assert r.status_code == 200
+        assert r.headers["content-type"].startswith("audio/wav")
+        with wave.open(io.BytesIO(r.content), "rb") as wf:
+            assert wf.getnchannels() == 1
+            assert wf.getsampwidth() == 2
+            assert wf.getframerate() == 16000
+            assert wf.getnframes() > 16000
+
