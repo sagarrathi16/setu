@@ -19,6 +19,7 @@ interface QuoteComposerProps {
   micNotice: string | null;
   activeProviderKey?: string | null;
   configuredProviders?: ReadonlyArray<'sarvam' | 'groq' | 'deepgram'>;
+  isKeyless?: boolean;
 }
 
 const SHORT_CLIP_LABELS: Record<string, string> = {
@@ -49,6 +50,7 @@ export function QuoteComposer({
   micNotice,
   activeProviderKey = null,
   configuredProviders = [],
+  isKeyless = false,
 }: QuoteComposerProps) {
   const [micCap, setMicCap] = useState(() => canRecordLiveAudio());
   const [isRecording, setIsRecording] = useState(false);
@@ -93,6 +95,12 @@ export function QuoteComposer({
       }
       setLocalMicWarning(null);
       onLiveMicAudio(result.wavBlob, 'auto');
+      return;
+    }
+    if (isKeyless) {
+      setLocalMicWarning(
+        'Live mic unavailable — API key not set (SARVAM_API_KEY / DEEPGRAM_API_KEY / GROQ_API_KEY). Use Wispr Flow, paste text, or play Samples.',
+      );
       return;
     }
     try {
@@ -213,6 +221,7 @@ export function QuoteComposer({
             <button
               type="button"
               className={`btn ${isRecording ? 'btn-recording' : 'btn-tonal'}`}
+              title={isKeyless ? 'API key not set — click for details' : 'Record voice inquiry'}
               onClick={handleMicToggle}
             >
               {isRecording ? <Square size={14} /> : <Mic size={15} />}
@@ -259,10 +268,16 @@ export function QuoteComposer({
         </div>
       )}
 
-      {(!micCap.supported || localMicWarning || micNotice) && (
+      {(!micCap.supported || localMicWarning || micNotice || isKeyless) && (
         <div className="mic-fallback-note" role="status">
           <Volume2 size={14} style={{ flexShrink: 0 }} />
-          <span style={{ flex: 1 }}>{localMicWarning || micNotice || micCap.reason}</span>
+          <span style={{ flex: 1 }}>
+            {localMicWarning ||
+              micNotice ||
+              (!micCap.supported
+                ? micCap.reason
+                : 'Live mic: API key not set — dictate with Wispr Flow, paste text, or play Samples.')}
+          </span>
           {retryProviders.length > 0 && (
             <span className="mic-retry-row">
               {retryProviders.map((prov) => (

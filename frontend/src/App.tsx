@@ -269,6 +269,7 @@ export function App() {
               micNotice={micNotice}
               activeProviderKey={activeProviderKey}
               configuredProviders={configuredProviders}
+              isKeyless={status?.mode === 'local_deterministic'}
             />
 
             <DeskPrivatePanel
