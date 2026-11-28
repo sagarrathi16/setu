@@ -1,0 +1,13 @@
+services:
+  bhaavbol:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - bhaavbol_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bhaavbol_data:

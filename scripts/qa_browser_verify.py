@@ -1,0 +1,138 @@
+"""Headless Playwright browser QA against live keyless container on :3000.
+
+Verifies:
+1. Interactive UI on http://localhost:3000/ (desktop 1440x900 Light + Dark, mobile 390x844)
+2. Zero uncaught console errors / page errors / external CDN HTTP requests
+3. Play & parse bundled WAV clip 2 (triggers AMBER_MARGIN_GUARD 409 lock) -> Cost Refresh -> GREEN_READY -> Dispatch
+4. Wispr 100-term dictionary tab & comparison proof
+5. Simulated remote insecure HTTP origin (window.isSecureContext=false & navigator.mediaDevices=undefined)
+6. Visual screenshots saved to artifacts directory for inspection.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+
+def run_qa(base_url: str, screenshots_dir: Path) -> None:
+    screenshots_dir.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        browser = None
+        for kwargs in ({}, {"channel": "msedge"}, {"channel": "chrome"}):
+            try:
+                browser = p.chromium.launch(headless=True, **kwargs)
+                break
+            except Exception:
+                continue
+        if browser is None:
+            raise RuntimeError("No Chromium/Edge/Chrome browser binary available for Playwright")
+
+        # ------------------------------------------------------------------
+        # 1. Desktop 1440x900 Light + Dark + End-to-End Flows + Zero CDN check
+        # ------------------------------------------------------------------
+        context = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = context.new_page()
+
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        external_urls: list[str] = []
+        failed_requests: list[str] = []
+
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+        page.on(
+            "request",
+            lambda req: external_urls.append(req.url)
+            if not req.url.startswith(base_url) and not req.url.startswith("data:") and not req.url.startswith("blob:")
+            else None,
+        )
+        page.on(
+            "response",
+            lambda res: failed_requests.append(f"{res.status} {res.url}")
+            if res.status >= 400 and "/dispatch" not in res.url  # expected 409 check handled explicitly
+            else None,
+        )
+
+        page.goto(base_url, wait_until="networkidle")
+        page.get_by_text("QUO-2026-").first.wait_for(timeout=10000)
+
+        # Verify keyless status badge visible
+        badge = page.get_by_text("Cloud ASR/LLM keys not set — Deterministic Local Engine Active")
+        assert badge.is_visible(), "Keyless engine status badge missing!"
+
+        # Screenshot 1: Light Mode Desktop (Foundry Daylight)
+        page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)
+
+        # Click WAV Clip 2 (Copper Cable >7d Stale -> AMBER_MARGIN_GUARD 409 lock)
+        page.get_by_role("button", name="Clip 2 · XLPE Copper Cable (>7d Stale Cost Vault Lock)").click()
+        page.get_by_text("AMBER_MARGIN_GUARD ACTIVE").wait_for(timeout=10000)
+        assert page.get_by_role("button", name="Dispatch Locked (409)").is_disabled()
+        page.screenshot(path=str(screenshots_dir / "bhaavbol-amber-lock.png"), full_page=True)
+
+        # Inline refresh rate to clear STALE_COMMODITY_RATE -> GREEN_READY -> Dispatch
+        page.get_by_role("button", name="Refresh Rate & Re-Eval").click()
+        page.get_by_text("GREEN_READY — Fresh Rates & Margin Above Floor").wait_for(timeout=10000)
+        dispatch_btn = page.get_by_role("button", name="Dispatch & Generate wa.me")
+        assert dispatch_btn.is_enabled()
+        dispatch_btn.click()
+        page.get_by_role("button", name="Copy WhatsApp Text").wait_for(timeout=10000)
+
+        # Toggle Dark Mode and capture Wispr 100-Term Pack view
+        page.get_by_role("button", name="Switch to Dark theme").click()
+        page.get_by_role("button", name="Wispr 100-Term Pack").click()
+        page.get_by_text("Generic Browser Speech vs. Wispr 100-Term Industrial Dictionary").wait_for(timeout=10000)
+        page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
+
+        # Verify 0 private vault strings inside Buyer Public Sheet preview
+        page.get_by_role("button", name="Quote Desk").click()
+        buyer_sheet = page.get_by_label("Buyer Public Quotation Sheet").inner_text()
+        for leak_term in ("factory_cost", "Polycab Halol Plant", "Floor Margin", "Rate Age"):
+            assert leak_term not in buyer_sheet, f"Leaked '{leak_term}' inside Buyer Sheet!"
+
+        # ------------------------------------------------------------------
+        # 2. Remote Insecure HTTP Origin Simulation (isSecureContext = false)
+        # ------------------------------------------------------------------
+        insecure_ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        insecure_page = insecure_ctx.new_page()
+        insecure_errors: list[str] = []
+        insecure_page.on("pageerror", lambda exc: insecure_errors.append(str(exc)))
+        insecure_page.on("console", lambda msg: insecure_errors.append(msg.text) if msg.type == "error" else None)
+        insecure_page.add_init_script(
+            """
+            Object.defineProperty(window, 'isSecureContext', { get: () => false });
+            Object.defineProperty(navigator, 'mediaDevices', { get: () => undefined });
+            """
+        )
+        insecure_page.goto(base_url, wait_until="networkidle")
+        insecure_page.get_by_text("Mic Unavailable on HTTP").wait_for(timeout=10000)
+        insecure_page.get_by_text("non-HTTPS remote IP").wait_for(timeout=10000)
+        assert not insecure_errors, f"Insecure HTTP origin had errors: {insecure_errors}"
+
+        # ------------------------------------------------------------------
+        # 3. Mobile 390x844 Clean Responsive Layout
+        # ------------------------------------------------------------------
+        mobile_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        mobile_page = mobile_ctx.new_page()
+        mobile_page.goto(base_url, wait_until="networkidle")
+        mobile_page.get_by_text("QUO-2026-").first.wait_for(timeout=10000)
+        overflow = mobile_page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+        assert not overflow, "Mobile 390px horizontal overflow detected!"
+        mobile_page.screenshot(path=str(screenshots_dir / "bhaavbol-mobile-light.png"), full_page=True)
+
+        assert not console_errors, f"Console errors: {console_errors}"
+        assert not page_errors, f"Uncaught page errors: {page_errors}"
+        assert not external_urls, f"External CDN URLs requested: {external_urls}"
+        assert not failed_requests, f"Failed requests: {failed_requests}"
+
+        browser.close()
+        print("PASS: All Playwright desktop/dark/mobile/insecure-HTTP & zero-CDN QA checks green!")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default="http://localhost:3000")
+    parser.add_argument("--out", default="tmp-qa")
+    args = parser.parse_args()
+    run_qa(args.url, Path(args.out))
