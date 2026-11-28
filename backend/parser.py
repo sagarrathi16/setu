@@ -357,8 +357,8 @@ def _split_line_clauses(text: str) -> list[str]:
 
 def _extract_size_hint(clause: str) -> str | None:
     low = clause.lower()
-    # Check sqmm first (cables)
-    sq = re.search(r"\b(\d+)\s*sq\s*mm\b", low)
+    # Check sqmm / square mm / square millimeter first (cables)
+    sq = re.search(r"\b(\d+)\s*(?:sq\s*mm|square\s*mm|square\s*millimeter(?:s)?)\b", low)
     if sq:
         return f"{sq.group(1)} sqmm"
     # Carton dimensions (18x12x12)
@@ -422,7 +422,7 @@ def _score_sku_match(clause: str, size_hint: str | None, sku: dict[str, Any]) ->
 
     # Category strong signal
     is_flange = any(w in low for w in ("flange", "elbow", "tee", "fitting", "sorf", "wnrf", "blind"))
-    is_cable = any(w in low for w in ("cable", "wire", "xlpe", "armoured", "sqmm", "core", "polycab"))
+    is_cable = any(w in low for w in ("cable", "wire", "xlpe", "armoured", "armored", "sqmm", "square mm", "core", "polycab"))
     is_pack = any(w in low for w in ("carton", "box", "corrugated", "ply", "packing", "4819"))
     is_pipe = "pipe" in low or "tube" in low or "sch" in low
 

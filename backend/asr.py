@@ -89,21 +89,16 @@ async def transcribe_audio_bytes(
     filename: str = "mic.wav",
     fixture_id: str | None = None,
 ) -> dict[str, Any]:
-    """Attempt Sarvam -> Deepgram -> Groq Whisper if keyed; degrade cleanly when keyless."""
+    """Use bundled ground-truth specs for 1-click synthetic WAV samples, and Sarvam -> Deepgram -> Groq for live mic."""
     if fixture_id:
         for fix in BUNDLED_WAV_FIXTURES:
             if fix["id"] == fixture_id or fix["filename"] == fixture_id:
-                # Even on a bundled fixture, try real cloud ASR first if keys exist;
-                # otherwise decode via bundled local fixture profile so keyless testing works 100%.
-                cloud = await _try_cloud_asr_chain(audio_bytes, filename)
-                if cloud is not None:
-                    return cloud
                 return {
                     "ok": True,
-                    "provider_used": "local_wav_fixture",
+                    "provider_used": "bundled_wav_fixture",
                     "transcript": fix["transcript"],
-                    "keyless_fallback": True,
-                    "notice": "Cloud ASR/LLM keys not set — Parsed bundled 16 kHz WAV clip via Deterministic Engine.",
+                    "keyless_fallback": get_runtime_asr_status()["mode"] == "local_deterministic",
+                    "notice": "Loaded bundled 16 kHz Hinglish WAV clip.",
                     "bytes_received": len(audio_bytes),
                 }
 
@@ -133,7 +128,7 @@ async def _try_cloud_asr_chain(audio_bytes: bytes, filename: str) -> dict[str, A
                 resp = await client.post(
                     "https://api.sarvam.ai/speech-to-text",
                     headers={"api-subscription-key": sarvam_key},
-                    data={"model": "saaras:v4", "language_code": "unknown"},
+                    data={"model": "saaras:v4", "language_code": "unknown", "mode": "translit"},
                     files={"file": (filename, audio_bytes, "audio/wav")},
                 )
                 if resp.status_code == 200:
@@ -189,7 +184,10 @@ async def _try_cloud_asr_chain(audio_bytes: bytes, filename: str) -> dict[str, A
                 resp = await client.post(
                     "https://api.groq.com/openai/v1/audio/transcriptions",
                     headers={"Authorization": f"Bearer {groq_key}"},
-                    data={"model": "whisper-large-v3-turbo"},
+                    data={
+                        "model": "whisper-large-v3-turbo",
+                        "prompt": "SS 304, SS 316L, Sch 40, Sch 80, Bhiwandi, Chakan, Peenya, nahi, hazar, lakh, sqmm, GST inclusive.",
+                    },
                     files={"file": (filename, audio_bytes, "audio/wav")},
                 )
                 if resp.status_code == 200:

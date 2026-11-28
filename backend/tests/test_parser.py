@@ -36,6 +36,7 @@ from backend.parser import parse_rate_update_command, parse_rfq_text
         ("gst incl rate do, ss 304 weld neck flange 2 inch, 40 pcs bhivandi", "FIT-SS304-WNF-50NB", 40.0, "pcs", "Bhiwandi", "inclusive"),
         ("SS 316 Blind Flange 3 inch ASA 300 chahiye 15 nos Chakan", "FIT-SS316-BLF-80NB", 15.0, "pcs", "Chakan", "extra"),
         ("Aluminium 4 core 50 sqmm armoured XLPE cable 800m Vapi", "CAB-AL-4CORE-50SQMM", 800.0, "meter", "Vapi", "extra"),
+        ("XLPE copper armored 4 core 25 square mm cable 250 meter Peena delivery, GST extra", "CAB-CU-4CORE-25SQMM", 250.0, "meter", "Peenya", "extra"),
         # 21-25: lakh scale, length corrections, lowercase no punctuation, Equal Tee, seamless HSN 7304
         ("5-Ply carton 20x16x14 0.1L pcs Bhiwandi", "PKG-5PLY-20x16x14", 10000.0, "pcs", "Bhiwandi", "extra"),
         ("400 meter not 750 meter 1 in ss 304 sch 40 erw pipe bhiwandi incl", "SS304-ERW-25NB-SCH40", 750.0, "meter", "Bhiwandi", "inclusive"),

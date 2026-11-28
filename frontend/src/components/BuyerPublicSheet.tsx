@@ -1,5 +1,5 @@
 import { Check, Copy, ExternalLink, FileSpreadsheet, Lock, Printer, Send } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BuyerQuotePublic, DispatchQuoteResponse, GuardStatus } from '../types';
 
 interface BuyerPublicSheetProps {
@@ -23,6 +23,13 @@ export function BuyerPublicSheet({
   onDispatch,
 }: BuyerPublicSheetProps) {
   const [copied, setCopied] = useState(false);
+  const dispatchSectionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (dispatchedData && dispatchSectionRef.current) {
+      dispatchSectionRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [dispatchedData]);
 
   if (!buyerQuote) {
     return (
@@ -148,14 +155,15 @@ export function BuyerPublicSheet({
       </div>
 
       {dispatchedData && (
-        <div style={{ marginTop: 12 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <div ref={dispatchSectionRef} style={{ marginTop: 12 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <span className="tag-chip is-ok">WhatsApp Slip Ready</span>
             <button type="button" className="btn btn-tonal" onClick={handleCopyWa}>
               {copied ? <Check size={14} /> : <Copy size={14} />}
               <span>{copied ? 'Copied WhatsApp Text' : 'Copy WhatsApp Text'}</span>
             </button>
             <a
-              className="btn btn-outline"
+              className="btn btn-primary"
               href={dispatchedData.wa_me_url}
               target="_blank"
               rel="noreferrer"
