@@ -1,17 +1,14 @@
-/* Google Material 3 Expressive Industrial Design Tokens — Light ("Foundry Daylight") & Dark ("Control Room Slate") */
+/* Google Material 3 Expressive Consumer Tokens — Light ("Daylight") & Dark ("Slate") */
 
 :root {
   --font-sans: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
 
-  /* M3 Expressive Shape Hierarchy (Concrete radii avoid 9999px->14px interpolation snaps) */
   --md-shape-hero: 28px;
-  --md-shape-card: 20px;
-  --md-shape-inner: 14px;
-  --md-shape-chip: 12px;
+  --md-shape-card: 22px;
+  --md-shape-inner: 16px;
   --md-shape-pill: 24px;
 
-  /* M3 Emphasized Easing (zero overshoot below 0px radius) */
   --md-motion-emphasized: cubic-bezier(0.2, 0.0, 0.0, 1.0);
   --md-motion-expressive: cubic-bezier(0.22, 1.0, 0.36, 1.0);
   --md-duration-fast: 150ms;
@@ -20,31 +17,32 @@
 
 html[data-theme='light'] {
   color-scheme: light;
-  --md-bg: #f7f9fb;
+  --md-bg: #f4f7fb;
   --md-surface-lowest: #ffffff;
-  --md-surface-low: #f0f4f8;
-  --md-surface-container: #e8eef5;
-  --md-surface-high: #dde5ee;
-  --md-surface-highest: #d2dce8;
+  --md-surface-low: #eef3f9;
+  --md-surface-container: #e6edf6;
+  --md-surface-high: #dbe5f0;
 
-  --md-on-surface: #151c24;
-  --md-on-surface-variant: #4b5867;
-  --md-outline: #798797;
-  --md-outline-variant: #cfd8e3;
+  --md-on-surface: #121923;
+  --md-on-surface-variant: #526071;
+  --md-outline: #8594a6;
+  --md-outline-variant: #dce4ee;
 
-  --md-primary: #1d4ed8;
-  --md-primary-hover: #1e40af;
+  --md-primary: #1a56db;
+  --md-primary-hover: #1444b8;
   --md-on-primary: #ffffff;
-  --md-primary-container: #dbe7ff;
-  --md-on-primary-container: #0a296b;
+  --md-primary-container: #dce8ff;
+  --md-on-primary-container: #0a2d73;
 
-  --md-secondary: #0f766e;
+  --md-secondary: #15803d;
   --md-on-secondary: #ffffff;
-  --md-secondary-container: #ccfbf1;
-  --md-on-secondary-container: #064e3b;
+  --md-secondary-container: #dcfce7;
+  --md-on-secondary-container: #14532d;
+
+  --md-wa-bubble: #e7fce8;
+  --md-wa-on-bubble: #113a23;
 
   --md-tertiary: #b45309;
-  --md-on-tertiary: #ffffff;
   --md-tertiary-container: #fef3c7;
   --md-on-tertiary-container: #78350f;
 
@@ -52,42 +50,43 @@ html[data-theme='light'] {
   --md-error-container: #fee2e2;
   --md-on-error-container: #7f1d1d;
 
-  --md-sheet-shadow: 0 2px 12px rgba(21, 28, 36, 0.05);
+  --md-card-shadow: 0 2px 16px rgba(18, 25, 35, 0.05);
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
-  --md-bg: #0e1318;
-  --md-surface-lowest: #141a21;
-  --md-surface-low: #1a222b;
-  --md-surface-container: #202a35;
-  --md-surface-high: #283442;
-  --md-surface-highest: #313f4f;
+  --md-bg: #0c1117;
+  --md-surface-lowest: #151c24;
+  --md-surface-low: #1b242f;
+  --md-surface-container: #222d3a;
+  --md-surface-high: #2b3847;
 
-  --md-on-surface: #eaf0f6;
-  --md-on-surface-variant: #9ba9b8;
+  --md-on-surface: #edf2f8;
+  --md-on-surface-variant: #9aa8b8;
   --md-outline: #647486;
-  --md-outline-variant: #2e3b4a;
+  --md-outline-variant: #2c3948;
 
-  --md-primary: #93b4ff;
+  --md-primary: #8eb2ff;
   --md-primary-hover: #adc7ff;
   --md-on-primary: #092259;
-  --md-primary-container: #173a88;
-  --md-on-primary-container: #dbe7ff;
+  --md-primary-container: #183b8c;
+  --md-on-primary-container: #dce8ff;
 
-  --md-secondary: #5eead4;
-  --md-on-secondary: #053833;
-  --md-secondary-container: #0e4a44;
-  --md-on-secondary-container: #ccfbf1;
+  --md-secondary: #4ade80;
+  --md-on-secondary: #052e16;
+  --md-secondary-container: #113c24;
+  --md-on-secondary-container: #bbf7d0;
+
+  --md-wa-bubble: #0d3b28;
+  --md-wa-on-bubble: #d1fae5;
 
   --md-tertiary: #fbbf24;
-  --md-on-tertiary: #422006;
-  --md-tertiary-container: #452908;
+  --md-tertiary-container: #432807;
   --md-on-tertiary-container: #fde68a;
 
   --md-error: #fca5a5;
   --md-error-container: #5c1414;
   --md-on-error-container: #fee2e2;
 
-  --md-sheet-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  --md-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }

@@ -15,7 +15,7 @@ export function WisprPackView() {
   if (!pack) {
     return (
       <section className="hero-surface">
-        <div className="section-title">Loading Wispr 100-Term Dictionary...</div>
+        <div className="section-title">Loading Voice Dictionary...</div>
       </section>
     );
   }
@@ -36,7 +36,7 @@ export function WisprPackView() {
             style={{ textDecoration: 'none' }}
           >
             <Download size={15} />
-            <span>Export 100-Term Pack (.json)</span>
+            <span>Download 100-Term Pack (.json)</span>
           </a>
         </div>
 
@@ -54,9 +54,9 @@ export function WisprPackView() {
         </div>
 
         <div className="compare-grid">
-          <div className="compare-box is-generic">
-            <div style={{ fontWeight: 700, marginBottom: 6 }}>Generic ASR</div>
-            <p className="tabular" style={{ margin: '0 0 10px', fontSize: 13 }}>
+          <div className="compare-box">
+            <div style={{ fontWeight: 700, marginBottom: 6 }}>Normal Voice Typing</div>
+            <p style={{ margin: '0 0 10px', fontSize: 13.5 }}>
               &ldquo;{activeCompare.generic_asr}&rdquo;
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -73,10 +73,10 @@ export function WisprPackView() {
               <CheckCircle2 size={15} />
               <span>Wispr {pack.term_count}-Term Dictionary</span>
             </div>
-            <p className="tabular" style={{ margin: '0 0 10px', fontSize: 13 }}>
+            <p style={{ margin: '0 0 10px', fontSize: 13.5 }}>
               &ldquo;{activeCompare.wispr_dictionary}&rdquo;
             </p>
-            <span className="tag-chip" style={{ background: 'rgba(255,255,255,0.72)', color: '#064e3b' }}>
+            <span className="tag-chip" style={{ background: 'rgba(255,255,255,0.75)', color: '#14532d' }}>
               <Sparkles size={12} />
               <span>{activeCompare.accuracy_delta}</span>
             </span>
@@ -87,7 +87,7 @@ export function WisprPackView() {
       <div className="card-surface">
         <div className="section-header">
           <h2 className="section-title" style={{ fontSize: 16 }}>
-            {visibleTerms.length} / {pack.term_count} Verified Terms
+            {visibleTerms.length} / {pack.term_count} Dictionary Terms
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {categories.slice(0, 8).map((c) => (
@@ -109,8 +109,8 @@ export function WisprPackView() {
               <tr>
                 <th>#</th>
                 <th>Term</th>
-                <th>Category</th>
-                <th>Phonetic Context</th>
+                <th>Type</th>
+                <th>Spoken As</th>
               </tr>
             </thead>
             <tbody>

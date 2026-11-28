@@ -12,7 +12,7 @@ interface BuyerPublicSheetProps {
 }
 
 const inr = (v: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(v);
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
 
 export function BuyerPublicSheet({
   buyerQuote,
@@ -23,19 +23,19 @@ export function BuyerPublicSheet({
   onDispatch,
 }: BuyerPublicSheetProps) {
   const [copied, setCopied] = useState(false);
-  const dispatchSectionRef = useRef<HTMLDivElement | null>(null);
+  const dispatchRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (dispatchedData && dispatchSectionRef.current) {
-      dispatchSectionRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    if (dispatchedData && dispatchRef.current) {
+      dispatchRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
   }, [dispatchedData]);
 
   if (!buyerQuote) {
     return (
-      <aside className="paper-sheet" aria-label="Buyer Public Quotation Sheet">
-        <div className="section-title">Quotation Preview</div>
-        <p className="section-desc">Enter an RFQ or click a sample clip to generate a buyer-safe quote.</p>
+      <aside className="receipt-card" aria-label="Buyer Public Quotation Sheet">
+        <div className="section-title">Customer Quote</div>
+        <p className="section-desc">Enter an inquiry or tap a sample clip to preview your WhatsApp quotation.</p>
       </aside>
     );
   }
@@ -54,8 +54,8 @@ export function BuyerPublicSheet({
   };
 
   return (
-    <aside className="paper-sheet" aria-label="Buyer Public Quotation Sheet">
-      <div className="buyer-doc-header">
+    <aside className="receipt-card" aria-label="Buyer Public Quotation Sheet">
+      <div className="receipt-head">
         <div>
           <h2 className="section-title tabular" style={{ margin: 0 }}>
             {buyerQuote.quote_id}
@@ -63,55 +63,41 @@ export function BuyerPublicSheet({
           <div className="section-desc">{buyerQuote.buyer_name}</div>
         </div>
 
-        <div style={{ textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>
-          <span className="tag-chip">{buyerQuote.gst_mode === 'inclusive' ? 'GST Inclusive' : 'GST Extra'}</span>
+        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          <span className="tag-chip">{buyerQuote.gst_mode === 'inclusive' ? 'GST Incl.' : 'GST Extra'}</span>
           <div className="section-desc tabular" style={{ marginTop: 4 }}>
             {buyerQuote.buyer_city} · {buyerQuote.total_weight_kg.toLocaleString('en-IN')} kg
           </div>
         </div>
       </div>
 
-      <div className="table-wrap">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th className="num">Rate</th>
-              <th className="num">GST</th>
-              <th className="num">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {buyerQuote.lines.map((ln) => (
-              <tr key={ln.sku_code}>
-                <td>
-                  <div style={{ fontWeight: 600 }}>{ln.name}</div>
-                  <div className="section-desc">
-                    {ln.qty_display} · HSN {ln.hsn_code}
-                  </div>
-                </td>
-                <td className="num tabular">{inr(ln.unit_price_inr)}</td>
-                <td className="num tabular">{ln.gst_rate}%</td>
-                <td className="num tabular" style={{ fontWeight: 700 }}>
-                  {inr(ln.line_total_inr)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="receipt-list">
+        {buyerQuote.lines.map((ln) => (
+          <div key={ln.sku_code} className="receipt-item">
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontWeight: 700, fontSize: 14.5 }}>{ln.name}</div>
+              <div className="section-desc" style={{ marginTop: 2 }}>
+                {ln.qty_display}
+              </div>
+              <div className="section-desc tabular">
+                Rate {inr(ln.unit_price_inr)} · HSN {ln.hsn_code} · GST {ln.gst_rate}%
+              </div>
+            </div>
+
+            <div className="tabular" style={{ fontWeight: 700, fontSize: 15, whiteSpace: 'nowrap' }}>
+              {inr(ln.line_total_inr)}
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="buyer-totals">
+      <div className="receipt-totals">
         <div className="total-row">
-          <span>Freight ({buyerQuote.buyer_city})</span>
+          <span>Delivery ({buyerQuote.buyer_city})</span>
           <span className="tabular">{inr(buyerQuote.freight_inr)}</span>
         </div>
         <div className="total-row">
-          <span>Taxable</span>
-          <span className="tabular">{inr(buyerQuote.total_taxable_inr)}</span>
-        </div>
-        <div className="total-row">
-          <span>GST</span>
+          <span>GST Total</span>
           <span className="tabular">{inr(buyerQuote.total_gst_inr)}</span>
         </div>
         <div className="total-row is-grand">
@@ -120,16 +106,16 @@ export function BuyerPublicSheet({
         </div>
       </div>
 
-      <div className="action-dock" style={{ marginTop: 16 }}>
+      <div className="action-dock" style={{ marginTop: 18 }}>
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-whatsapp"
           disabled={isBusy || dispatchLocked}
           onClick={() => void onDispatch()}
-          title={dispatchLocked ? 'Resolve AMBER_MARGIN_GUARD or override first' : 'Generate WhatsApp dispatch'}
+          title={dispatchLocked ? 'Update rate or tap Send Anyway first' : 'Prepare WhatsApp message'}
         >
           {dispatchLocked ? <Lock size={14} /> : <Send size={14} />}
-          <span>{dispatchLocked ? 'Dispatch Locked (409)' : 'Dispatch & Generate wa.me'}</span>
+          <span>{dispatchLocked ? 'Unlock Rate to Send' : 'Send on WhatsApp'}</span>
         </button>
 
         <a
@@ -140,7 +126,7 @@ export function BuyerPublicSheet({
           style={{ textDecoration: 'none', pointerEvents: dispatchLocked ? 'none' : 'auto', opacity: dispatchLocked ? 0.45 : 1 }}
         >
           <Printer size={14} />
-          <span>Formal Quote</span>
+          <span>Print Quote</span>
         </a>
 
         <a
@@ -155,23 +141,25 @@ export function BuyerPublicSheet({
       </div>
 
       {dispatchedData && (
-        <div ref={dispatchSectionRef} style={{ marginTop: 12 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-            <span className="tag-chip is-ok">WhatsApp Slip Ready</span>
-            <button type="button" className="btn btn-tonal" onClick={handleCopyWa}>
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copied WhatsApp Text' : 'Copy WhatsApp Text'}</span>
-            </button>
-            <a
-              className="btn btn-primary"
-              href={dispatchedData.wa_me_url}
-              target="_blank"
-              rel="noreferrer"
-              style={{ textDecoration: 'none' }}
-            >
-              <ExternalLink size={14} />
-              <span>Open wa.me</span>
-            </a>
+        <div ref={dispatchRef} className="whatsapp-card">
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <strong style={{ fontSize: 13.5 }}>Ready for WhatsApp</strong>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="button" className="btn btn-outline" style={{ minHeight: 34, padding: '0 12px', fontSize: 12.5 }} onClick={handleCopyWa}>
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? 'Copied' : 'Copy Text'}</span>
+              </button>
+              <a
+                className="btn btn-whatsapp"
+                style={{ minHeight: 34, padding: '0 14px', fontSize: 12.5, textDecoration: 'none' }}
+                href={dispatchedData.wa_me_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink size={13} />
+                <span>Open WhatsApp</span>
+              </a>
+            </div>
           </div>
           <pre className="whatsapp-preview">{dispatchedData.whatsapp_text}</pre>
         </div>

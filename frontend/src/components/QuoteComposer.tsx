@@ -20,9 +20,9 @@ interface QuoteComposerProps {
 }
 
 const SHORT_CLIP_LABELS: Record<string, string> = {
-  rfq_ss304_bhiwandi: 'SS 304 · 800m Bhiwandi',
-  rfq_copper_stale_margin: 'Copper · Stale Rate',
-  rfq_flanges_moq_margin: 'Flange · MOQ Lock',
+  rfq_ss304_bhiwandi: 'SS 304 · 800m',
+  rfq_copper_stale_margin: 'Copper Cable',
+  rfq_flanges_moq_margin: 'Pipe + Flange',
 };
 
 export function QuoteComposer({
@@ -70,7 +70,7 @@ export function QuoteComposer({
       setIsRecording(true);
     } catch {
       setIsRecording(false);
-      setMicCap({ supported: false, reason: 'Mic denied — paste text or use WAV samples.' });
+      setMicCap({ supported: false, reason: 'Mic denied — type text or play a sample clip.' });
     }
   };
 
@@ -89,7 +89,7 @@ export function QuoteComposer({
     <section className="hero-surface" aria-labelledby="composer-heading">
       <div className="section-header">
         <h1 id="composer-heading" className="section-title">
-          {mode === 'rfq' ? 'Quote Bar' : 'Cost Rate Command'}
+          {mode === 'rfq' ? 'New Quote' : 'Update Rate'}
         </h1>
 
         <div className="mode-toggle-row" role="group" aria-label="Command mode switcher">
@@ -98,34 +98,34 @@ export function QuoteComposer({
             className={`mode-btn ${mode === 'rfq' ? 'is-active' : ''}`}
             onClick={() => onChangeMode('rfq')}
           >
-            RFQ
+            New Quote
           </button>
           <button
             type="button"
             className={`mode-btn ${mode === 'rate' ? 'is-active' : ''}`}
             onClick={() => onChangeMode('rate')}
           >
-            Cost Rate
+            Update Rate
           </button>
         </div>
       </div>
 
       {mode === 'rfq' && (
-        <div className="composer-meta-row" style={{ gridTemplateColumns: '1fr' }}>
+        <div style={{ marginBottom: 10 }}>
           <input
             id="buyer-name-input"
-            aria-label="Buyer or Company Name"
+            aria-label="Customer name"
             className="field-input"
             value={buyerName}
             onChange={(e) => onChangeBuyer(e.target.value)}
-            placeholder="Buyer / Company Name"
+            placeholder="Customer name"
           />
         </div>
       )}
 
       <textarea
         id="rfq-command-textarea"
-        aria-label={mode === 'rfq' ? 'Wispr Quote Bar or raw IndiaMART RFQ' : 'Cost Vault command syntax'}
+        aria-label={mode === 'rfq' ? 'Speak or paste WhatsApp RFQ message' : 'Type rate update'}
         className="rfq-textarea"
         value={rawText}
         onChange={(e) => onChangeText(e.target.value)}
@@ -138,8 +138,8 @@ export function QuoteComposer({
         }}
         placeholder={
           mode === 'rfq'
-            ? 'Dictate via Wispr Flow or paste RFQ (e.g. SS 304 pipe 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi, GST incl.)'
-            : 'copper cable cost 805 kar do  ·  SS 304 rate update 255'
+            ? 'Paste WhatsApp buyer message or speak with Wispr Flow...'
+            : 'Example: copper cable cost 805 kar do'
         }
       />
 
@@ -152,7 +152,7 @@ export function QuoteComposer({
             onClick={() => onEvaluate(undefined, 'wispr_bar')}
           >
             <Sparkles size={15} />
-            <span>{isBusy ? 'Calculating...' : 'Calculate Quote'}</span>
+            <span>{isBusy ? 'Working...' : 'Get Quote'}</span>
           </button>
         ) : (
           <button
@@ -162,7 +162,7 @@ export function QuoteComposer({
             onClick={onRunRateCommand}
           >
             <RefreshCw size={15} />
-            <span>{isBusy ? 'Updating...' : 'Apply Rate'}</span>
+            <span>{isBusy ? 'Saving...' : 'Save Rate'}</span>
           </button>
         )}
 
@@ -173,18 +173,21 @@ export function QuoteComposer({
             onClick={handleMicToggle}
           >
             {isRecording ? <Square size={14} /> : <Mic size={15} />}
-            <span>{isRecording ? 'Stop Mic' : 'Voice Mic'}</span>
+            <span>{isRecording ? 'Stop' : 'Speak'}</span>
           </button>
         ) : (
           <button type="button" className="btn btn-outline" disabled aria-disabled="true" title={micCap.reason}>
             <MicOff size={14} />
-            <span>Mic Unavailable on HTTP</span>
+            <span>Mic Off (HTTP)</span>
           </button>
         )}
       </div>
 
       {mode === 'rfq' && fixtures.length > 0 && (
         <div className="action-dock" style={{ marginTop: 10 }}>
+          <span className="section-desc" style={{ marginRight: 2 }}>
+            Samples:
+          </span>
           {fixtures.map((fix) => (
             <button
               key={fix.id}
@@ -193,7 +196,7 @@ export function QuoteComposer({
               title={fix.expected_highlight}
               onClick={() => handleSampleTrigger(fix)}
             >
-              <Play size={13} />
+              <Play size={12} />
               <span>{SHORT_CLIP_LABELS[fix.id] || fix.title}</span>
             </button>
           ))}

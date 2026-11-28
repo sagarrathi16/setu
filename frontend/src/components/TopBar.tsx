@@ -27,21 +27,21 @@ export function TopBar({ activeTab, onTabChange, theme, onToggleTheme, status }:
           className={`nav-pill ${activeTab === 'quote' ? 'is-active' : ''}`}
           onClick={() => onTabChange('quote')}
         >
-          Quote Desk
+          Quotes
         </button>
         <button
           type="button"
           className={`nav-pill ${activeTab === 'vault' ? 'is-active' : ''}`}
           onClick={() => onTabChange('vault')}
         >
-          Cost Vault
+          Rate List
         </button>
         <button
           type="button"
           className={`nav-pill ${activeTab === 'wispr' ? 'is-active' : ''}`}
           onClick={() => onTabChange('wispr')}
         >
-          Wispr Pack
+          Voice Pack
         </button>
       </nav>
 
@@ -51,7 +51,7 @@ export function TopBar({ activeTab, onTabChange, theme, onToggleTheme, status }:
           title={status?.fallback_chain.join(' -> ') || 'Local Deterministic Engine'}
         >
           {isLocal ? <Cpu size={14} /> : <ShieldCheck size={14} />}
-          <span>{status?.badge_text || 'Cloud ASR/LLM keys not set — Deterministic Local Engine Active'}</span>
+          <span>{isLocal ? (status?.badge_text || 'Cloud ASR/LLM keys not set — Deterministic Local Engine Active') : 'Voice AI Ready'}</span>
         </div>
 
         <button

@@ -35,7 +35,7 @@ const SAMPLE_BUYER_QUOTE: BuyerQuotePublic = {
 };
 
 describe('BuyerPublicSheet privacy & guard lock behavior', () => {
-  it('disables Dispatch and export links cleanly when AMBER_MARGIN_GUARD is locked', () => {
+  it('disables WhatsApp send and exports cleanly when rate check is locked', () => {
     render(
       <BuyerPublicSheet
         buyerQuote={SAMPLE_BUYER_QUOTE}
@@ -47,7 +47,7 @@ describe('BuyerPublicSheet privacy & guard lock behavior', () => {
       />,
     );
 
-    const dispatchBtn = screen.getByRole('button', { name: /Dispatch Locked \(409\)/i });
+    const dispatchBtn = screen.getByRole('button', { name: /Unlock Rate to Send/i });
     expect(dispatchBtn).toBeDisabled();
     expect(screen.getByText('QUO-2026-0001')).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe('BuyerPublicSheet privacy & guard lock behavior', () => {
 
     const text = container.textContent || '';
     expect(text).not.toMatch(/Jindal Stainless|factory_cost|Floor Margin|Rate Age/i);
-    const dispatchBtn = screen.getByRole('button', { name: /Dispatch & Generate wa\.me/i });
+    const dispatchBtn = screen.getByRole('button', { name: /Send on WhatsApp/i });
     expect(dispatchBtn).toBeEnabled();
   });
 });

@@ -1,6 +1,6 @@
-import { AlertTriangle, CheckCircle2, Lock, RefreshCw, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Lock, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
-import type { DeskQuotePrivate } from '../types';
+import type { DeskQuotePrivate, GuardReason } from '../types';
 
 interface DeskPrivatePanelProps {
   quote: DeskQuotePrivate | null;
@@ -10,11 +10,22 @@ interface DeskPrivatePanelProps {
 }
 
 const inr = (v: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(v);
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
+
+function friendlyReason(r: GuardReason, itemName?: string): string {
+  const label = itemName || r.sku_code;
+  if (r.code === 'STALE_COMMODITY_RATE') {
+    return `${label}: factory cost rate is older than 7 days — confirm today's price.`;
+  }
+  if (r.code === 'BELOW_MOQ') {
+    return `${label}: ${r.detail.replace('MOQ', 'minimum order')}.`;
+  }
+  return `${label}: profit margin dropped below your safe floor.`;
+}
 
 export function DeskPrivatePanel({ quote, onQuickFixRate, onOverrideUnlock, isBusy }: DeskPrivatePanelProps) {
   const [customCosts, setCustomCosts] = useState<Record<number, string>>({});
-  const [overrideNote, setOverrideNote] = useState('Approved by Sales Coordinator');
+  const [showCostDetails, setShowCostDetails] = useState(false);
 
   if (!quote) {
     return null;
@@ -23,58 +34,47 @@ export function DeskPrivatePanel({ quote, onQuickFixRate, onOverrideUnlock, isBu
   const isLocked = quote.guard_status === 'AMBER_LOCKED' && !quote.override_approved;
 
   return (
-    <section className="stack-col" aria-label="Sales Desk Private View">
-      <div className={`guard-banner ${isLocked ? '' : 'is-green'}`} role="region" aria-live="polite">
-        <div className="guard-title">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            {isLocked ? <AlertTriangle size={17} /> : <CheckCircle2 size={17} />}
-            <span>
-              {isLocked
-                ? 'AMBER_MARGIN_GUARD ACTIVE — Dispatch Locked (409)'
-                : quote.override_approved
-                  ? 'GREEN_READY (Override Approved)'
-                  : 'GREEN_READY'}
+    <section className="stack-col" aria-label="Your Private Cost & Profit">
+      {isLocked ? (
+        <div className="guard-banner" role="region" aria-live="polite">
+          <div className="guard-title">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <AlertTriangle size={18} />
+              <span>Rate Check Needed Before Sending</span>
             </span>
-          </span>
-          <span className="tabular" style={{ fontSize: 12 }}>
-            {quote.parse_latency_ms} ms
-          </span>
-        </div>
+          </div>
 
-        {quote.guard_reasons.length > 0 && (
           <ul className="guard-reasons">
             {quote.guard_reasons.map((r) => {
-              const matchingLine = quote.lines.find((l) => l.sku_code === r.sku_code);
+              const line = quote.lines.find((l) => l.sku_code === r.sku_code);
               return (
                 <li key={`${r.code}-${r.sku_code}`} className="guard-reason-item">
-                  <span>
-                    <strong>{r.code}</strong> · {r.detail}
-                  </span>
-                  {r.code === 'STALE_COMMODITY_RATE' && matchingLine && (
+                  <span>{friendlyReason(r, line?.name)}</span>
+                  {r.code === 'STALE_COMMODITY_RATE' && line && (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <input
-                        aria-label={`Updated factory cost for ${matchingLine.sku_code}`}
+                        aria-label={`Today's cost for ${line.sku_code}`}
                         type="number"
                         step="1"
                         className="field-input tabular"
                         style={{ width: 88, minHeight: 34, padding: '4px 8px' }}
-                        value={customCosts[matchingLine.sku_id] ?? String(matchingLine.factory_cost_inr)}
+                        value={customCosts[line.sku_id] ?? String(line.factory_cost_inr)}
                         onChange={(e) =>
-                          setCustomCosts((prev) => ({ ...prev, [matchingLine.sku_id]: e.target.value }))
+                          setCustomCosts((prev) => ({ ...prev, [line.sku_id]: e.target.value }))
                         }
                       />
                       <button
                         type="button"
                         className="btn btn-amber"
-                        style={{ minHeight: 34, padding: '0 12px', fontSize: 12.5 }}
+                        style={{ minHeight: 34, padding: '0 14px', fontSize: 13 }}
                         disabled={isBusy}
                         onClick={() => {
-                          const raw = Number(customCosts[matchingLine.sku_id] ?? matchingLine.factory_cost_inr);
-                          if (raw > 0) void onQuickFixRate(matchingLine.sku_id, raw);
+                          const raw = Number(customCosts[line.sku_id] ?? line.factory_cost_inr);
+                          if (raw > 0) void onQuickFixRate(line.sku_id, raw);
                         }}
                       >
                         <RefreshCw size={13} />
-                        <span>Refresh Rate &amp; Re-Eval</span>
+                        <span>Update &amp; Unlock</span>
                       </button>
                     </span>
                   )}
@@ -82,92 +82,67 @@ export function DeskPrivatePanel({ quote, onQuickFixRate, onOverrideUnlock, isBu
               );
             })}
           </ul>
-        )}
 
-        {isLocked && (
           <div className="inline-fix-row">
-            <input
-              aria-label="Override justification note"
-              className="field-input"
-              style={{ flex: 1, minHeight: 36 }}
-              value={overrideNote}
-              onChange={(e) => setOverrideNote(e.target.value)}
-            />
             <button
               type="button"
               className="btn btn-outline"
-              style={{ minHeight: 36, fontSize: 12.5 }}
-              disabled={isBusy || overrideNote.trim().length < 5}
-              onClick={() => void onOverrideUnlock(overrideNote)}
+              style={{ minHeight: 34, padding: '0 14px', fontSize: 12.5 }}
+              disabled={isBusy}
+              onClick={() => void onOverrideUnlock('Approved by owner')}
             >
-              <ShieldAlert size={14} />
-              <span>Override Lock</span>
+              Send Anyway
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="safe-strip" role="region" aria-live="polite">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14 }}>
+            <CheckCircle2 size={17} />
+            <span>
+              Your Profit: <strong className="tabular">{inr(quote.total_profit_inr)}</strong> ({quote.blended_margin_pct.toFixed(1)}%)
+            </span>
+          </div>
 
-      <div className="card-surface">
-        <div className="section-header" style={{ marginBottom: 8 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <h2 className="section-title" style={{ fontSize: 16 }}>
-              Desk Vault
-            </h2>
+          <button
+            type="button"
+            className="btn btn-outline"
+            style={{ minHeight: 34, padding: '0 12px', fontSize: 12.5 }}
+            onClick={() => setShowCostDetails((v) => !v)}
+          >
+            <Lock size={12} />
+            <span>My Cost</span>
+            {showCostDetails ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+        </div>
+      )}
+
+      {(isLocked || showCostDetails) && (
+        <div className="card-surface">
+          <div className="section-header" style={{ marginBottom: 8 }}>
+            <span style={{ fontWeight: 700, fontSize: 14 }}>Private Cost Breakdown (Hidden from Customer)</span>
             <span className="section-desc tabular">
               Profit {inr(quote.total_profit_inr)} ({quote.blended_margin_pct.toFixed(1)}%)
             </span>
           </div>
-          <span className="tag-chip is-danger">
-            <Lock size={11} />
-            <span>Private Only</span>
-          </span>
+          <div className="receipt-list">
+            {quote.lines.map((ln) => (
+              <div key={ln.sku_code} className="receipt-item" style={{ padding: '10px 12px' }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 13.5 }}>{ln.name}</div>
+                  <div className="section-desc">
+                    Supplier: {ln.supplier_vendor} · Updated {ln.rate_age_days}d ago
+                  </div>
+                </div>
+                <div style={{ textAlign: 'right' }} className="tabular">
+                  <div style={{ fontWeight: 700, fontSize: 13.5 }}>Cost {inr(ln.factory_cost_inr)}/{ln.unit_base}</div>
+                  <div className="section-desc">Margin {ln.margin_pct.toFixed(1)}%</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Item &amp; Mill</th>
-                <th className="num">Qty</th>
-                <th className="num">Cost</th>
-                <th className="num">Age</th>
-                <th className="num">Margin</th>
-              </tr>
-            </thead>
-            <tbody>
-              {quote.lines.map((ln) => {
-                const marginLow = ln.margin_pct < ln.floor_margin_pct;
-                const stale = ln.rate_age_days > 7;
-                return (
-                  <tr key={ln.sku_code}>
-                    <td>
-                      <div style={{ fontWeight: 600 }}>{ln.name}</div>
-                      <div className="section-desc">{ln.supplier_vendor}</div>
-                    </td>
-                    <td className="num tabular">
-                      {ln.requested_qty.toLocaleString('en-IN')} {ln.requested_unit}
-                      {ln.requested_unit !== 'kg' && (
-                        <div className="section-desc">{ln.effective_weight_kg.toLocaleString('en-IN')} kg</div>
-                      )}
-                    </td>
-                    <td className="num tabular">{inr(ln.factory_cost_inr)}</td>
-                    <td className="num">
-                      <span className={`tag-chip ${stale ? 'is-warn' : 'is-ok'}`}>
-                        {ln.rate_age_days}d {stale ? 'STALE' : 'FRESH'}
-                      </span>
-                    </td>
-                    <td className="num">
-                      <span className={`tag-chip ${marginLow ? 'is-danger' : 'is-ok'} tabular`}>
-                        {ln.margin_pct.toFixed(1)}%
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -1,13 +1,4 @@
-"""Headless Playwright browser QA against live keyless container on :3000.
-
-Verifies:
-1. Interactive UI on http://localhost:3000/ (desktop 1440x900 Light + Dark, mobile 390x844)
-2. Zero uncaught console errors / page errors / external CDN HTTP requests
-3. Play & parse bundled WAV clip 2 (triggers AMBER_MARGIN_GUARD 409 lock) -> Cost Refresh -> GREEN_READY -> Dispatch
-4. Wispr 100-term dictionary tab & comparison proof
-5. Simulated remote insecure HTTP origin (window.isSecureContext=false & navigator.mediaDevices=undefined)
-6. Visual screenshots saved to artifacts directory for inspection.
-"""
+"""Headless Playwright browser QA against live keyless container on :3000."""
 
 from __future__ import annotations
 
@@ -30,7 +21,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
             raise RuntimeError("No Chromium/Edge/Chrome browser binary available for Playwright")
 
         # ------------------------------------------------------------------
-        # 1. Desktop 1440x900 Light + Dark + End-to-End Flows + Zero CDN check
+        # 1. Desktop 1440x900 Light + Dark + All Consumer Flows + Zero CDN check
         # ------------------------------------------------------------------
         context = browser.new_context(viewport={"width": 1440, "height": 900})
         page = context.new_page()
@@ -51,7 +42,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         page.on(
             "response",
             lambda res: failed_requests.append(f"{res.status} {res.url}")
-            if res.status >= 400 and "/dispatch" not in res.url  # expected 409 check handled explicitly
+            if res.status >= 400 and "/dispatch" not in res.url
             else None,
         )
 
@@ -62,51 +53,60 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         badge = page.get_by_text("Cloud ASR/LLM keys not set — Deterministic Local Engine Active")
         assert badge.is_visible(), "Keyless engine status badge missing!"
 
-        # Screenshot 1: Light Mode Desktop (Foundry Daylight)
+        # Screenshot 1: Clean Consumer Light Desktop
         page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)
 
-        # Test manual Calculate Quote button explicitly with modified Hinglish query
-        box = page.get_by_role("textbox", name="Wispr Quote Bar or raw IndiaMART RFQ")
+        # Test manual Get Quote button with carton inquiry
+        box = page.get_by_role("textbox", name="Speak or paste WhatsApp RFQ message")
         box.fill("5-Ply corrugated carton box 18x12x12, 500 pcs Chakan HSN 4819 GST extra")
-        page.get_by_role("button", name="Calculate Quote").click()
+        page.get_by_role("button", name="Get Quote").click()
         page.get_by_text("5-Ply Corrugated Carton Box 18x12x12").first.wait_for(timeout=10000)
 
-        # Click all 3 WAV sample buttons & verify audio loads cleanly
-        page.get_by_role("button", name="SS 304 · 800m Bhiwandi").click()
+        # Click all 3 voice samples & verify audio & parser update cleanly
+        page.get_by_role("button", name="SS 304 · 800m").click()
         page.get_by_text("SS 304 ERW Pipe 2 inch Sch 40").first.wait_for(timeout=10000)
-        page.get_by_role("button", name="Flange · MOQ Lock").click()
-        page.get_by_text("BELOW_MOQ").first.wait_for(timeout=10000)
+        page.get_by_role("button", name="Pipe + Flange").click()
+        page.get_by_text("Rate Check Needed Before Sending").wait_for(timeout=10000)
 
-        # Click WAV Clip 2 (Copper Cable >7d Stale -> AMBER_MARGIN_GUARD 409 lock)
-        page.get_by_role("button", name="Copper · Stale Rate").click()
-        page.get_by_text("AMBER_MARGIN_GUARD ACTIVE").wait_for(timeout=10000)
-        assert page.get_by_role("button", name="Dispatch Locked (409)").is_disabled()
+        # Click WAV Clip 2 (Copper Cable >7d Stale -> friendly Rate Check Lock)
+        page.get_by_role("button", name="Copper Cable").click()
+        page.get_by_text("factory cost rate is older than 7 days").wait_for(timeout=10000)
+        assert page.get_by_role("button", name="Unlock Rate to Send").is_disabled()
         page.screenshot(path=str(screenshots_dir / "bhaavbol-amber-lock.png"), full_page=True)
 
-        # Inline refresh rate to clear STALE_COMMODITY_RATE -> GREEN_READY -> Dispatch -> verify wa.me href
-        page.get_by_role("button", name="Refresh Rate & Re-Eval").click()
-        page.get_by_text("GREEN_READY").first.wait_for(timeout=10000)
-        dispatch_btn = page.get_by_role("button", name="Dispatch & Generate wa.me")
+        # Inline Update & Unlock -> Send on WhatsApp -> verify Open WhatsApp href
+        page.get_by_role("button", name="Update & Unlock").click()
+        page.get_by_text("Your Profit:").first.wait_for(timeout=10000)
+        dispatch_btn = page.get_by_role("button", name="Send on WhatsApp")
         assert dispatch_btn.is_enabled()
         dispatch_btn.click()
-        page.get_by_role("button", name="Copy WhatsApp Text").wait_for(timeout=10000)
-        wa_link = page.get_by_role("link", name="Open wa.me")
+        page.get_by_role("button", name="Copy Text").wait_for(timeout=10000)
+        wa_link = page.get_by_role("link", name="Open WhatsApp")
         assert wa_link.get_attribute("href", timeout=5000).startswith("https://wa.me/?text=")
 
-        # Toggle Dark Mode and capture Wispr 100-Term Pack view
+        # Toggle Dark Mode and capture Voice Pack tab
         page.get_by_role("button", name="Switch to Dark theme").click()
-        page.get_by_role("button", name="Wispr Pack").click()
+        page.get_by_role("button", name="Voice Pack").click()
         page.get_by_text("Generic ASR vs. Wispr 100-Term Industrial Dictionary").wait_for(timeout=10000)
         page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
 
-        # Verify 0 private vault strings inside Buyer Public Sheet preview
-        page.get_by_role("button", name="Quote Desk").click()
+        # Verify 0 private vault strings inside Customer Quote sheet
+        page.get_by_role("button", name="Quotes").click()
         buyer_sheet = page.get_by_label("Buyer Public Quotation Sheet").inner_text()
         for leak_term in ("factory_cost", "Polycab Halol Plant", "Floor Margin", "Rate Age"):
-            assert leak_term not in buyer_sheet, f"Leaked '{leak_term}' inside Buyer Sheet!"
+            assert leak_term not in buyer_sheet, f"Leaked '{leak_term}' inside Customer Quote!"
 
         # ------------------------------------------------------------------
-        # 2. Remote Insecure HTTP Origin Simulation (isSecureContext = false)
+        # 2. Check Laptop 1200x800 (Zero horizontal clipping!)
+        # ------------------------------------------------------------------
+        laptop_ctx = browser.new_context(viewport={"width": 1200, "height": 800})
+        laptop_page = laptop_ctx.new_page()
+        laptop_page.goto(base_url, wait_until="networkidle")
+        laptop_page.get_by_text("QUO-2026-").first.wait_for(timeout=10000)
+        assert not laptop_page.evaluate("document.documentElement.scrollWidth > window.innerWidth"), "1200px overflow!"
+
+        # ------------------------------------------------------------------
+        # 3. Remote Insecure HTTP Origin Simulation (isSecureContext = false)
         # ------------------------------------------------------------------
         insecure_ctx = browser.new_context(viewport={"width": 1280, "height": 800})
         insecure_page = insecure_ctx.new_page()
@@ -120,12 +120,12 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
             """
         )
         insecure_page.goto(base_url, wait_until="networkidle")
-        insecure_page.get_by_text("Mic Unavailable on HTTP").wait_for(timeout=10000)
+        insecure_page.get_by_text("Mic Off (HTTP)").wait_for(timeout=10000)
         insecure_page.get_by_text("non-HTTPS remote IP").wait_for(timeout=10000)
         assert not insecure_errors, f"Insecure HTTP origin had errors: {insecure_errors}"
 
         # ------------------------------------------------------------------
-        # 3. Mobile 390x844 Clean Responsive Layout
+        # 4. Mobile 390x844 Clean Responsive Layout
         # ------------------------------------------------------------------
         mobile_ctx = browser.new_context(viewport={"width": 390, "height": 844})
         mobile_page = mobile_ctx.new_page()
@@ -141,7 +141,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         assert not failed_requests, f"Failed requests: {failed_requests}"
 
         browser.close()
-        print("PASS: All Playwright desktop/dark/mobile/insecure-HTTP & zero-CDN QA checks green!")
+        print("PASS: All Playwright desktop/laptop/dark/mobile/insecure-HTTP & zero-CDN QA checks green!")
 
 
 if __name__ == "__main__":
