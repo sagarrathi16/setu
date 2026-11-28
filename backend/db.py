@@ -124,7 +124,7 @@ FREIGHT_HUB_SEEDS: list[tuple[str, str, float, float, float, str]] = [
     ("Ex-Works", "ex works exworks ex godown pickup self pickup", 0.0, 1.0, 0.0, "Same Day Pickup"),
     ("Bhiwandi", "bhiwandi biwandi bhivandi vivandi viwandi thane mumbai kalyan भिवंडी भिवांडी", 2.10, 1.25, 1200.0, "Next Day"),
     ("Taloja", "taloja navi mumbai panvel midc", 1.95, 1.25, 1200.0, "Next Day"),
-    ("Chakan", "chakan chakkan choke on pune bhosari pimpri chinchwad midc चाकन पुणे", 2.40, 1.25, 1500.0, "1-2 Days"),
+    ("Chakan", "chakan chakkan chakna choke on pune bhosari pimpri chinchwad midc चाकन पुणे", 2.40, 1.25, 1500.0, "1-2 Days"),
     ("Peenya", "peenya peena pina pinya bengaluru bangalore blr bommasandra पीन्या बेंगलुरु", 3.80, 1.25, 2200.0, "2-3 Days"),
     ("Vapi", "vapi ankleshwar gujarat silvassa daman", 2.30, 1.25, 1400.0, "1-2 Days"),
     ("Faridabad", "faridabad noida delhi ncr okhla ballabgarh", 4.20, 1.25, 2500.0, "3-4 Days"),
@@ -591,6 +591,12 @@ def init_db(db_path: Path | None = None) -> None:
                 ) VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 FREIGHT_HUB_SEEDS,
+            )
+        else:
+            # Refresh alias strings idempotently so persisted Docker volumes pick up new ASR typos
+            conn.executemany(
+                "UPDATE freight_hubs SET aliases = ? WHERE hub_name = ?",
+                [(aliases, hub_name) for hub_name, aliases, *_ in FREIGHT_HUB_SEEDS],
             )
         conn.commit()
     finally:

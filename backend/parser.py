@@ -177,8 +177,10 @@ def _normalize_indian_numbers(text: str) -> str:
         if src in s:
             s = s.replace(src, dst)
 
-    # Rescue common English ASR collision for Hinglish 'dhai ton' ("Triton" / "tri-ton")
+    # Rescue common English ASR collision for Hinglish 'dhai ton' ("Triton" / "tri-ton"), S.C.H., and hub typos
     s = re.sub(r"\b(?:tri[\s-]*ton)\b", "2.5 ton", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bs\.c\.h\.?\b", "Sch", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bchakna\b", "Chakan", s, flags=re.IGNORECASE)
 
     # Recombine split hundreds from ASR ("100 and 20 meter" -> "120 meter", avoiding clause splits on "and")
     s = re.sub(
@@ -264,10 +266,10 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
     """Resolve 'X nahi Y' across quantities, schedules, grades, tax mode, discount, and hubs."""
     s = text
 
-    # 1. Quantity self-corrections: "500 meter nahi 800 meter", "500 nahi 800 meter", "200 kg cancel 1.5 ton"
+    # 1. Quantity self-corrections: "500 meter nahi 800 meter", "500, nahi 800 meter", "200 kg cancel 1.5 ton"
     unit_pat = "|".join(re.escape(u) for u in UNIT_ALIASES)
     s = re.sub(
-        rf"\b(\d+(?:\.\d+)?)\s*({unit_pat})?\s+{CORRECTION_MARKERS}\s+(\d+(?:\.\d+)?)\s*({unit_pat})?\b",
+        rf"\b(\d+(?:\.\d+)?)\s*({unit_pat})?[,\s]+{CORRECTION_MARKERS}[,\s]+(\d+(?:\.\d+)?)\s*({unit_pat})?\b",
         lambda m: f"{m.group(3)} {m.group(4) or m.group(2) or ''}".strip(),
         s,
         flags=re.IGNORECASE,
@@ -275,7 +277,7 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
 
     # 2. Schedule self-corrections: "Sch 40 nahi Sch 80", "schedule 10 cancel 40"
     s = re.sub(
-        rf"\b(?:sch(?:edule)?\s*-?\s*(?:10|40|80))\s+{CORRECTION_MARKERS}\s+(?:sch(?:edule)?\s*-?\s*)?(10|40|80)\b",
+        rf"\b(?:sch(?:edule)?\s*-?\s*(?:10|40|80))[,\s]+{CORRECTION_MARKERS}[,\s]+(?:sch(?:edule)?\s*-?\s*)?(10|40|80)\b",
         lambda m: f"Sch {m.group(1)}",
         s,
         flags=re.IGNORECASE,
@@ -283,7 +285,7 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
 
     # 3. Grade self-corrections: "316 nahi 304", "SS 304 cancel SS 316L", "copper nahi aluminium"
     s = re.sub(
-        rf"\b(?:ss\s*)?(?:202|304l?|316l?|ms|gi|copper|cu|aluminium|alu)\s+{CORRECTION_MARKERS}\s+((?:ss\s*)?(?:202|304l?|316l?|ms|gi|copper|cu|aluminium|alu))\b",
+        rf"\b(?:ss\s*)?(?:202|304l?|316l?|ms|gi|copper|cu|aluminium|alu)[,\s]+{CORRECTION_MARKERS}[,\s]+((?:ss\s*)?(?:202|304l?|316l?|ms|gi|copper|cu|aluminium|alu))\b",
         lambda m: m.group(1),
         s,
         flags=re.IGNORECASE,
@@ -291,7 +293,7 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
 
     # 4. Size / dimension self-corrections: "1 inch nahi 2 inch", "50nb nahi 80nb"
     s = re.sub(
-        rf"\b(?:\d+(?:\.\d+)?\s*(?:inch|in|\"|nb|sqmm|ply))\s+{CORRECTION_MARKERS}\s+(\d+(?:\.\d+)?\s*(?:inch|in|\"|nb|sqmm|ply))",
+        rf"\b(?:\d+(?:\.\d+)?\s*(?:inch|in|\"|nb|sqmm|ply))[,\s]+{CORRECTION_MARKERS}[,\s]+(\d+(?:\.\d+)?\s*(?:inch|in|\"|nb|sqmm|ply))",
         lambda m: m.group(1),
         s,
         flags=re.IGNORECASE,
@@ -299,13 +301,13 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
 
     # 5. GST mode self-corrections: "extra nahi inclusive" or "inclusive cancel extra"
     s = re.sub(
-        rf"\b(?:gst\s*)?(?:extra|excl(?:usive)?)\s+{CORRECTION_MARKERS}\s+(?:gst\s*)?(inclusive|incl)\b",
+        rf"\b(?:gst\s*)?(?:extra|excl(?:usive)?)[,\s]+{CORRECTION_MARKERS}[,\s]+(?:gst\s*)?(inclusive|incl)\b",
         "GST inclusive",
         s,
         flags=re.IGNORECASE,
     )
     s = re.sub(
-        rf"\b(?:gst\s*)?(?:inclusive|incl)\s+{CORRECTION_MARKERS}\s+(?:gst\s*)?(extra|exclusive)\b",
+        rf"\b(?:gst\s*)?(?:inclusive|incl)[,\s]+{CORRECTION_MARKERS}[,\s]+(?:gst\s*)?(extra|exclusive)\b",
         "GST extra",
         s,
         flags=re.IGNORECASE,
@@ -313,18 +315,18 @@ def _reduce_self_corrections(text: str, hub_aliases: list[tuple[str, str]]) -> s
 
     # 6. Discount self-corrections: "5% nahi 12% discount"
     s = re.sub(
-        rf"\b\d+(?:\.\d+)?\s*%\s*{CORRECTION_MARKERS}\s+(\d+(?:\.\d+)?\s*%)\b",
+        rf"\b\d+(?:\.\d+)?\s*%[,\s]*{CORRECTION_MARKERS}[,\s]+(\d+(?:\.\d+)?\s*%)\b",
         lambda m: m.group(1),
         s,
         flags=re.IGNORECASE,
     )
 
-    # 7. City/hub self-corrections: "Peenya nahi Bhiwandi", "Ex-Works nahi Chakan"
+    # 7. City/hub self-corrections: "Peenya nahi Bhiwandi", "peenya nahi, Chakan"
     all_alias_words = sorted({al for al, _ in hub_aliases if len(al) >= 3}, key=len, reverse=True)
     alias_pat = "|".join(re.escape(a) for a in all_alias_words)
     if alias_pat:
         s = re.sub(
-            rf"\b(?:{alias_pat})\s+{CORRECTION_MARKERS}\s+({alias_pat})\b",
+            rf"\b(?:{alias_pat})[,\s]+{CORRECTION_MARKERS}[,\s]+({alias_pat})\b",
             lambda m: m.group(1),
             s,
             flags=re.IGNORECASE,
@@ -477,9 +479,11 @@ def _extract_qty_and_unit(clause: str, sku: dict[str, Any]) -> tuple[float, str]
         num = float(m.group(1))
         u_raw = m.group(2).lower()
         unit = UNIT_ALIASES[u_raw]
-        # Avoid interpreting single-letter 'm' after schedule/grade unintentionally when another clear unit exists
-        before = clause[max(0, m.start() - 10):m.start()].lower()
-        if u_raw == "m" and ("sch" in before or "ss" in before):
+        # Only ignore 'm' immediately attached to schedule/alloy digits (e.g. "Sch 40m", "SS 304m")
+        imm_before = clause[max(0, m.start() - 6):m.start()].lower()
+        if u_raw == "m" and m.group(1) in {"10", "40", "80", "202", "304", "316"} and (
+            "sch" in imm_before or "ss" in imm_before
+        ):
             continue
         valid_matches.append((num, unit))
 

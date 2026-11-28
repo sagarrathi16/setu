@@ -144,3 +144,18 @@ def test_codemix_spoken_number_words_and_devanagari(isolated_db: Path):
     assert "PIPE-SS304-ERW-80NB-SCH40" in comma_single.clauses[0].sku["sku_code"]
     assert comma_single.clauses[0].requested_qty == pytest.approx(2.0)
     assert comma_single.clauses[0].requested_unit == "ton"
+
+    # Regression: '150 m' following 'SCH 80,' & comma after 'nahi' with 'Chakna' ASR drift
+    spoken = parse_rfq_text(
+        "304 seamless pipe, 1 inch SCH 80, 150 m + 25 piece 1 inch SS, 304 elbow, peenya nahi, Chakna bhejo, GST inclusive.",
+        db_path=isolated_db,
+    )
+    assert spoken.buyer_city == "Chakan"
+    assert spoken.gst_mode == "inclusive"
+    assert len(spoken.clauses) == 2
+    assert "PIPE-SS304-SMLS-25NB-SCH80" in spoken.clauses[0].sku["sku_code"]
+    assert spoken.clauses[0].requested_qty == pytest.approx(150.0)
+    assert spoken.clauses[0].requested_unit == "meter"
+    assert "FIT-SS304-ELB-25NB" in spoken.clauses[1].sku["sku_code"]
+    assert spoken.clauses[1].requested_qty == pytest.approx(25.0)
+    assert spoken.clauses[1].requested_unit == "pcs"
