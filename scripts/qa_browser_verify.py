@@ -87,7 +87,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         # Toggle Dark Mode and capture Voice Pack tab
         page.get_by_role("button", name="Switch to Dark theme").click()
         page.get_by_role("button", name="Voice Pack").click()
-        page.get_by_text("Generic ASR vs. Wispr 100-Term Industrial Dictionary").wait_for(timeout=10000)
+        page.get_by_text("Normal Voice Typing vs. Wispr Dictionary").wait_for(timeout=10000)
         page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
 
         # Verify 0 private vault strings inside Customer Quote sheet

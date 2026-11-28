@@ -1,11 +1,18 @@
-import { CheckCircle2, Download, Sparkles } from 'lucide-react';
+import { CheckCircle2, Download, Search, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { fetchWisprPack } from '../api/client';
 import type { WisprPack } from '../types';
 
+const SHORT_SCENARIO_LABELS: Record<string, string> = {
+  'cmp-ss304': 'SS 304 Pipe',
+  'cmp-cable': 'Copper Cable',
+  'cmp-carton': 'Carton 5% GST',
+};
+
 export function WisprPackView() {
   const [pack, setPack] = useState<WisprPack | null>(null);
   const [catFilter, setCatFilter] = useState<string>('All');
+  const [query, setQuery] = useState('');
   const [activeCompareId, setActiveCompareId] = useState<string>('cmp-ss304');
 
   useEffect(() => {
@@ -15,20 +22,30 @@ export function WisprPackView() {
   if (!pack) {
     return (
       <section className="hero-surface">
-        <div className="section-title">Loading Voice Dictionary...</div>
+        <div className="section-title">Loading Voice Pack...</div>
       </section>
     );
   }
 
   const categories = ['All', ...Array.from(new Set(pack.terms.map((t) => t.category)))];
-  const visibleTerms = catFilter === 'All' ? pack.terms : pack.terms.filter((t) => t.category === catFilter);
+  const visibleTerms = pack.terms.filter((t) => {
+    if (catFilter !== 'All' && t.category !== catFilter) return false;
+    if (!query.trim()) return true;
+    const q = query.trim().toLowerCase();
+    return t.term.toLowerCase().includes(q) || t.spoken_hint.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+  });
   const activeCompare = pack.comparisons.find((c) => c.id === activeCompareId) || pack.comparisons[0];
 
   return (
     <section className="stack-col">
       <div className="hero-surface">
         <div className="section-header">
-          <h1 className="section-title">Generic ASR vs. Wispr {pack.term_count}-Term Industrial Dictionary</h1>
+          <div>
+            <h1 className="section-title">Normal Voice Typing vs. Wispr Dictionary</h1>
+            <p className="section-desc">
+              Teaches Wispr Flow Desktop all {pack.term_count} Indian pipe grades, cable ratings, HSN codes &amp; industrial hubs.
+            </p>
+          </div>
           <a
             className="btn btn-primary"
             href="/api/wispr/dictionary.json?download=true"
@@ -36,47 +53,45 @@ export function WisprPackView() {
             style={{ textDecoration: 'none' }}
           >
             <Download size={15} />
-            <span>Download 100-Term Pack (.json)</span>
+            <span>Download {pack.term_count}-Word Pack</span>
           </a>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+        <div className="mode-toggle-row" style={{ marginBottom: 16 }} role="tablist" aria-label="Voice accuracy examples">
           {pack.comparisons.map((cmp) => (
             <button
               key={cmp.id}
               type="button"
+              role="tab"
+              aria-selected={cmp.id === activeCompare.id}
               className={`mode-btn ${cmp.id === activeCompare.id ? 'is-active' : ''}`}
               onClick={() => setActiveCompareId(cmp.id)}
             >
-              {cmp.scenario}
+              {SHORT_SCENARIO_LABELS[cmp.id] || cmp.scenario}
             </button>
           ))}
         </div>
 
         <div className="compare-grid">
           <div className="compare-box">
-            <div style={{ fontWeight: 700, marginBottom: 6 }}>Normal Voice Typing</div>
-            <p style={{ margin: '0 0 10px', fontSize: 13.5 }}>
-              &ldquo;{activeCompare.generic_asr}&rdquo;
-            </p>
+            <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 14 }}>Without Dictionary</div>
+            <p className="compare-quote">&ldquo;{activeCompare.generic_asr}&rdquo;</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {activeCompare.spec_errors_generic.map((err) => (
                 <span key={err} className="tag-chip is-danger">
-                  {err}
+                  {err.replace('->', '→')}
                 </span>
               ))}
             </div>
           </div>
 
           <div className="compare-box is-wispr">
-            <div style={{ fontWeight: 700, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <CheckCircle2 size={15} />
-              <span>Wispr {pack.term_count}-Term Dictionary</span>
+            <div style={{ fontWeight: 700, marginBottom: 8, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <CheckCircle2 size={16} />
+              <span>With Wispr Dictionary</span>
             </div>
-            <p style={{ margin: '0 0 10px', fontSize: 13.5 }}>
-              &ldquo;{activeCompare.wispr_dictionary}&rdquo;
-            </p>
-            <span className="tag-chip" style={{ background: 'rgba(255,255,255,0.75)', color: '#14532d' }}>
+            <p className="compare-quote">&ldquo;{activeCompare.wispr_dictionary}&rdquo;</p>
+            <span className="tag-chip" style={{ background: 'rgba(255,255,255,0.78)', color: '#14532d' }}>
               <Sparkles size={12} />
               <span>{activeCompare.accuracy_delta}</span>
             </span>
@@ -85,47 +100,52 @@ export function WisprPackView() {
       </div>
 
       <div className="card-surface">
-        <div className="section-header">
+        <div className="section-header" style={{ marginBottom: 12 }}>
           <h2 className="section-title" style={{ fontSize: 16 }}>
-            {visibleTerms.length} / {pack.term_count} Dictionary Terms
+            Included Words ({visibleTerms.length} of {pack.term_count})
           </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {categories.slice(0, 8).map((c) => (
-              <button
-                key={c}
-                type="button"
-                className={`mode-btn ${catFilter === c ? 'is-active' : ''}`}
-                onClick={() => setCatFilter(c)}
-              >
-                {c}
-              </button>
-            ))}
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 240 }}>
+            <Search size={16} style={{ color: 'var(--md-on-surface-variant)' }} />
+            <input
+              aria-label="Filter dictionary words"
+              className="field-input"
+              style={{ minHeight: 36, padding: '6px 12px' }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Find word (e.g. 304, Bhiwandi, HSN)"
+            />
           </div>
         </div>
 
-        <div className="table-wrap" style={{ maxHeight: 340, overflowY: 'auto' }}>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Term</th>
-                <th>Type</th>
-                <th>Spoken As</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visibleTerms.map((t, idx) => (
-                <tr key={t.term}>
-                  <td className="tabular">{idx + 1}</td>
-                  <td style={{ fontWeight: 600 }}>{t.term}</td>
-                  <td>
-                    <span className="tag-chip">{t.category}</span>
-                  </td>
-                  <td className="section-desc">{t.spoken_hint}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
+          {categories.slice(0, 9).map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={`mode-btn ${catFilter === c ? 'is-active' : ''}`}
+              style={{ minHeight: 32, padding: '0 12px', fontSize: 12.5 }}
+              onClick={() => setCatFilter(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="term-grid">
+          {visibleTerms.map((t) => (
+            <div key={t.term} className="term-card">
+              <div className="term-card-top">
+                <strong style={{ fontSize: 14 }}>{t.term}</strong>
+                <span className="tag-chip" style={{ fontSize: 11, padding: '2px 8px' }}>
+                  {t.category}
+                </span>
+              </div>
+              <div className="section-desc" style={{ fontSize: 12.5 }}>
+                &ldquo;{t.spoken_hint}&rdquo;
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
