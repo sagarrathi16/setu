@@ -65,19 +65,33 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         # Screenshot 1: Light Mode Desktop (Foundry Daylight)
         page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)
 
+        # Test manual Calculate Quote button explicitly with modified Hinglish query
+        box = page.get_by_role("textbox", name="Wispr Quote Bar or raw IndiaMART RFQ")
+        box.fill("5-Ply corrugated carton box 18x12x12, 500 pcs Chakan HSN 4819 GST extra")
+        page.get_by_role("button", name="Calculate Quote").click()
+        page.get_by_text("5-Ply Corrugated Carton Box 18x12x12").first.wait_for(timeout=10000)
+
+        # Click all 3 WAV sample buttons & verify audio loads cleanly
+        page.get_by_role("button", name="SS 304 · 800m Bhiwandi").click()
+        page.get_by_text("SS 304 ERW Pipe 2 inch Sch 40").first.wait_for(timeout=10000)
+        page.get_by_role("button", name="Flange · MOQ Lock").click()
+        page.get_by_text("BELOW_MOQ").first.wait_for(timeout=10000)
+
         # Click WAV Clip 2 (Copper Cable >7d Stale -> AMBER_MARGIN_GUARD 409 lock)
         page.get_by_role("button", name="Copper · Stale Rate").click()
         page.get_by_text("AMBER_MARGIN_GUARD ACTIVE").wait_for(timeout=10000)
         assert page.get_by_role("button", name="Dispatch Locked (409)").is_disabled()
         page.screenshot(path=str(screenshots_dir / "bhaavbol-amber-lock.png"), full_page=True)
 
-        # Inline refresh rate to clear STALE_COMMODITY_RATE -> GREEN_READY -> Dispatch
+        # Inline refresh rate to clear STALE_COMMODITY_RATE -> GREEN_READY -> Dispatch -> verify wa.me href
         page.get_by_role("button", name="Refresh Rate & Re-Eval").click()
         page.get_by_text("GREEN_READY").first.wait_for(timeout=10000)
         dispatch_btn = page.get_by_role("button", name="Dispatch & Generate wa.me")
         assert dispatch_btn.is_enabled()
         dispatch_btn.click()
         page.get_by_role("button", name="Copy WhatsApp Text").wait_for(timeout=10000)
+        wa_link = page.get_by_role("link", name="Open wa.me")
+        assert wa_link.get_attribute("href", timeout=5000).startswith("https://wa.me/?text=")
 
         # Toggle Dark Mode and capture Wispr 100-Term Pack view
         page.get_by_role("button", name="Switch to Dark theme").click()

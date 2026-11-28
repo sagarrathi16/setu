@@ -79,6 +79,7 @@ export function QuoteComposer({
     setActiveWavUrl(url);
     if (audioRef.current) {
       audioRef.current.src = url;
+      audioRef.current.load();
       void audioRef.current.play().catch(() => {});
     }
     onPlayAndParseFixture(fix);

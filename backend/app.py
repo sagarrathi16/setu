@@ -10,7 +10,8 @@ from typing import Any
 try:
     from dotenv import load_dotenv
 
-    load_dotenv(override=False)
+    if os.getenv("BHAAVBOL_IGNORE_DOTENV") != "1":
+        load_dotenv(override=False)
 except ImportError:
     pass
 

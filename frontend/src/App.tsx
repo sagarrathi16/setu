@@ -62,6 +62,13 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const formatApiError = (err: unknown, fallback: string) => {
+    if (err instanceof TypeError && /fetch/i.test(err.message)) {
+      return 'Backend connection lost — ensure BhaavBol is running on http://localhost:3000.';
+    }
+    return err instanceof Error ? err.message : fallback;
+  };
+
   const handleEvaluate = async (
     overrideText?: string,
     sourceChannel: 'wispr_bar' | 'whatsapp_paste' | 'indiamart_paste' | 'wav_fixture' | 'live_mic' = 'wispr_bar',
@@ -79,7 +86,7 @@ export function App() {
       });
       setEvaluation(res);
     } catch (err) {
-      setBannerMsg(err instanceof Error ? err.message : 'Evaluation failed');
+      setBannerMsg(formatApiError(err, 'Evaluation failed'));
     } finally {
       setIsBusy(false);
     }
@@ -94,7 +101,7 @@ export function App() {
       setBannerMsg(`Updated ${res.updated_count} SKU rates & cleared staleness locks.`);
       await refreshStatus();
     } catch (err) {
-      setBannerMsg(err instanceof Error ? err.message : 'Rate command failed');
+      setBannerMsg(formatApiError(err, 'Rate command failed'));
     } finally {
       setIsBusy(false);
     }
@@ -103,12 +110,15 @@ export function App() {
   const handlePlayAndParseFixture = async (fix: WavFixture) => {
     setIsBusy(true);
     setMicNotice(null);
+    setBannerMsg(null);
     try {
       const asr = await transcribeFixtureOrAudio({ fixtureId: fix.id });
       const transcript = asr.transcript || fix.transcript;
       setRawText(transcript);
       if (asr.notice) setMicNotice(asr.notice);
       await handleEvaluate(transcript, 'wav_fixture');
+    } catch (err) {
+      setBannerMsg(formatApiError(err, 'Sample audio parse failed'));
     } finally {
       setIsBusy(false);
     }
@@ -116,6 +126,7 @@ export function App() {
 
   const handleLiveMicAudio = async (wavBlob: Blob) => {
     setIsBusy(true);
+    setBannerMsg(null);
     try {
       const asr = await transcribeFixtureOrAudio({ wavBlob, filename: 'live_mic.wav' });
       if (asr.ok && asr.transcript) {
@@ -125,6 +136,8 @@ export function App() {
       } else {
         setMicNotice(asr.notice || 'Cloud ASR key not set — paste text or use bundled WAV clips.');
       }
+    } catch (err) {
+      setBannerMsg(formatApiError(err, 'Audio upload failed'));
     } finally {
       setIsBusy(false);
     }
@@ -132,10 +145,13 @@ export function App() {
 
   const handleQuickFixRate = async (skuId: number, newCost: number) => {
     setIsBusy(true);
+    setBannerMsg(null);
     try {
       await updateSkuRate(skuId, newCost);
       await refreshStatus();
       await handleEvaluate(rawText, 'wispr_bar');
+    } catch (err) {
+      setBannerMsg(formatApiError(err, 'Rate update failed'));
     } finally {
       setIsBusy(false);
     }
@@ -144,6 +160,7 @@ export function App() {
   const handleDispatch = async () => {
     if (!evaluation) return;
     setIsBusy(true);
+    setBannerMsg(null);
     try {
       const res = await dispatchQuote(evaluation.quote_id, evaluation.desk_private.override_approved);
       if (res.ok) {
@@ -151,6 +168,8 @@ export function App() {
       } else {
         setBannerMsg(res.conflict.message);
       }
+    } catch (err) {
+      setBannerMsg(formatApiError(err, 'Dispatch failed'));
     } finally {
       setIsBusy(false);
     }
@@ -159,6 +178,7 @@ export function App() {
   const handleOverrideUnlock = async (note: string) => {
     if (!evaluation) return;
     setIsBusy(true);
+    setBannerMsg(null);
     try {
       const res = await dispatchQuote(evaluation.quote_id, true, note);
       if (res.ok) {
@@ -172,6 +192,8 @@ export function App() {
             : null,
         );
       }
+    } catch (err) {
+      setBannerMsg(formatApiError(err, 'Override unlock failed'));
     } finally {
       setIsBusy(false);
     }
