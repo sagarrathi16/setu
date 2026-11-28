@@ -169,8 +169,8 @@ def get_runtime_asr_status() -> dict[str, Any]:
         },
         "fallback_chain": [
             "Sarvam saaras:v4",
-            "Deepgram nova-3",
             "Groq whisper-large-v3-turbo",
+            "Deepgram nova-3",
             "Local Deterministic Engine",
         ],
         "unit_economics": {

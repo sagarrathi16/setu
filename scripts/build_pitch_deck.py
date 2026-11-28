@@ -399,7 +399,8 @@ def _find_browser() -> str | None:
 
 def main() -> None:
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(DECK_HTML, encoding="utf-8")
+    if not OUT_HTML.is_file():
+        OUT_HTML.write_text(DECK_HTML, encoding="utf-8")
 
     browser = _find_browser()
     if not browser:

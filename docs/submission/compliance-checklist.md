@@ -1,7 +1,7 @@
 # Submission Readiness & Pre-Submit Verification Checklist: `Setu`
 
 **Event:** India Runs on Voice | Scaler × Wispr Flow (`https://hackos.scaler.com/wispr/`)  
-**Target Build Repo:** `https://github.com/sagarrathi16/Project101` *(root `docker-compose.yml` mandatory)*  
+**Target Build Repo:** `https://github.com/sagarrathi16/setu` *(root `docker-compose.yml` mandatory)*  
 **Submission Window:** Check live HackOS dashboard timer (`29 Nov` / `30 Nov 23:59 IST`, one submission only)
 
 ---
@@ -14,13 +14,13 @@
 | **`This build is`** | `A new idea` *(Round 1 does not affect Round 2 score per live `dashboard.html` FAQ)* | Ready |
 | **`Theme`** | `Livelihoods and small business` | Ready |
 | **`Code on GitHub` (`repo`)** | • Strictly **Public** on GitHub (verified HTTP 200 logged out).<br>• Root **`docker-compose.yml`** builds & runs on **`ports: - "3000:3000"`**.<br>• Opening `http://localhost:3000/` loads interactive **`Setu`** React UI (not raw API JSON).<br>• Boots **cleanly without `.env` and without any API keys** (`"Cloud ASR/LLM keys not set — Deterministic Local Engine Active"` badge displayed + red `"Live mic denied — API key not set"` without key names).<br>• `.env.example` contains placeholders only; **zero** `.env` committed.<br>• **`>= 300` lines** of original code written during hackathon window. | Ready |
-| **`YouTube Demo` (`demo`)** | • Public or Unlisted YouTube link, strictly **`<= 180 seconds` (`<= 3:00`)** (`2:40` script in `pitch-and-demo.md`). | Pending Recording |
+| **`YouTube Demo` (`demo`)** | • Public or Unlisted YouTube link, strictly **`<= 180 seconds` (`<= 3:00`)** (`Setu.mp4`: `2:53`). | Ready (`Setu.mp4`) |
 | **`Pitch Deck PDF` (`deck`)** | • **`<= 30` pages** (`10` crisp slides in `setu-pitch-deck.pdf`), **selectable text** (*"We read the words in your deck, not the pictures"*). | Ready (`setu-pitch-deck.pdf`) |
 | **`Live Link` (`deployed`, Optional)** | Only include if reliably reachable & keyless over HTTPS; skip rather than risking a broken tunnel. | Optional |
 
 ---
 
-## 2. Automated Verification Commands (Run After Final Code Edit Inside `C:\Users\sagar\Projects\bhaavbol`)
+## 2. Automated Verification Commands (Run After Final Code Edit Inside `C:\Users\sagar\Projects\setu`)
 
 ```powershell
 # --- STEP A: Repository Hygiene & Anti-CDN / Anti-Secret Audit ---
@@ -49,8 +49,8 @@ try {
     docker compose up --build -d
     Start-Sleep -Seconds 6
     $page = Invoke-WebRequest -UseBasicParsing "http://localhost:3000/"
-    if ($page.StatusCode -ne 200 -or $page.Content -notmatch "BhaavBol") {
-        throw "FAIL: :3000 did not serve interactive BhaavBol UI!"
+    if ($page.StatusCode -ne 200 -or $page.Content -notmatch "Setu") {
+        throw "FAIL: :3000 did not serve interactive Setu UI!"
     }
     $status = Invoke-RestMethod "http://localhost:3000/api/status"
     Write-Output ($status | ConvertTo-Json -Depth 4)

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import time
+from collections import OrderedDict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -15,7 +17,7 @@ try:
 except ImportError:
     pass
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -55,6 +57,47 @@ STATIC_DIST_DIR = Path(
     or os.getenv("BHAAVBOL_STATIC_DIR")
     or (Path(__file__).resolve().parent.parent / "frontend" / "dist")
 )
+
+MAX_ASR_AUDIO_BYTES = 2 * 1024 * 1024  # 2 MB (~64s 16 kHz mono WAV)
+_ASR_IP_HITS: OrderedDict[str, deque[float]] = OrderedDict()
+_ASR_GLOBAL_HITS: deque[float] = deque()
+
+
+def _client_ip(request: Request) -> str:
+    forwarded = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if forwarded:
+        return forwarded
+    return request.client.host if request.client else "unknown"
+
+
+def _allow_live_cloud_asr(ip: str) -> bool:
+    """Protect free ASR credits on public hosted instances with bounded per-IP and global windows."""
+    max_per_min = int(os.getenv("SETU_ASR_MAX_PER_MIN", "15"))
+    max_per_hour = int(os.getenv("SETU_ASR_MAX_PER_HOUR", "120"))
+    now = time.monotonic()
+
+    while _ASR_GLOBAL_HITS and now - _ASR_GLOBAL_HITS[0] > 3600.0:
+        _ASR_GLOBAL_HITS.popleft()
+    if len(_ASR_GLOBAL_HITS) >= max_per_hour:
+        return False
+
+    ip_q = _ASR_IP_HITS.get(ip)
+    if ip_q is None:
+        if len(_ASR_IP_HITS) >= 1000:
+            _ASR_IP_HITS.popitem(last=False)
+        ip_q = deque()
+        _ASR_IP_HITS[ip] = ip_q
+    else:
+        _ASR_IP_HITS.move_to_end(ip)
+
+    while ip_q and now - ip_q[0] > 60.0:
+        ip_q.popleft()
+    if len(ip_q) >= max_per_min:
+        return False
+
+    ip_q.append(now)
+    _ASR_GLOBAL_HITS.append(now)
+    return True
 
 
 @asynccontextmanager
@@ -193,6 +236,7 @@ def create_app() -> FastAPI:
 
     @app.post("/api/asr/transcribe")
     async def api_asr_transcribe(
+        request: Request,
         file: UploadFile | None = File(default=None),
         fixture_id: str | None = Form(default=None),
         provider: str = Form(default="auto"),
@@ -200,7 +244,12 @@ def create_app() -> FastAPI:
         audio_bytes = b""
         fname = "mic.wav"
         if file is not None:
-            audio_bytes = await file.read()
+            audio_bytes = await file.read(MAX_ASR_AUDIO_BYTES + 1)
+            if len(audio_bytes) > MAX_ASR_AUDIO_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail="Audio clip exceeds 2 MB limit (max ~60s speech).",
+                )
             fname = file.filename or "mic.wav"
         elif fixture_id:
             for fix in BUNDLED_WAV_FIXTURES:
@@ -210,6 +259,19 @@ def create_app() -> FastAPI:
                         audio_bytes = fpath.read_bytes()
                         fname = fix["filename"]
                     break
+        if file is not None and not fixture_id and get_runtime_asr_status()["mode"] == "cloud_assisted":
+            if not _allow_live_cloud_asr(_client_ip(request)):
+                return {
+                    "ok": False,
+                    "provider_used": "local_deterministic",
+                    "keyless_fallback": True,
+                    "error_code": "rate_limited",
+                    "notice": (
+                        "Live voice rate limit reached — pause a moment, dictate via Wispr Flow, "
+                        "paste text, or play Samples."
+                    ),
+                    "bytes_received": len(audio_bytes),
+                }
         return await transcribe_audio_bytes(
             audio_bytes=audio_bytes,
             filename=fname,

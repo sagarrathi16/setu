@@ -172,3 +172,51 @@ def test_cloud_asr_chain_auto_rescues_sarvam_hallucination(monkeypatch):
     assert "SS 304" in out["transcript"]
 
 
+def test_asr_upload_size_limit_and_cloud_rate_limit(client: TestClient, monkeypatch):
+    from backend import app as app_mod
+    from backend import asr
+
+    app_mod._ASR_IP_HITS.clear()
+    app_mod._ASR_GLOBAL_HITS.clear()
+
+    oversized = b"0" * (app_mod.MAX_ASR_AUDIO_BYTES + 16)
+    big_resp = client.post("/api/asr/transcribe", files={"file": ("huge.wav", oversized, "audio/wav")})
+    assert big_resp.status_code == 413
+
+    monkeypatch.setenv("SARVAM_API_KEY", "fake_sarvam")
+    monkeypatch.setenv("SETU_ASR_MAX_PER_MIN", "2")
+
+    async def fake_sarvam(_client, _key, _bytes, _fn):
+        return "SS 304 pipe 2 inch Sch 40 100 meter Bhiwandi"
+
+    monkeypatch.setattr(asr, "_call_sarvam_stt", fake_sarvam)
+
+    r1 = client.post(
+        "/api/asr/transcribe",
+        headers={"X-Forwarded-For": "203.0.113.9"},
+        files={"file": ("mic.wav", b"RIFF0000WAVE", "audio/wav")},
+    )
+    r2 = client.post(
+        "/api/asr/transcribe",
+        headers={"X-Forwarded-For": "203.0.113.9"},
+        files={"file": ("mic.wav", b"RIFF0000WAVE", "audio/wav")},
+    )
+    r3 = client.post(
+        "/api/asr/transcribe",
+        headers={"X-Forwarded-For": "203.0.113.9"},
+        files={"file": ("mic.wav", b"RIFF0000WAVE", "audio/wav")},
+    )
+    assert r1.status_code == 200 and r1.json()["ok"] is True
+    assert r2.status_code == 200 and r2.json()["ok"] is True
+    assert r3.status_code == 200 and r3.json()["error_code"] == "rate_limited"
+
+    # Bundled sample clips never consume cloud rate limits
+    fx = client.post(
+        "/api/asr/transcribe",
+        headers={"X-Forwarded-For": "203.0.113.9"},
+        data={"fixture_id": "rfq_ss304_bhiwandi"},
+    )
+    assert fx.status_code == 200 and fx.json()["ok"] is True
+
+
+
