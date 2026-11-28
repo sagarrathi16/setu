@@ -392,13 +392,24 @@ def _extract_discount_and_target_price(text: str) -> tuple[float, float | None]:
     return discount_pct, target_price
 
 
+def _has_explicit_qty_with_unit(clause: str) -> bool:
+    unit_pat = "|".join(re.escape(u) for u in sorted(UNIT_ALIASES, key=len, reverse=True))
+    for m in re.finditer(rf"\b(\d+(?:\.\d+)?)\s*({unit_pat})\b", clause, flags=re.IGNORECASE):
+        u_raw = m.group(2).lower()
+        before = clause[max(0, m.start() - 10):m.start()].lower()
+        if u_raw == "m" and ("sch" in before or "ss" in before or "sq" in before):
+            continue
+        return True
+    return False
+
+
 def _split_line_clauses(text: str) -> list[str]:
     """Split multi-item RFQs carefully without tearing single-item attributes apart."""
     # First split hard line/semicolon/+ delimiters
     raw_parts = re.split(r"(?:\r?\n|;|\+|\band\b|\baur\b)", text, flags=re.IGNORECASE)
     parts: list[str] = []
     for p in raw_parts:
-        # Also split by comma ONLY when comma introduces a distinct line item carrying a product keyword
+        # Split on comma ONLY when BOTH sides represent complete distinct items with product + explicit qty unit
         sub_bits = [b.strip() for b in p.split(",") if b.strip()]
         if not sub_bits:
             continue
@@ -406,8 +417,9 @@ def _split_line_clauses(text: str) -> list[str]:
         for nxt in sub_bits[1:]:
             nxt_l = nxt.lower()
             has_prod = any(re.search(rf"\b{re.escape(kw)}\b", nxt_l) for kw in PRODUCT_KEYWORDS)
-            has_qty = bool(re.search(r"\b\d+(?:\.\d+)?\b", nxt_l))
-            if has_prod and has_qty and len(buf) > 4:
+            has_qty = _has_explicit_qty_with_unit(nxt_l)
+            buf_has_qty = _has_explicit_qty_with_unit(buf)
+            if has_prod and has_qty and buf_has_qty and len(buf) > 4:
                 parts.append(buf.strip())
                 buf = nxt
             else:
@@ -474,9 +486,17 @@ def _extract_qty_and_unit(clause: str, sku: dict[str, Any]) -> tuple[float, str]
     if valid_matches:
         return valid_matches[-1]
 
-    # Secondary pass: "qty 500" or standalone large count (>= 1) excluding known spec digits (304, 316, 40, 80, etc.)
+    # Secondary pass: strip dimension/schedule/spec numbers before scanning bare counts
+    stripped = re.sub(
+        r'\b\d+(?:\.\d+)?\s*[-–]?\s*(?:"|inch|inches|in\b|nb|sqmm|mm|core|ply|%|percent)\b',
+        " ",
+        clause,
+        flags=re.IGNORECASE,
+    )
+    stripped = re.sub(r"\b(?:sch(?:edule)?|asa|ss|hsn)\s*[-–]?\s*\d+[a-z]*\b", " ", stripped, flags=re.IGNORECASE)
+    stripped = re.sub(r"\b\d+\s*x\s*\d+\s*x\s*\d+\b", " ", stripped, flags=re.IGNORECASE)
     spec_tokens = {"304", "316", "202", "10", "40", "80", "15", "25", "50", "100", "1239", "312", "7304", "7306", "7307", "8544", "4819", "18", "5", "150", "300"}
-    nums = [float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\b", clause) if x not in spec_tokens]
+    nums = [float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\b", stripped) if x not in spec_tokens]
     if nums:
         return nums[-1], sku["unit_base"]
     return float(sku["moq"]), sku["unit_base"]

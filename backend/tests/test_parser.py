@@ -136,3 +136,11 @@ def test_codemix_spoken_number_words_and_devanagari(isolated_db: Path):
     assert "PIPE-SS304-ERW-80NB-SCH40" in dev.clauses[0].sku["sku_code"]
     assert dev.clauses[0].requested_qty == pytest.approx(2.5)
     assert dev.clauses[0].requested_unit == "ton"
+
+    # Regression: comma between quantity/grade and size/schedule must NOT split into two SKUs
+    comma_single = parse_rfq_text("2 ton SS 304, 3 inch SCH 40 pipe Manesar bhejo", db_path=isolated_db)
+    assert comma_single.buyer_city == "Manesar"
+    assert len(comma_single.clauses) == 1
+    assert "PIPE-SS304-ERW-80NB-SCH40" in comma_single.clauses[0].sku["sku_code"]
+    assert comma_single.clauses[0].requested_qty == pytest.approx(2.0)
+    assert comma_single.clauses[0].requested_unit == "ton"
