@@ -29,6 +29,8 @@ def test_wispr_dictionary_exact_100_unique_terms(client: TestClient):
 def test_keyless_status_and_full_api_flow(client: TestClient):
     st = client.get("/api/status")
     assert st.status_code == 200
+    assert client.head("/api/status").status_code == 200
+    assert client.head("/").status_code == 200
     sjson = st.json()
     assert sjson["mode"] == "local_deterministic"
     assert sjson["badge_text"] == "Cloud ASR/LLM keys not set — Deterministic Local Engine Active"

@@ -114,7 +114,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    @app.get("/api/status")
+    @app.api_route("/api/status", methods=["GET", "HEAD"])
     def api_status() -> dict[str, Any]:
         skus = list_skus(limit=500)
         stale_count = sum(1 for s in skus if s["stale_flag"])
@@ -284,7 +284,7 @@ def create_app() -> FastAPI:
     if assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
 
-    @app.get("/{full_path:path}")
+    @app.api_route("/{full_path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_spa(full_path: str):
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="API route not found")
