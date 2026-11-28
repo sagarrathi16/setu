@@ -165,6 +165,11 @@ body {
 
 .icon-btn:hover {
   background: var(--md-surface-high);
+  border-color: var(--md-outline);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
   border-radius: 14px;
 }
 
@@ -351,14 +356,15 @@ body {
   cursor: pointer;
   transition:
     background-color var(--md-duration-fast) var(--md-motion-emphasized),
-    border-radius var(--md-duration-fast) var(--md-motion-expressive),
-    transform var(--md-duration-fast) var(--md-motion-expressive),
+    border-color var(--md-duration-fast) var(--md-motion-emphasized),
+    border-radius var(--md-duration-medium) var(--md-motion-expressive),
+    transform var(--md-duration-fast) var(--md-motion-emphasized),
     opacity var(--md-duration-fast) var(--md-motion-emphasized);
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
-  border-radius: 16px;
+  transform: scale(0.98);
+  border-radius: 14px;
 }
 
 .btn:disabled {
@@ -373,7 +379,6 @@ body {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--md-primary-hover);
-  border-radius: 16px;
 }
 
 .btn-tonal {
@@ -382,7 +387,7 @@ body {
 }
 
 .btn-tonal:hover:not(:disabled) {
-  border-radius: 16px;
+  box-shadow: inset 0 0 0 100px rgba(29, 78, 216, 0.08);
 }
 
 .btn-outline {
@@ -393,7 +398,7 @@ body {
 
 .btn-outline:hover:not(:disabled) {
   background: var(--md-surface-container);
-  border-radius: 16px;
+  border-color: var(--md-outline);
 }
 
 .btn-amber {
@@ -467,7 +472,6 @@ body {
 .sample-chip:hover {
   background: var(--md-surface-container);
   border-color: var(--md-primary);
-  border-radius: 18px;
 }
 
 .sample-chip-title {
