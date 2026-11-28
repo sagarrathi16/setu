@@ -28,7 +28,7 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
     if (rateCmd.trim().length < 3) return;
     try {
       const res = await sendRateCommand(rateCmd);
-      setNotice(`Updated ${res.updated_count} SKU rates & cleared staleness locks.`);
+      setNotice(`Updated ${res.updated_count} SKUs.`);
       setRateCmd('');
       await load();
       onVaultChanged();
@@ -41,7 +41,7 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
     const val = Number(editingCost[sku.sku_id] ?? sku.factory_cost_inr);
     if (!(val > 0)) return;
     await updateSkuRate(sku.sku_id, val);
-    setNotice(`Refreshed ${sku.sku_code} to INR ${val.toFixed(2)} (Age reset to 0d).`);
+    setNotice(`${sku.sku_code} updated to ${inr(val)}.`);
     await load();
     onVaultChanged();
   };
@@ -49,26 +49,7 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
   return (
     <section className="hero-surface">
       <div className="section-header">
-        <div>
-          <h1 className="section-title">Supplier-Owned Private Cost Vault ({items.length} shown)</h1>
-          <p className="section-desc">
-            SQLite FTS5 internal rate ledger — factory purchase costs and floor margins never cross the Buyer serializer boundary.
-          </p>
-        </div>
-      </div>
-
-      <div className="composer-meta-row" style={{ marginBottom: 14 }}>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <Search size={18} style={{ color: 'var(--md-on-surface-variant)' }} />
-          <input
-            aria-label="Search SKU vault"
-            className="field-input"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search alloy, size, HSN (e.g. 'SS 304 50nb', '4819', 'copper 25 sqmm')"
-          />
-        </div>
-
+        <h1 className="section-title">Cost Vault ({items.length})</h1>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
           {(['', 'pipe', 'fitting', 'cable', 'packaging'] as const).map((cat) => (
             <button
@@ -80,7 +61,7 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
                 setStaleOnly(false);
               }}
             >
-              {cat === '' ? 'All SKUs' : cat.charAt(0).toUpperCase() + cat.slice(1)}
+              {cat === '' ? 'All' : cat.charAt(0).toUpperCase() + cat.slice(1)}
             </button>
           ))}
           <button
@@ -88,59 +69,68 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
             className={`mode-btn ${staleOnly ? 'is-active' : ''}`}
             onClick={() => setStaleOnly((s) => !s)}
           >
-            Stale &gt;7d Only
+            Stale &gt;7d
           </button>
         </div>
       </div>
 
-      <div className="card-surface" style={{ marginBottom: 16 }}>
-        <div className="action-dock" style={{ marginTop: 0 }}>
+      <div className="composer-meta-row" style={{ marginBottom: 14 }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <Search size={17} style={{ color: 'var(--md-on-surface-variant)' }} />
+          <input
+            aria-label="Search SKU vault"
+            className="field-input"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search SKU, size, HSN (e.g. 'SS 304 50nb', '4819')"
+          />
+        </div>
+
+        <div style={{ display: 'flex', gap: 8 }}>
           <input
             aria-label="Bulk cost command"
             className="field-input"
-            style={{ flex: 1, minWidth: 260 }}
+            style={{ minWidth: 250 }}
             value={rateCmd}
             onChange={(e) => setRateCmd(e.target.value)}
-            placeholder="Quick Spoken/Text Command: 'copper cable cost 805 kar do' or 'SS 316 rate update 345'"
+            placeholder="copper cable cost 805 kar do"
           />
           <button type="button" className="btn btn-primary" onClick={() => void handleBulkCommand()}>
-            <RefreshCw size={15} />
-            <span>Run Cost Update Command</span>
+            <RefreshCw size={14} />
+            <span>Update</span>
           </button>
         </div>
-        {notice && (
-          <div className="section-desc" style={{ marginTop: 8, color: 'var(--md-secondary)', fontWeight: 600 }}>
-            {notice}
-          </div>
-        )}
       </div>
+
+      {notice && (
+        <div className="section-desc" style={{ marginBottom: 10, color: 'var(--md-secondary)', fontWeight: 600 }}>
+          {notice}
+        </div>
+      )}
 
       <div className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
-              <th>SKU &amp; Spec</th>
+              <th>Item</th>
               <th>Vendor</th>
-              <th className="num">HSN / GST</th>
-              <th className="num">Factory Cost</th>
-              <th className="num">List Price</th>
-              <th className="num">Age Status</th>
-              <th className="num">Quick Refresh</th>
+              <th className="num">HSN</th>
+              <th className="num">Cost</th>
+              <th className="num">List</th>
+              <th className="num">Age</th>
+              <th className="num">Refresh</th>
             </tr>
           </thead>
           <tbody>
             {items.slice(0, 60).map((sku) => (
               <tr key={sku.sku_id}>
                 <td>
-                  <div style={{ fontWeight: 700 }}>{sku.name}</div>
-                  <div className="section-desc">
-                    {sku.sku_code} · MOQ {sku.moq} {sku.unit_base}
-                    {sku.kg_per_meter > 0 ? ` · ${sku.kg_per_meter} kg/m` : ''}
-                  </div>
+                  <div style={{ fontWeight: 600 }}>{sku.name}</div>
+                  <div className="section-desc">{sku.sku_code}</div>
                 </td>
                 <td>{sku.supplier_vendor}</td>
                 <td className="num tabular">
-                  {sku.hsn_code} · {sku.gst_rate}%
+                  {sku.hsn_code} ({sku.gst_rate}%)
                 </td>
                 <td className="num tabular">{inr(sku.factory_cost_inr)}</td>
                 <td className="num tabular">{inr(sku.list_price_inr)}</td>
@@ -155,7 +145,7 @@ export function CostVaultView({ onVaultChanged }: { onVaultChanged: () => void }
                       aria-label={`New cost for ${sku.sku_code}`}
                       type="number"
                       className="field-input tabular"
-                      style={{ width: 92, minHeight: 34, padding: '4px 8px' }}
+                      style={{ width: 88, minHeight: 34, padding: '4px 8px' }}
                       value={editingCost[sku.sku_id] ?? String(sku.factory_cost_inr)}
                       onChange={(e) =>
                         setEditingCost((prev) => ({ ...prev, [sku.sku_id]: e.target.value }))

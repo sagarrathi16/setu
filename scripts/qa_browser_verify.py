@@ -66,14 +66,14 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)
 
         # Click WAV Clip 2 (Copper Cable >7d Stale -> AMBER_MARGIN_GUARD 409 lock)
-        page.get_by_role("button", name="Clip 2 · XLPE Copper Cable (>7d Stale Cost Vault Lock)").click()
+        page.get_by_role("button", name="Copper · Stale Rate").click()
         page.get_by_text("AMBER_MARGIN_GUARD ACTIVE").wait_for(timeout=10000)
         assert page.get_by_role("button", name="Dispatch Locked (409)").is_disabled()
         page.screenshot(path=str(screenshots_dir / "bhaavbol-amber-lock.png"), full_page=True)
 
         # Inline refresh rate to clear STALE_COMMODITY_RATE -> GREEN_READY -> Dispatch
         page.get_by_role("button", name="Refresh Rate & Re-Eval").click()
-        page.get_by_text("GREEN_READY — Fresh Rates & Margin Above Floor").wait_for(timeout=10000)
+        page.get_by_text("GREEN_READY").first.wait_for(timeout=10000)
         dispatch_btn = page.get_by_role("button", name="Dispatch & Generate wa.me")
         assert dispatch_btn.is_enabled()
         dispatch_btn.click()
@@ -81,8 +81,8 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
 
         # Toggle Dark Mode and capture Wispr 100-Term Pack view
         page.get_by_role("button", name="Switch to Dark theme").click()
-        page.get_by_role("button", name="Wispr 100-Term Pack").click()
-        page.get_by_text("Generic Browser Speech vs. Wispr 100-Term Industrial Dictionary").wait_for(timeout=10000)
+        page.get_by_role("button", name="Wispr Pack").click()
+        page.get_by_text("Generic ASR vs. Wispr 100-Term Industrial Dictionary").wait_for(timeout=10000)
         page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
 
         # Verify 0 private vault strings inside Buyer Public Sheet preview

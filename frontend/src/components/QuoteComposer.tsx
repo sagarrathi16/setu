@@ -19,6 +19,12 @@ interface QuoteComposerProps {
   micNotice: string | null;
 }
 
+const SHORT_CLIP_LABELS: Record<string, string> = {
+  rfq_ss304_bhiwandi: 'SS 304 · 800m Bhiwandi',
+  rfq_copper_stale_margin: 'Copper · Stale Rate',
+  rfq_flanges_moq_margin: 'Flange · MOQ Lock',
+};
+
 export function QuoteComposer({
   rawText,
   onChangeText,
@@ -64,7 +70,7 @@ export function QuoteComposer({
       setIsRecording(true);
     } catch {
       setIsRecording(false);
-      setMicCap({ supported: false, reason: 'Microphone permission denied — Use text paste or bundled WAV clips below.' });
+      setMicCap({ supported: false, reason: 'Mic denied — paste text or use WAV samples.' });
     }
   };
 
@@ -73,9 +79,7 @@ export function QuoteComposer({
     setActiveWavUrl(url);
     if (audioRef.current) {
       audioRef.current.src = url;
-      void audioRef.current.play().catch(() => {
-        // Headless browsers without audio output skip playback cleanly without error
-      });
+      void audioRef.current.play().catch(() => {});
     }
     onPlayAndParseFixture(fix);
   };
@@ -83,16 +87,9 @@ export function QuoteComposer({
   return (
     <section className="hero-surface" aria-labelledby="composer-heading">
       <div className="section-header">
-        <div>
-          <h1 id="composer-heading" className="section-title">
-            {mode === 'rfq' ? 'Wispr Quote Bar & Raw IndiaMART RFQ' : 'Spoken Cost Sheet Rate Update'}
-          </h1>
-          <p className="section-desc">
-            {mode === 'rfq'
-              ? 'Dictate via Wispr Flow or paste messy WhatsApp / IndiaMART BuyLead specs.'
-              : 'Dictate or type volatile mill cost adjustments to unlock AMBER stale-rate locks.'}
-          </p>
-        </div>
+        <h1 id="composer-heading" className="section-title">
+          {mode === 'rfq' ? 'Quote Bar' : 'Cost Rate Command'}
+        </h1>
 
         <div className="mode-toggle-row" role="group" aria-label="Command mode switcher">
           <button
@@ -100,53 +97,34 @@ export function QuoteComposer({
             className={`mode-btn ${mode === 'rfq' ? 'is-active' : ''}`}
             onClick={() => onChangeMode('rfq')}
           >
-            Quote RFQ
+            RFQ
           </button>
           <button
             type="button"
             className={`mode-btn ${mode === 'rate' ? 'is-active' : ''}`}
             onClick={() => onChangeMode('rate')}
           >
-            Update Cost Rate
+            Cost Rate
           </button>
         </div>
       </div>
 
       {mode === 'rfq' && (
-        <div className="composer-meta-row">
-          <div>
-            <label htmlFor="buyer-name-input" className="section-desc" style={{ display: 'block', marginBottom: 4 }}>
-              Buyer / Company Name
-            </label>
-            <input
-              id="buyer-name-input"
-              className="field-input"
-              value={buyerName}
-              onChange={(e) => onChangeBuyer(e.target.value)}
-              placeholder="e.g. Apex Pharma Machinery Pvt Ltd"
-            />
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={() =>
-                onChangeText(
-                  'SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive',
-                )
-              }
-            >
-              Load Self-Correction Sample
-            </button>
-          </div>
+        <div className="composer-meta-row" style={{ gridTemplateColumns: '1fr' }}>
+          <input
+            id="buyer-name-input"
+            aria-label="Buyer or Company Name"
+            className="field-input"
+            value={buyerName}
+            onChange={(e) => onChangeBuyer(e.target.value)}
+            placeholder="Buyer / Company Name"
+          />
         </div>
       )}
 
-      <label htmlFor="rfq-command-textarea" className="section-desc" style={{ display: 'block', marginBottom: 4 }}>
-        {mode === 'rfq' ? 'Click here to dictate with Wispr Flow or paste BuyLead' : 'Cost Vault command syntax'}
-      </label>
       <textarea
         id="rfq-command-textarea"
+        aria-label={mode === 'rfq' ? 'Wispr Quote Bar or raw IndiaMART RFQ' : 'Cost Vault command syntax'}
         className="rfq-textarea"
         value={rawText}
         onChange={(e) => onChangeText(e.target.value)}
@@ -159,8 +137,8 @@ export function QuoteComposer({
         }}
         placeholder={
           mode === 'rfq'
-            ? 'Example: SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive'
-            : 'Example: copper cable cost 805 kar do  OR  SS 304 rate update 255'
+            ? 'Dictate via Wispr Flow or paste RFQ (e.g. SS 304 pipe 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi, GST incl.)'
+            : 'copper cable cost 805 kar do  ·  SS 304 rate update 255'
         }
       />
 
@@ -172,7 +150,7 @@ export function QuoteComposer({
             disabled={isBusy || rawText.trim().length < 2}
             onClick={() => onEvaluate(undefined, 'wispr_bar')}
           >
-            <Sparkles size={16} />
+            <Sparkles size={15} />
             <span>{isBusy ? 'Calculating...' : 'Calculate Quote'}</span>
           </button>
         ) : (
@@ -182,8 +160,8 @@ export function QuoteComposer({
             disabled={isBusy || rawText.trim().length < 3}
             onClick={onRunRateCommand}
           >
-            <RefreshCw size={16} />
-            <span>{isBusy ? 'Updating Vault...' : 'Apply Rate Update'}</span>
+            <RefreshCw size={15} />
+            <span>{isBusy ? 'Updating...' : 'Apply Rate'}</span>
           </button>
         )}
 
@@ -193,53 +171,47 @@ export function QuoteComposer({
             className={`btn ${isRecording ? 'btn-recording' : 'btn-tonal'}`}
             onClick={handleMicToggle}
           >
-            {isRecording ? <Square size={15} /> : <Mic size={16} />}
-            <span>{isRecording ? 'Stop & Send 16 kHz PCM' : 'Record Live Mic (16 kHz PCM)'}</span>
+            {isRecording ? <Square size={14} /> : <Mic size={15} />}
+            <span>{isRecording ? 'Stop Mic' : 'Voice Mic'}</span>
           </button>
         ) : (
           <button type="button" className="btn btn-outline" disabled aria-disabled="true" title={micCap.reason}>
-            <MicOff size={15} />
+            <MicOff size={14} />
             <span>Mic Unavailable on HTTP</span>
           </button>
         )}
       </div>
 
+      {mode === 'rfq' && fixtures.length > 0 && (
+        <div className="action-dock" style={{ marginTop: 10 }}>
+          {fixtures.map((fix) => (
+            <button
+              key={fix.id}
+              type="button"
+              className="btn btn-outline btn-clip"
+              title={fix.expected_highlight}
+              onClick={() => handleSampleTrigger(fix)}
+            >
+              <Play size={13} />
+              <span>{SHORT_CLIP_LABELS[fix.id] || fix.title}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {(!micCap.supported || micNotice) && (
         <div className="mic-fallback-note" role="status">
-          <Volume2 size={16} style={{ flexShrink: 0 }} />
+          <Volume2 size={14} style={{ flexShrink: 0 }} />
           <span>{micNotice || micCap.reason}</span>
         </div>
       )}
 
-      {mode === 'rfq' && (
-        <div className="sample-strip">
-          <div className="sample-strip-label">
-            3 Bundled Hinglish Industrial WAV Clips (Keyless 1-Click Test + Playback)
-          </div>
-          <div className="sample-grid">
-            {fixtures.map((fix) => (
-              <button
-                key={fix.id}
-                type="button"
-                className="sample-chip"
-                onClick={() => handleSampleTrigger(fix)}
-              >
-                <div className="sample-chip-title">
-                  <Play size={14} />
-                  <span>{fix.title}</span>
-                </div>
-                <div className="sample-chip-sub">{fix.expected_highlight}</div>
-              </button>
-            ))}
-          </div>
-          <audio
-            ref={audioRef}
-            controls
-            src={activeWavUrl || undefined}
-            style={{ width: '100%', marginTop: 10, display: activeWavUrl ? 'block' : 'none', height: 36 }}
-          />
-        </div>
-      )}
+      <audio
+        ref={audioRef}
+        controls
+        src={activeWavUrl || undefined}
+        style={{ width: '100%', marginTop: 12, height: 34, display: mode === 'rfq' && activeWavUrl ? 'block' : 'none' }}
+      />
     </section>
   );
 }

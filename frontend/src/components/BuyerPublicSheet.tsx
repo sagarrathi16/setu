@@ -27,11 +27,8 @@ export function BuyerPublicSheet({
   if (!buyerQuote) {
     return (
       <aside className="paper-sheet" aria-label="Buyer Public Quotation Sheet">
-        <div className="section-title">Buyer Public Quotation Preview</div>
-        <p className="section-desc">
-          Formal buyer-safe commercial sheet appears here with 0% leakage of factory purchase costs, supplier mills, or
-          margin floors.
-        </p>
+        <div className="section-title">Quotation Preview</div>
+        <p className="section-desc">Enter an RFQ or click a sample clip to generate a buyer-safe quote.</p>
       </aside>
     );
   }
@@ -53,21 +50,17 @@ export function BuyerPublicSheet({
     <aside className="paper-sheet" aria-label="Buyer Public Quotation Sheet">
       <div className="buyer-doc-header">
         <div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--md-primary)' }}>COMMERCIAL QUOTATION</div>
-          <h2 className="section-title tabular" style={{ marginTop: 2 }}>
+          <h2 className="section-title tabular" style={{ margin: 0 }}>
             {buyerQuote.quote_id}
           </h2>
-          <div className="section-desc">
-            Buyer: <strong>{buyerQuote.buyer_name}</strong> · Zero internal cost/margin fields
-          </div>
+          <div className="section-desc">{buyerQuote.buyer_name}</div>
         </div>
 
         <div style={{ textAlign: 'right', whiteSpace: 'nowrap', flexShrink: 0 }}>
           <span className="tag-chip">{buyerQuote.gst_mode === 'inclusive' ? 'GST Inclusive' : 'GST Extra'}</span>
-          <div className="section-desc" style={{ marginTop: 4 }}>
-            {buyerQuote.buyer_city} ({buyerQuote.transit_days})
+          <div className="section-desc tabular" style={{ marginTop: 4 }}>
+            {buyerQuote.buyer_city} · {buyerQuote.total_weight_kg.toLocaleString('en-IN')} kg
           </div>
-          <div className="section-desc tabular">Est. Wt: {buyerQuote.total_weight_kg.toLocaleString('en-IN')} kg</div>
         </div>
       </div>
 
@@ -75,21 +68,21 @@ export function BuyerPublicSheet({
         <table className="data-table">
           <thead>
             <tr>
-              <th>Specification</th>
-              <th className="num">HSN</th>
-              <th className="num">Buyer Rate</th>
+              <th>Item</th>
+              <th className="num">Rate</th>
               <th className="num">GST</th>
-              <th className="num">Line Total</th>
+              <th className="num">Total</th>
             </tr>
           </thead>
           <tbody>
             {buyerQuote.lines.map((ln) => (
               <tr key={ln.sku_code}>
                 <td>
-                  <div style={{ fontWeight: 700 }}>{ln.name}</div>
-                  <div className="section-desc">{ln.qty_display}</div>
+                  <div style={{ fontWeight: 600 }}>{ln.name}</div>
+                  <div className="section-desc">
+                    {ln.qty_display} · HSN {ln.hsn_code}
+                  </div>
                 </td>
-                <td className="num tabular">{ln.hsn_code}</td>
                 <td className="num tabular">{inr(ln.unit_price_inr)}</td>
                 <td className="num tabular">{ln.gst_rate}%</td>
                 <td className="num tabular" style={{ fontWeight: 700 }}>
@@ -103,44 +96,44 @@ export function BuyerPublicSheet({
 
       <div className="buyer-totals">
         <div className="total-row">
-          <span>Corridor Freight ({buyerQuote.buyer_city})</span>
+          <span>Freight ({buyerQuote.buyer_city})</span>
           <span className="tabular">{inr(buyerQuote.freight_inr)}</span>
         </div>
         <div className="total-row">
-          <span>Total Taxable Value</span>
+          <span>Taxable</span>
           <span className="tabular">{inr(buyerQuote.total_taxable_inr)}</span>
         </div>
         <div className="total-row">
-          <span>Total GST (Materials + Freight)</span>
+          <span>GST</span>
           <span className="tabular">{inr(buyerQuote.total_gst_inr)}</span>
         </div>
         <div className="total-row is-grand">
-          <span>Grand Total</span>
+          <span>Total</span>
           <span className="tabular">{inr(buyerQuote.grand_total_inr)}</span>
         </div>
       </div>
 
-      <div className="action-dock" style={{ marginTop: 18 }}>
+      <div className="action-dock" style={{ marginTop: 16 }}>
         <button
           type="button"
           className="btn btn-primary"
           disabled={isBusy || dispatchLocked}
           onClick={() => void onDispatch()}
-          title={dispatchLocked ? 'Resolve AMBER_MARGIN_GUARD or approve override first' : 'Unlock & prepare wa.me dispatch'}
+          title={dispatchLocked ? 'Resolve AMBER_MARGIN_GUARD or override first' : 'Generate WhatsApp dispatch'}
         >
-          {dispatchLocked ? <Lock size={15} /> : <Send size={15} />}
+          {dispatchLocked ? <Lock size={14} /> : <Send size={14} />}
           <span>{dispatchLocked ? 'Dispatch Locked (409)' : 'Dispatch & Generate wa.me'}</span>
         </button>
 
         <a
-          className={`btn btn-outline ${dispatchLocked ? 'is-disabled' : ''}`}
+          className="btn btn-outline"
           href={dispatchLocked ? undefined : `/api/quotes/${encodeURIComponent(buyerQuote.quote_id)}/export/html`}
           target="_blank"
           rel="noreferrer"
           style={{ textDecoration: 'none', pointerEvents: dispatchLocked ? 'none' : 'auto', opacity: dispatchLocked ? 0.45 : 1 }}
         >
-          <Printer size={15} />
-          <span>Formal Quote Card</span>
+          <Printer size={14} />
+          <span>Formal Quote</span>
         </a>
 
         <a
@@ -149,16 +142,16 @@ export function BuyerPublicSheet({
           download={`${buyerQuote.quote_id}-tally.csv`}
           style={{ textDecoration: 'none', pointerEvents: dispatchLocked ? 'none' : 'auto', opacity: dispatchLocked ? 0.45 : 1 }}
         >
-          <FileSpreadsheet size={15} />
+          <FileSpreadsheet size={14} />
           <span>Tally CSV</span>
         </a>
       </div>
 
       {dispatchedData && (
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 12 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <button type="button" className="btn btn-tonal" onClick={handleCopyWa}>
-              {copied ? <Check size={15} /> : <Copy size={15} />}
+              {copied ? <Check size={14} /> : <Copy size={14} />}
               <span>{copied ? 'Copied WhatsApp Text' : 'Copy WhatsApp Text'}</span>
             </button>
             <a
@@ -168,8 +161,8 @@ export function BuyerPublicSheet({
               rel="noreferrer"
               style={{ textDecoration: 'none' }}
             >
-              <ExternalLink size={15} />
-              <span>Open wa.me Link</span>
+              <ExternalLink size={14} />
+              <span>Open wa.me</span>
             </a>
           </div>
           <pre className="whatsapp-preview">{dispatchedData.whatsapp_text}</pre>
