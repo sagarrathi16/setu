@@ -14,6 +14,9 @@ __pycache__/
 htmlcov/
 .coverage
 
+# Large local demo recordings (upload to YouTube, do not commit binaries)
+docs/submission/*.mp4
+
 # SQLite runtime databases
 data/*.db
 data/*.db-wal

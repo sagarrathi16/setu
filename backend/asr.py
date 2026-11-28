@@ -234,14 +234,18 @@ def rescue_asr_transcript(raw_text: str) -> str:
         (r"\b(?:chahi|chihai|chaiye)\b", "chahiye"),
         (r"\b(?:nhe|nhi|nahe|nahee)\b", "nahi"),
         (r"\b(?:square\s*m\.?\s*m\.?|sq\.?\s*mm|square\s+millimeter(?:s)?)\b", "sqmm"),
-        (r"\b(?:vivandi|bhivandi|bhiwandi)\b", "Bhiwandi"),
-        (r"\b(?:choke\s+on|chakun|chakna|chakan)\b", "Chakan"),
-        (r"\b(?:peena|pena|pinya|peenya)\b", "Peenya"),
-        (r"\b(?:manasiro|mansiro|manisar|maneesar|manesar)\b", "Manesar"),
+        (r"\b(?:dbhiwandi|dbivandi|dhivandi|biwandi|bhivandi|bhivndi|beevandi|vivandi|viwandi|bhiwandi)\b", "Bhiwandi"),
+        (r"\b(?:choke\s+on|chakun|chakana|chakna|chakkna|chakhana|chakhan|chakkan|chakan)\b", "Chakan"),
+        (r"\b(?:peena|pena|pinya|piniya|peeniya|peenya)\b", "Peenya"),
+        (r"\b(?:manasiro|mansiro|manisar|maneesar|mansera|manseera|manesar)\b", "Manesar"),
         (r"\b(discount|off|less)\s+to\s+do\b", r"\1 de do"),
     )
     for pat, repl in rules:
         s = re.sub(pat, repl, s, flags=re.IGNORECASE)
+
+    # Rescue pipe/cable length ASR drift ("150 litre" -> "150 meter")
+    if re.search(r"\b(?:pipe|pipes|tube|cable|cables|wire|sch|xlpe|sqmm|erw|seamless)\b", s, flags=re.IGNORECASE):
+        s = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:litre|litres|liter|liters|ltr|ltrs)\b", r"\1 meter", s, flags=re.IGNORECASE)
 
     return re.sub(r"\s+", " ", s).strip()
 

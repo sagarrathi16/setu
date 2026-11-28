@@ -143,6 +143,10 @@ def test_asr_keyterms_limits_and_hallucination_rescue():
     assert "Bhiwandi" in rescued
     assert "discount de do" in rescued
 
+    rescued_video = rescue_asr_transcript("SS 304 seamless pipe 1 inch SCH 40 150 litre and 25 pieces 1 inch SS 304 elbow dbhiwandi nahi chakana bhejo")
+    assert "150 meter" in rescued_video
+    assert "Bhiwandi nahi Chakan" in rescued_video
+
 
 def test_cloud_asr_chain_auto_rescues_sarvam_hallucination(monkeypatch):
     import asyncio

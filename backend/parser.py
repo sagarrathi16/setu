@@ -180,7 +180,11 @@ def _normalize_indian_numbers(text: str) -> str:
     # Rescue common English ASR collision for Hinglish 'dhai ton' ("Triton" / "tri-ton"), S.C.H., and hub typos
     s = re.sub(r"\b(?:tri[\s-]*ton)\b", "2.5 ton", s, flags=re.IGNORECASE)
     s = re.sub(r"\bs\.c\.h\.?\b", "Sch", s, flags=re.IGNORECASE)
-    s = re.sub(r"\bchakna\b", "Chakan", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b(?:dbhiwandi|dbivandi|dhivandi|biwandi|bhivandi|bhivndi|beevandi|vivandi|viwandi)\b", "Bhiwandi", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b(?:chakana|chakna|chakkna|chakhana|chakhan|chakun|choke\s+on)\b", "Chakan", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b(?:mansera|manseera|manasiro|mansiro)\b", "Manesar", s, flags=re.IGNORECASE)
+    if re.search(r"\b(?:pipe|pipes|tube|cable|cables|wire|sch|xlpe|sqmm|erw|seamless)\b", s, flags=re.IGNORECASE):
+        s = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:litre|litres|liter|liters|ltr|ltrs)\b", r"\1 meter", s, flags=re.IGNORECASE)
 
     # Recombine split hundreds from ASR ("100 and 20 meter" -> "120 meter", avoiding clause splits on "and")
     s = re.sub(

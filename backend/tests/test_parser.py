@@ -145,7 +145,7 @@ def test_codemix_spoken_number_words_and_devanagari(isolated_db: Path):
     assert comma_single.clauses[0].requested_qty == pytest.approx(2.0)
     assert comma_single.clauses[0].requested_unit == "ton"
 
-    # Regression: '150 m' following 'SCH 80,' & comma after 'nahi' with 'Chakna' ASR drift
+    # Regression: '150 m' following 'SCH 80,' & comma after 'nahi' with 'Chakna'/'chakana'/'dbhiwandi'/'litre' ASR drift
     spoken = parse_rfq_text(
         "304 seamless pipe, 1 inch SCH 80, 150 m + 25 piece 1 inch SS, 304 elbow, peenya nahi, Chakna bhejo, GST inclusive.",
         db_path=isolated_db,
@@ -159,3 +159,16 @@ def test_codemix_spoken_number_words_and_devanagari(isolated_db: Path):
     assert "FIT-SS304-ELB-25NB" in spoken.clauses[1].sku["sku_code"]
     assert spoken.clauses[1].requested_qty == pytest.approx(25.0)
     assert spoken.clauses[1].requested_unit == "pcs"
+
+    video_retry = parse_rfq_text(
+        "SS 304 seamless pipe 1 inch SCH 40 150 litre and 25 pieces 1 inch SS 304 elbow dbhiwandi nahi chakana bhejo GST inclusive.",
+        db_path=isolated_db,
+    )
+    assert video_retry.buyer_city == "Chakan"
+    assert video_retry.gst_mode == "inclusive"
+    assert len(video_retry.clauses) == 2
+    assert "PIPE-SS304-SMLS-25NB-SCH40" in video_retry.clauses[0].sku["sku_code"]
+    assert video_retry.clauses[0].requested_qty == pytest.approx(150.0)
+    assert video_retry.clauses[0].requested_unit == "meter"
+    assert "FIT-SS304-ELB-25NB" in video_retry.clauses[1].sku["sku_code"]
+    assert video_retry.clauses[1].requested_qty == pytest.approx(25.0)
