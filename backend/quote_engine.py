@@ -497,7 +497,7 @@ def render_formal_quotation_html(buyer_quote: BuyerQuotePublic) -> str:
     <div class="tot-row"><span>Total GST</span><span>INR {buyer_quote.total_gst_inr:,.2f}</span></div>
     <div class="tot-row tot-grand"><span>Grand Total</span><span>INR {buyer_quote.grand_total_inr:,.2f}</span></div>
   </div>
-  <div class="foot">Validity: 48 hours from issuance. Subject to standard trade &amp; delivery terms. Generated via BhaavBol Quote Desk.</div>
+  <div class="foot">Validity: 48 hours from issuance. Subject to standard trade &amp; delivery terms. Generated via Setu Quote Desk.</div>
 </body>
 </html>"""
 

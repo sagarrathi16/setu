@@ -1,4 +1,4 @@
-"""FastAPI server serving BhaavBol Quote Engine API & Self-Hosted React SPA on :3000."""
+"""FastAPI server serving Setu Quote Engine API & Self-Hosted React SPA on :3000."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 try:
     from dotenv import load_dotenv
 
-    if os.getenv("BHAAVBOL_IGNORE_DOTENV") != "1":
+    if os.getenv("SETU_IGNORE_DOTENV", os.getenv("BHAAVBOL_IGNORE_DOTENV")) != "1":
         load_dotenv(override=False)
 except ImportError:
     pass
@@ -50,7 +50,11 @@ from backend.schemas import (
 from backend.wispr import get_wispr_dictionary_csv, get_wispr_pack_payload
 
 
-STATIC_DIST_DIR = Path(os.getenv("BHAAVBOL_STATIC_DIR") or (Path(__file__).resolve().parent.parent / "frontend" / "dist"))
+STATIC_DIST_DIR = Path(
+    os.getenv("SETU_STATIC_DIR")
+    or os.getenv("BHAAVBOL_STATIC_DIR")
+    or (Path(__file__).resolve().parent.parent / "frontend" / "dist")
+)
 
 
 @asynccontextmanager
@@ -61,7 +65,7 @@ async def lifespan(_app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="BhaavBol API",
+        title="Setu API",
         version="1.0.0",
         description="Voice-First B2B Manufacturing & Wholesale RFQ-to-Quote Desk",
         lifespan=lifespan,
@@ -74,7 +78,7 @@ def create_app() -> FastAPI:
         hubs = get_all_hubs()
         status = get_runtime_asr_status()
         return {
-            "service": "bhaavbol",
+            "service": "setu",
             "status": "ok",
             "sku_count": len(skus),
             "stale_sku_count": stale_count,
@@ -161,7 +165,7 @@ def create_app() -> FastAPI:
     @app.get("/api/wispr/dictionary.json")
     def api_wispr_dictionary(download: bool = Query(default=False)):
         payload = get_wispr_pack_payload()
-        headers = {"Content-Disposition": 'attachment; filename="wispr-bhaavbol-100.json"'} if download else {}
+        headers = {"Content-Disposition": 'attachment; filename="wispr-setu-100.json"'} if download else {}
         return JSONResponse(content=payload, headers=headers)
 
     @app.get("/api/wispr/dictionary.csv")
@@ -170,7 +174,7 @@ def create_app() -> FastAPI:
         return PlainTextResponse(
             content=csv_txt,
             media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="wispr-bhaavbol-100.csv"'},
+            headers={"Content-Disposition": 'attachment; filename="wispr-setu-100.csv"'},
         )
 
     @app.get("/api/fixtures")
@@ -226,7 +230,7 @@ def create_app() -> FastAPI:
         if index_file.is_file():
             return FileResponse(str(index_file), media_type="text/html")
         return HTMLResponse(
-            "<html><head><title>BhaavBol</title></head><body><h1>BhaavBol Backend Running</h1>"
+            "<html><head><title>Setu</title></head><body><h1>Setu Backend Running</h1>"
             "<p>Frontend bundle not built yet. Run <code>npm run build</code> inside <code>frontend/</code>.</p></body></html>"
         )
 

@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Any
 
 
-DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "bhaavbol.db"
+DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "setu.db"
 
 
 def get_db_path() -> Path:
-    env_path = os.getenv("BHAAVBOL_DB_PATH", "").strip()
+    env_path = (os.getenv("SETU_DB_PATH") or os.getenv("BHAAVBOL_DB_PATH") or "").strip()
     path = Path(env_path) if env_path else DEFAULT_DB_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     return path

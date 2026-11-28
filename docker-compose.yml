@@ -1,5 +1,5 @@
 services:
-  bhaavbol:
+  setu:
     build:
       context: .
       dockerfile: Dockerfile
@@ -10,8 +10,8 @@ services:
       - DEEPGRAM_API_KEY=${DEEPGRAM_API_KEY:-}
       - GROQ_API_KEY=${GROQ_API_KEY:-}
     volumes:
-      - bhaavbol_data:/app/data
+      - setu_data:/app/data
     restart: unless-stopped
 
 volumes:
-  bhaavbol_data:
+  setu_data:

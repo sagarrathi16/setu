@@ -71,7 +71,7 @@ export function App() {
 
   const formatApiError = (err: unknown, fallback: string) => {
     if (err instanceof TypeError && /fetch/i.test(err.message)) {
-      return 'Backend connection lost — ensure BhaavBol is running on http://localhost:3000.';
+      return 'Backend connection lost — ensure Setu is running on http://localhost:3000.';
     }
     return err instanceof Error ? err.message : fallback;
   };

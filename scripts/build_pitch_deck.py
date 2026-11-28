@@ -1,4 +1,4 @@
-"""Generate a crisp 10-slide text-first selectable PDF Pitch Deck for BhaavBol."""
+"""Generate a crisp 10-slide text-first selectable PDF Pitch Deck for Setu."""
 
 from __future__ import annotations
 
@@ -8,15 +8,15 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_HTML = ROOT / "docs" / "go-to-market" / "bhaavbol-pitch-deck.html"
-OUT_PDF = ROOT / "docs" / "go-to-market" / "bhaavbol-pitch-deck.pdf"
+OUT_HTML = ROOT / "docs" / "go-to-market" / "setu-pitch-deck.html"
+OUT_PDF = ROOT / "docs" / "go-to-market" / "setu-pitch-deck.pdf"
 
 
 DECK_HTML = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>BhaavBol — Pitch Deck (India Runs on Voice | Scaler x Wispr Flow)</title>
+<title>Setu — Pitch Deck (India Runs on Voice | Scaler x Wispr Flow)</title>
 <style>
   @page {
     size: 1280px 720px;
@@ -151,9 +151,9 @@ DECK_HTML = """<!doctype html>
 <body>
 
 <section class="slide">
-  <div class="slide-top"><span>BhaavBol · India Runs on Voice (Scaler x Wispr Flow)</span><span class="slide-num">01 / 10</span></div>
+  <div class="slide-top"><span>Setu · India Runs on Voice (Scaler x Wispr Flow)</span><span class="slide-num">01 / 10</span></div>
   <div>
-    <h1>BhaavBol: Voice-First B2B RFQ-to-Quote Desk</h1>
+    <h1>Setu: Voice-First B2B RFQ-to-Quote Desk</h1>
     <p class="lead">The first 2 suppliers to quote accurately win the order on IndiaMART. We shrink industrial quotation turnaround from 25 minutes to under 15 seconds — without leaking factory margins.</p>
     <div class="grid-3">
       <div class="panel panel-primary">
@@ -161,11 +161,11 @@ DECK_HTML = """<!doctype html>
         <p>200,000+ paying SME manufacturers and industrial distributors (steel pipes, flanges, cables, packaging) on IndiaMART / TradeIndia.</p>
       </div>
       <div class="panel panel-teal">
-        <h3>Desktop-Native Voice</h3>
-        <p>Built for 2–10 rep Windows inside-sales desks juggling IndiaMART, Excel rate matrices, Tally, and WhatsApp Web alongside Wispr Flow Pro.</p>
+        <h3>Desktop &amp; Browser Voice</h3>
+        <p>Built for inside-sales desks across Windows PCs &amp; mobile browsers — pairing Wispr Flow Pro + 100-word CSV dictionary with in-app Sarvam code-mix fallback.</p>
       </div>
       <div class="panel panel-amber">
-        <h3>AMBER_MARGIN_GUARD</h3>
+        <h3>Rate Check Profit Guard</h3>
         <p>Hard HTTP 409 lock blocks buyer dispatch whenever alloy sheets are >7 days stale, margin breaches floor, or qty is below MOQ.</p>
       </div>
     </div>
@@ -237,7 +237,7 @@ DECK_HTML = """<!doctype html>
         <tr><td>Active Paid Supply Base</td><td>200,000+ IndiaMART / TradeIndia SMEs spending Rs 30k–Rs 3L/yr</td><td>Proven willingness-to-pay on speed-to-lead conversion</td></tr>
         <tr><td>Primary Order Verticals</td><td>SS/MS Pipes (HSN 7304/7306), Flanges (7307), Cables (8544), Packaging (4819)</td><td>Standardized SKUs with painful unit conversions and stale metal costs</td></tr>
         <tr><td>Industrial Desk Surface</td><td>2–10 inside-sales coordinators sitting full-time on Windows PCs</td><td>Zero conflict with mobile Android UPI Accessibility restrictions</td></tr>
-        <tr><td>Average Ticket &amp; Payback</td><td>Rs 50,000 to Rs 10,00,000 per PO across Bhiwandi, Chakan, Peenya, Vapi</td><td>Closing just 1 extra BuyLead pays for years of BhaavBol SaaS</td></tr>
+        <tr><td>Average Ticket &amp; Payback</td><td>Rs 50,000 to Rs 10,00,000 per PO across Bhiwandi, Chakan, Peenya, Vapi</td><td>Closing just 1 extra BuyLead pays for years of Setu SaaS</td></tr>
       </tbody>
     </table>
   </div>
@@ -256,10 +256,10 @@ DECK_HTML = """<!doctype html>
         <p>Wrong schedule, missed alloy grade, failed catalog lookup.</p>
       </div>
       <div class="panel panel-primary">
-        <h3>BhaavBol 100-Term Pack + Quote Command Bar</h3>
+        <h3>Setu 100-Word CSV Pack + Voice Pack Tab</h3>
         <ul>
-          <li>Exports exact 100 verified terms (<code>SS 304</code>, <code>ASTM A312</code>, <code>Sch 40</code>, <code>50 NB</code>, <code>HSN 7306</code>, <code>Bhiwandi</code>, <code>GST inclusive</code>) + Command Mode snippets (<code>/rfq</code>, <code>/rate-update</code>).</li>
-          <li>Paired with 3 self-hosted <code>16 kHz PCM</code> WAV fixtures and <code>isSecureContext</code>-guarded <code>AudioWorkletNode</code> live mic downsampling.</li>
+          <li>Exports headerless 100-term CSV (<code>wispr-setu-100.csv</code>: <code>SS 304</code>, <code>Sch 40</code>, <code>HSN 7306</code>, <code>Bhiwandi</code>, <code>Manesar</code>) matching Wispr Flow Desktop bulk import rules.</li>
+          <li>Paired with 3 self-hosted <code>16 kHz PCM</code> WAV sample clips and DSP-normalized <code>AudioWorkletNode</code> live mic capture.</li>
         </ul>
       </div>
     </div>
@@ -273,7 +273,7 @@ DECK_HTML = """<!doctype html>
     <h2>Why WhatsApp Chatbots, Generic ERPs &amp; Retail Khata Lose Here</h2>
     <table>
       <thead>
-        <tr><th>Alternative</th><th>What They Do Today</th><th>Structural Gap Owned by BhaavBol</th></tr>
+        <tr><th>Alternative</th><th>What They Do Today</th><th>Structural Gap Owned by Setu</th></tr>
       </thead>
       <tbody>
         <tr><td>WhatsApp Auto-Responders (AiSensy / BotReply / TailorTalk)</td><td>Send scripted "share specs" greetings or AI calls via webhooks.</td><td>Zero access to private supplier cost sheets; factories refuse uploading margins to portals.</td></tr>
@@ -288,7 +288,7 @@ DECK_HTML = """<!doctype html>
 <section class="slide">
   <div class="slide-top"><span>Engineering Proof &amp; HackOS Technical Compliance</span><span class="slide-num">07 / 10</span></div>
   <div>
-    <h2>Container-Native, Keyless &amp; Verified Across 45 Backend Tests</h2>
+    <h2>Container-Native, Keyless &amp; Verified Across 51 Backend Tests</h2>
     <div class="grid-2">
       <div class="panel">
         <h3>Multi-Stage Single Container (:3000)</h3>
@@ -308,7 +308,7 @@ DECK_HTML = """<!doctype html>
       </div>
     </div>
   </div>
-  <div class="slide-foot"><span>45 backend pytest cases + TypeScript + Vitest verification passing</span><span>Production Craft</span></div>
+  <div class="slide-foot"><span>51 backend pytest cases + TypeScript + Vitest + Playwright verification passing</span><span>Production Craft</span></div>
 </section>
 
 <section class="slide">
@@ -375,7 +375,7 @@ DECK_HTML = """<!doctype html>
       </div>
     </div>
   </div>
-  <div class="slide-foot"><span>Thank you · Try live container: docker compose up -> http://localhost:3000</span><span>BhaavBol Team</span></div>
+  <div class="slide-foot"><span>Thank you · Try live container: docker compose up -> http://localhost:3000</span><span>Setu Team</span></div>
 </section>
 
 </body>

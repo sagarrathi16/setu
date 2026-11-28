@@ -10,9 +10,9 @@ from fastapi.testclient import TestClient
 
 @pytest.fixture()
 def isolated_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    db_file = tmp_path / "bhaavbol_test.db"
-    monkeypatch.setenv("BHAAVBOL_DB_PATH", str(db_file))
-    monkeypatch.setenv("BHAAVBOL_IGNORE_DOTENV", "1")
+    db_file = tmp_path / "setu_test.db"
+    monkeypatch.setenv("SETU_DB_PATH", str(db_file))
+    monkeypatch.setenv("SETU_IGNORE_DOTENV", "1")
     # Clear cloud keys by default so every unit test runs in strict keyless mode
     for key in ("SARVAM_API_KEY", "DEEPGRAM_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(key, raising=False)

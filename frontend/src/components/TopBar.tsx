@@ -16,9 +16,9 @@ export function TopBar({ activeTab, onTabChange, theme, onToggleTheme, status }:
     <header className="topbar">
       <div className="brand-lockup">
         <div className="brand-mark" aria-hidden="true">
-          B
+          S
         </div>
-        <div className="brand-title">BhaavBol</div>
+        <div className="brand-title">Setu</div>
       </div>
 
       <nav className="nav-segmented" aria-label="Primary workbench views">

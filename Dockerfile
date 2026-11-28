@@ -10,8 +10,8 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    BHAAVBOL_DB_PATH=/app/data/bhaavbol.db \
-    BHAAVBOL_STATIC_DIR=/app/frontend/dist
+    SETU_DB_PATH=/app/data/setu.db \
+    SETU_STATIC_DIR=/app/frontend/dist
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt

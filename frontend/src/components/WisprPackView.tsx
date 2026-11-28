@@ -51,7 +51,7 @@ export function WisprPackView() {
             <a
               className="btn btn-primary"
               href="/api/wispr/dictionary.csv"
-              download="wispr-bhaavbol-100.csv"
+              download="wispr-setu-100.csv"
               style={{ textDecoration: 'none' }}
             >
               <Download size={15} />
@@ -60,7 +60,7 @@ export function WisprPackView() {
             <a
               className="btn btn-outline"
               href="/api/wispr/dictionary.json?download=true"
-              download="wispr-bhaavbol-100.json"
+              download="wispr-setu-100.json"
               style={{ textDecoration: 'none' }}
             >
               <span>JSON</span>

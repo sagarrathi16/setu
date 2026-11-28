@@ -1,8 +1,8 @@
-# Submission Readiness & Pre-Submit Verification Checklist: `BhaavBol`
+# Submission Readiness & Pre-Submit Verification Checklist: `Setu`
 
 **Event:** India Runs on Voice | Scaler × Wispr Flow (`https://hackos.scaler.com/wispr/`)  
-**Target Build Repo:** `C:\Users\sagar\Projects\bhaavbol` *(root `docker-compose.yml` mandatory)*  
-**Submission Window:** Closes **`2026-11-30 23:59 IST`** *(One submission only; target complete verification by `20:00 IST` Nov 30)*
+**Target Build Repo:** `https://github.com/sagarrathi16/Project101` *(root `docker-compose.yml` mandatory)*  
+**Submission Window:** Check live HackOS dashboard timer (`29 Nov` / `30 Nov 23:59 IST`, one submission only)
 
 ---
 
@@ -10,12 +10,12 @@
 
 | HackOS Field / Requirement | Required Content & Verification Standard | Target Status |
 |---|---|---|
-| **`Project Name`** | `BhaavBol` | Ready |
+| **`Project Name`** | `Setu` | Ready |
 | **`This build is`** | `A new idea` *(Round 1 does not affect Round 2 score per live `dashboard.html` FAQ)* | Ready |
 | **`Theme`** | `Livelihoods and small business` | Ready |
-| **`Code on GitHub` (`repo`)** | • Strictly **Public** on GitHub (verified HTTP 200 logged out).<br>• Root **`docker-compose.yml`** builds & runs on **`ports: - "3000:3000"`**.<br>• Opening `http://localhost:3000/` loads interactive **`BhaavBol`** React UI (not raw API JSON).<br>• Boots **cleanly without `.env` and without any API keys** (`"Cloud ASR/LLM keys not set — Deterministic Local Engine Active"` badge displayed).<br>• `.env.example` contains placeholders only; **zero** `.env` committed.<br>• **`>= 300` lines** of original code written during hackathon window (`git log` atomic history). | Pending Code Build |
-| **`YouTube Demo` (`demo`)** | • Public or Unlisted YouTube link, strictly **`<= 180 seconds` (`<= 3:00`)**.<br>• Clear audio + legible zoom showing all 5 core flows (`0:00–2:35` script in `pitch-and-demo.md`). | Pending Recording |
-| **`Pitch Deck PDF` (`deck`)** | • **`<= 30` pages** (`10` crisp slides), **selectable text** (*"We read the words in your deck, not the pictures"*).<br>• Explicitly covers Problem/Solution, Target Users + Market (`200k+` IndiaMART SMEs), Dependencies + Cost/Outage Fallbacks (`Sarvam -> Deepgram -> Groq -> Local`), COGS math (`~₹250–₹400/rep`, `~65–75%` margin at `₹2,500–₹5,000/mo` desk), & Cluster Launch Plan. | Pending PDF Export |
+| **`Code on GitHub` (`repo`)** | • Strictly **Public** on GitHub (verified HTTP 200 logged out).<br>• Root **`docker-compose.yml`** builds & runs on **`ports: - "3000:3000"`**.<br>• Opening `http://localhost:3000/` loads interactive **`Setu`** React UI (not raw API JSON).<br>• Boots **cleanly without `.env` and without any API keys** (`"Cloud ASR/LLM keys not set — Deterministic Local Engine Active"` badge displayed + red `"Live mic denied — API key not set"` without key names).<br>• `.env.example` contains placeholders only; **zero** `.env` committed.<br>• **`>= 300` lines** of original code written during hackathon window. | Ready |
+| **`YouTube Demo` (`demo`)** | • Public or Unlisted YouTube link, strictly **`<= 180 seconds` (`<= 3:00`)** (`2:40` script in `pitch-and-demo.md`). | Pending Recording |
+| **`Pitch Deck PDF` (`deck`)** | • **`<= 30` pages** (`10` crisp slides in `setu-pitch-deck.pdf`), **selectable text** (*"We read the words in your deck, not the pictures"*). | Ready (`setu-pitch-deck.pdf`) |
 | **`Live Link` (`deployed`, Optional)** | Only include if reliably reachable & keyless over HTTPS; skip rather than risking a broken tunnel. | Optional |
 
 ---

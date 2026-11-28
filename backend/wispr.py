@@ -178,7 +178,7 @@ GENERIC_VS_WISPR_COMPARISONS: list[dict[str, Any]] = [
 def get_wispr_pack_payload() -> dict[str, Any]:
     """Return the exact 100-term export JSON for Wispr Flow Desktop Pro."""
     return {
-        "pack_name": "BhaavBol IndiaMART Industrial Dictionary Pack",
+        "pack_name": "Setu IndiaMART Industrial Dictionary Pack",
         "version": "1.0.0",
         "target_surface": "Windows Desktop Inside-Sales Desk (Wispr Flow Pro / FLOW4SCALER)",
         "term_count": len(WISPR_INDUSTRIAL_TERMS),

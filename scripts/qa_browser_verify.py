@@ -62,7 +62,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
             assert hidden_env not in note_text, f"Exposed env var name {hidden_env}!"
 
         # Screenshot 1: Clean Consumer Light Desktop
-        page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)
+        page.screenshot(path=str(screenshots_dir / "setu-desktop-light.png"), full_page=True)
 
         # Test manual Get Quote button with carton inquiry
         box = page.get_by_role("textbox", name="Speak or paste WhatsApp RFQ message")
@@ -80,7 +80,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         page.get_by_role("button", name="Copper Cable").click()
         page.get_by_text("factory cost rate is older than 7 days").wait_for(timeout=10000)
         assert page.get_by_role("button", name="Unlock Rate to Send").is_disabled()
-        page.screenshot(path=str(screenshots_dir / "bhaavbol-amber-lock.png"), full_page=True)
+        page.screenshot(path=str(screenshots_dir / "setu-amber-lock.png"), full_page=True)
 
         # Inline Update & Unlock -> Send on WhatsApp -> verify Open WhatsApp href
         page.get_by_role("button", name="Update & Unlock").click()
@@ -96,10 +96,10 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         page.get_by_role("button", name="Switch to Dark theme").click()
         page.get_by_role("button", name="Voice Pack").click()
         page.get_by_text("Normal Voice Typing vs. Wispr Dictionary").wait_for(timeout=10000)
-        page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr.png"), full_page=True)
+        page.screenshot(path=str(screenshots_dir / "setu-dark-wispr.png"), full_page=True)
         page.get_by_role("button", name="List", exact=True).click()
         page.get_by_text(re.compile(r"Say:.*stainless steel three zero four")).wait_for(timeout=5000)
-        page.screenshot(path=str(screenshots_dir / "bhaavbol-dark-wispr-list.png"), full_page=True)
+        page.screenshot(path=str(screenshots_dir / "setu-dark-wispr-list.png"), full_page=True)
 
         # Verify 0 private vault strings inside Customer Quote sheet
         page.get_by_role("button", name="Quotes").click()
@@ -144,7 +144,7 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         mobile_page.get_by_text("QUO-2026-").first.wait_for(timeout=10000)
         overflow = mobile_page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
         assert not overflow, "Mobile 390px horizontal overflow detected!"
-        mobile_page.screenshot(path=str(screenshots_dir / "bhaavbol-mobile-light.png"), full_page=True)
+        mobile_page.screenshot(path=str(screenshots_dir / "setu-mobile-light.png"), full_page=True)
 
         assert not console_errors, f"Console errors: {console_errors}"
         assert not page_errors, f"Uncaught page errors: {page_errors}"

@@ -200,7 +200,7 @@ class PcmFloat32CaptureProcessor extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('bhaavbol-pcm-capture', PcmFloat32CaptureProcessor);
+registerProcessor('setu-pcm-capture', PcmFloat32CaptureProcessor);
 `;
 
 export interface ActiveRecorder {
@@ -240,7 +240,7 @@ export async function startLiveMicRecorder(options?: StartRecorderOptions): Prom
   }
 
   const source = audioCtx.createMediaStreamSource(stream);
-  const workletNode = new AudioWorkletNode(audioCtx, 'bhaavbol-pcm-capture');
+  const workletNode = new AudioWorkletNode(audioCtx, 'setu-pcm-capture');
   workletNode.port.onmessage = (evt: MessageEvent<Float32Array>) => {
     if (!evt.data) return;
     chunks.push(evt.data);
