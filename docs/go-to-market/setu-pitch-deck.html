@@ -541,27 +541,27 @@
     <div class="hero-surface">
       <span class="m3-chip">Theme: Livelihoods and small business · Basis: A new idea</span>
       <h1>Messy Hinglish RFQ to Verified GST Quote in <span style="color: var(--md-primary);">Under 15 Seconds</span></h1>
-      <p class="lead">On IndiaMART and TradeIndia, the first 1 to 2 suppliers win the ₹50K to ₹10L order. Setu replaces 25 minutes of Excel weight math and margin checks with voice-first desktop quoting while keeping factory costs sealed locally.</p>
+      <p class="lead">On IndiaMART (114M annual enquiries) and TradeIndia, slow manual quotes lose buyer shortlists. Setu turns ~25 minutes of Excel weight math and margin checks into under 15 seconds while keeping factory costs out of buyer exports.</p>
     </div>
     <div class="grid-3">
       <div class="m3-card m3-filled-primary">
         <div class="kpi-label">Turnaround Speed</div>
         <div class="kpi-val">25m to &lt;15s</div>
-        <p>Hinglish self-corrections, ASTM mass math, 6m bundles, freight, and GST.</p>
+        <p>From manual multi-tab benchmark (~25m) to sub-15s Hinglish RFQ resolution and GST breakdown.</p>
       </div>
       <div class="m3-card m3-tonal-primary">
-        <div class="kpi-label">Paying Indian ICP</div>
-        <div class="kpi-val">200,000+ SMEs</div>
-        <p>Industrial distributors already spending ₹30K to ₹3L/yr on IndiaMART leads.</p>
+        <div class="kpi-label">IndiaMART FY26 ICP</div>
+        <div class="kpi-val">220,000 Paid</div>
+        <p>Paying B2B suppliers among 8.7M registered Indian storefronts competing on quote speed.</p>
       </div>
       <div class="m3-card m3-tonal-secondary">
         <div class="kpi-label">Profit Protection</div>
-        <div class="kpi-val">0% Cost Leak</div>
-        <p>HTTP 409 Rate Check locks stale rates, sub-MOQ orders, and floor breaches.</p>
+        <div class="kpi-val">Schema Isolated</div>
+        <p>HTTP 409 Rate Check blocks stale rates, sub-MOQ lines, and floor breaches from buyer outputs.</p>
       </div>
     </div>
   </div>
-  <footer class="footbar"><span>Keyless Single Container: docker compose up on http://localhost:3000</span><span>160 SKUs · 10 Freight Hubs · 51 Pytest Cases</span></footer>
+  <footer class="footbar"><span>Keyless Quote Engine (docker compose up on port 3000) · Live mic uses optional ASR keys</span><span>160 SKUs · 10 Freight Hubs · 51 Pytest Cases</span></footer>
 </section>
 
 <section class="slide" data-title="02. The Speed-to-Quote Problem">
@@ -570,20 +570,20 @@
     <span class="slide-pill">02 / 16</span>
   </header>
   <div class="main">
-    <h2>On IndiaMART, a 25-Minute Excel Quote Always Loses the Order</h2>
+    <h2>Slow 25-Minute Manual Excel Quotes Miss Buyer Shortlists</h2>
     <div class="m3-card" style="padding: 22px 26px;">
       <svg viewBox="0 0 1120 220" width="100%" height="220" role="img" aria-label="BuyLead Response Time Comparison">
         <rect x="0" y="0" width="1120" height="220" rx="16" fill="#f8fafc"/>
-        <text x="28" y="34" font-size="14" font-weight="700" fill="#121923">Typical IndiaMART BuyLead Response Window (Minutes After Lead Drops)</text>
-        <text x="28" y="84" font-size="15" font-weight="700" fill="#15803d">Winning Rivals (Top 2 Shortlisted)</text>
+        <text x="28" y="34" font-size="14" font-weight="700" fill="#121923">Typical IndiaMART BuyLead Response Window (Estimated Time After Enquiry Drops)</text>
+        <text x="28" y="84" font-size="15" font-weight="700" fill="#15803d">Fast Responding Suppliers</text>
         <rect x="330" y="64" width="160" height="30" rx="15" fill="#15803d"/>
-        <text x="505" y="85" font-size="14" font-weight="700" fill="#15803d">1 to 5 min (PO Won)</text>
+        <text x="505" y="85" font-size="14" font-weight="700" fill="#15803d">1 to 5 min (Shortlisted First)</text>
         <text x="28" y="136" font-size="15" font-weight="700" fill="#b91c1c">Manual Excel + Calculator Desk</text>
         <rect x="330" y="116" width="630" height="30" rx="15" fill="#dc2626"/>
-        <text x="974" y="137" font-size="14" font-weight="700" fill="#b91c1c">22 to 30 min (Lost)</text>
+        <text x="974" y="137" font-size="14" font-weight="700" fill="#b91c1c">~25 min est. (Delayed)</text>
         <text x="28" y="188" font-size="15" font-weight="700" fill="#1a56db">Setu Voice Quote Desk</text>
         <rect x="330" y="168" width="46" height="30" rx="15" fill="#1a56db"/>
-        <text x="392" y="189" font-size="14" font-weight="700" fill="#1a56db">Under 15 seconds (Weights + Freight + GST + Margin Locked)</text>
+        <text x="392" y="189" font-size="14" font-weight="700" fill="#1a56db">Under 15 seconds measured quote build (Weights + Freight + GST)</text>
       </svg>
     </div>
     <div class="grid-3">
@@ -592,7 +592,7 @@
       <div class="m3-card m3-tonal-error"><h3>Expensive Lead Waste</h3><p>Suppliers pay ₹30K to ₹3L/yr for BuyLeads that expire while reps calculate manually.</p></div>
     </div>
   </div>
-  <footer class="footbar"><span>Buyers shortlist the first 1 to 2 vendors with full weight, freight, and GST clarity</span><span>Problem Analysis</span></footer>
+  <footer class="footbar"><span>Buyers prioritize fast, accurate itemized quotes with clear weight, freight, and GST math</span><span>Problem Analysis</span></footer>
 </section>
 
 <section class="slide" data-title="03. Hinglish RFQ Complexity">
@@ -617,7 +617,7 @@
       <div class="m3-card">
         <span class="m3-chip">2. ASTM Engineering</span>
         <h3>5.44 kg/m Math</h3>
-        <p>800 m converts to 4,352.0 kg and rounds up to 134 standard 6m mill pipes.</p>
+        <p>800 m requested calculates 4,352.0 kg and flags ~134 standard 6m mill lengths.</p>
       </div>
       <div class="m3-card">
         <span class="m3-chip">3. Corridor Freight</span>
@@ -645,7 +645,7 @@
         <h2>Live Working Desk on Port 3000</h2>
         <div class="m3-card m3-tonal-primary">
           <h3>Instant Spec Resolution</h3>
-          <p><code>500 nahi 800 meter</code> cleanly resolves to <strong>800 m (4,352.0 kg, 134 x 6m pipes)</strong> for ₹15,25,715 total.</p>
+          <p><code>500 nahi 800 meter</code> cleanly resolves <strong>800 m requested (4,352.0 kg, ~134 x 6m mill lengths)</strong> for ₹15,25,715.</p>
         </div>
         <div class="m3-card m3-tonal-secondary">
           <h3>Private Profit Ribbon</h3>
@@ -672,7 +672,7 @@
               <tbody>
                 <tr>
                   <td><strong>SS 304 ERW Pipe 2 inch Sch 40</strong></td>
-                  <td>800 m (4,352.0 kg · 134 x 6m)</td>
+                  <td>800 m req. (4,352 kg · ~134 x 6m)</td>
                   <td>₹348.10/kg</td>
                   <td><strong>₹15,14,931</strong></td>
                 </tr>
@@ -744,7 +744,7 @@
     </div>
     <div class="grid-2">
       <div class="m3-card"><h3>Indian Numerals and Aliases</h3><p>Handles <code>hazar</code>, <code>lakh</code>, <code>ton</code>, <code>dedh</code>, <code>dhai</code>, <code>50nb</code> pipe mappings, Devanagari specs, and city spelling rescue (<code>chakna</code> to <code>Chakan</code>).</p></div>
-      <div class="m3-card m3-tonal-low"><h3>Two GST Tax Regimes</h3><p>Computes exact 18% GST on Pipes, Fittings, and Cables (HSN 7304, 7306, 7307, 8544) vs 5% GST on Corrugated Cartons (HSN 4819).</p></div>
+      <div class="m3-card m3-tonal-low"><h3>Two GST Tax Regimes</h3><p>Computes exact 18% GST on Pipes, Fittings, and Cables (HSN 7304, 7306, 7307, 8544) vs 5% GST on finished Corrugated Cartons (HSN 481910).</p></div>
     </div>
   </div>
   <footer class="footbar"><span>Zero LLM token usage in pricing, weight math, or GST separation</span><span>Architecture</span></footer>
@@ -756,7 +756,7 @@
     <span class="slide-pill">06 / 16</span>
   </header>
   <div class="main">
-    <h2>Factory Costs Stay Sealed Inside the Desk (0% Buyer Leakage)</h2>
+    <h2>Factory Costs Excluded From All Buyer Outputs by Schema</h2>
     <div class="grid-2">
       <div class="m3-card m3-tonal-tertiary" style="gap: 12px;">
         <span class="m3-chip chip-tertiary">Internal Only · DeskQuotePrivate</span>
@@ -782,9 +782,9 @@
     <div class="m3-card m3-filled-primary" style="flex-direction:row;justify-content:space-between;align-items:center;">
       <div>
         <h3>Verified by Automated Privacy Leak Tests (<code>test_privacy.py</code>)</h3>
-        <p>Separate Pydantic v2 output schemas guarantee internal vendor names and costs never serialize into public JSON, HTML, WhatsApp, or Tally exports.</p>
+        <p>Separate Pydantic v2 output schemas guarantee internal vendor names and factory costs are excluded from buyer JSON, HTML, WhatsApp, and Tally exports.</p>
       </div>
-      <div class="kpi-val" style="font-size:30px;">0% Leak</div>
+      <div class="kpi-val" style="font-size:26px;">Isolated</div>
     </div>
   </div>
   <footer class="footbar"><span>Suppliers never upload confidential mill margins to cloud portals</span><span>Data Privacy</span></footer>
@@ -860,22 +860,22 @@
     <span class="slide-pill">08 / 16</span>
   </header>
   <div class="main">
-    <h2>200,000+ SMEs Already Paying ₹30K to ₹3L/Year for Leads</h2>
+    <h2>220,000 Paying Suppliers Across 8.7M Registered Storefronts</h2>
     <div class="grid-3">
       <div class="m3-card m3-tonal-low">
-        <div class="kpi-label" style="color:var(--md-on-surface-variant);">TAM · All Indian Suppliers</div>
-        <div class="kpi-val">8M+ MSMEs</div>
-        <p>Registered Indian manufacturers, stockists, and wholesalers quoting daily over WhatsApp and phone calls.</p>
+        <div class="kpi-label" style="color:var(--md-on-surface-variant);">TAM · IndiaMART Registered Base</div>
+        <div class="kpi-val">8.7M Sellers</div>
+        <p>IndiaMART FY26 registered supplier storefronts handling 114M unique annual B2B enquiries.</p>
       </div>
       <div class="m3-card m3-tonal-primary">
         <div class="kpi-label">SAM · Paid Digital Lead Desks</div>
-        <div class="kpi-val">200,000+ SMEs</div>
-        <p>Paying IndiaMART and TradeIndia sellers with proven lead budgets and high speed-to-reply urgency.</p>
+        <div class="kpi-val">220,000 Paid</div>
+        <p>Verified IndiaMART FY26 paying suppliers already investing ₹30K to ₹3L/yr in leads.</p>
       </div>
       <div class="m3-card m3-tonal-secondary">
-        <div class="kpi-label">SOM · Initial 4-Vertical Wedge</div>
-        <div class="kpi-val">50,000+ Desks</div>
-        <p>SS/MS Pipes, Flanges, XLPE Cables, and Packaging wholesalers across industrial hubs.</p>
+        <div class="kpi-label">SOM · Estimated 4-Vertical Wedge</div>
+        <div class="kpi-val">~50,000 Est.</div>
+        <p>Estimated addressable industrial stockist desks across SS/MS Pipes, Flanges, Cables, and Cartons.</p>
       </div>
     </div>
     <div class="m3-table-wrap">
@@ -883,12 +883,12 @@
         <thead><tr><th>ICP Attribute</th><th>Ground Truth</th><th>Why Adoption Is Immediate</th></tr></thead>
         <tbody>
           <tr><td><strong>Desktop Sales Desk</strong></td><td>2 to 10 reps on Windows PCs (IndiaMART, Excel, Tally)</td><td>100% Wispr desktop fit; zero Android UPI Accessibility blocks</td></tr>
-          <tr><td><strong>Average PO Ticket</strong></td><td>₹50,000 to ₹10,00,000 across 10 freight hubs</td><td>Winning 1 extra BuyLead per quarter pays for years of Setu</td></tr>
+          <tr><td><strong>Average PO Ticket</strong></td><td>₹50,000 to ₹10,00,000 across 10 freight hubs</td><td>Winning even 1 incremental ₹1L+ order (~15% margin) covers months of Setu</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-  <footer class="footbar"><span>Expansion verticals ready via schema: Fasteners (Ludhiana), Ceramics (Morbi), Textiles (Surat)</span><span>Market Sizing</span></footer>
+  <footer class="footbar"><span>Market size sourced from IndiaMART FY26 report; 50K SOM is a bottom-up target estimate</span><span>Market Sizing</span></footer>
 </section>
 
 <section class="slide" data-title="09. Interactive View: Private Rate List">
@@ -902,7 +902,7 @@
         <h2>Four Verticals Ready Out of the Box</h2>
         <div class="m3-card"><h3>84 Pipes + 32 Flanges</h3><p>SS 304/304L/316/316L and MS IS 1239 pipes (HSN 7304, 7306, 7307 at 18% GST).</p></div>
         <div class="m3-card m3-tonal-tertiary"><h3>28 Power Cables</h3><p>XLPE Copper and Aluminium armoured cables (HSN 8544, 18% GST) with stale triggers.</p></div>
-        <div class="m3-card m3-tonal-secondary"><h3>16 Packaging Cartons</h3><p>3-Ply, 5-Ply, and 7-Ply corrugated boxes (HSN 4819 at 5% GST).</p></div>
+        <div class="m3-card m3-tonal-secondary"><h3>16 Packaging Cartons</h3><p>3-Ply, 5-Ply, and 7-Ply finished corrugated boxes (HSN 481910 at 5% GST).</p></div>
       </div>
 
       <div class="app-window">
@@ -930,7 +930,7 @@
                 <tr><td><code>PIPE-SS304-ERW-50NB</code></td><td>₹248 / ₹295</td><td>Jindal · HSN 7306 (18%)</td><td><span class="m3-chip chip-secondary">2d Fresh</span></td></tr>
                 <tr><td><code>PIPE-SS316-ERW-15NB</code></td><td>₹338 / ₹398</td><td>Venus · HSN 7306 (18%)</td><td><span class="m3-chip chip-tertiary">11d Stale</span></td></tr>
                 <tr><td><code>CAB-CU-4C-16SQMM</code></td><td>Copper XLPE</td><td>Polycab · HSN 8544 (18%)</td><td><span class="m3-chip">Bulk Voice</span></td></tr>
-                <tr><td><code>BOX-5PLY-CORR-EXPORT</code></td><td>5-Ply Kraft</td><td>Vapi Pack · HSN 4819 (5%)</td><td><span class="m3-chip chip-secondary">5% GST</span></td></tr>
+                <tr><td><code>BOX-5PLY-CORR-EXPORT</code></td><td>5-Ply Kraft</td><td>Vapi Pack · HSN 481910 (5%)</td><td><span class="m3-chip chip-secondary">5% GST</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -1035,15 +1035,15 @@
         <polygon points="832,57 852,67 832,77" fill="#64748b"/>
 
         <rect x="860" y="16" width="250" height="102" rx="16" fill="#dcfce7" stroke="#86efac"/>
-        <text x="876" y="45" font-size="12.5" font-weight="800" fill="#15803d">4. KEYLESS DEFAULT</text>
-        <text x="876" y="72" font-size="16" font-weight="700" fill="#14532d">Local Engine + 3 WAVs</text>
-        <text x="876" y="96" font-size="12.5" fill="#164e2e">100% functional without keys</text>
+        <text x="876" y="45" font-size="12.5" font-weight="800" fill="#15803d">4. KEYLESS VOICE INPUT</text>
+        <text x="876" y="72" font-size="16" font-weight="700" fill="#14532d">Wispr Pro + 3 WAVs</text>
+        <text x="876" y="96" font-size="12.5" fill="#164e2e">Quote math 100% local</text>
       </svg>
     </div>
     <div class="grid-3">
-      <div class="m3-card m3-tonal-low"><h3>16 kHz AudioWorkletNode</h3><p>Downsamples native 44.1/48 kHz browser audio to 16 kHz PCM WAV without Web Speech API.</p></div>
+      <div class="m3-card m3-tonal-low"><h3>16 kHz AudioWorkletNode</h3><p>Downsamples live mic when any optional ASR key is set; cleanly blocks live recording in keyless mode.</p></div>
       <div class="m3-card m3-tonal-low"><h3>Quiet-Mic DSP Cleanup</h3><p>Live voice meter, peak normalization, silence trim, and playback preview before submitting.</p></div>
-      <div class="m3-card m3-tonal-low"><h3>3 Self-Hosted WAV Clips</h3><p>Judges test real noisy Hinglish audio in 1 click even in offline grading containers.</p></div>
+      <div class="m3-card m3-tonal-low"><h3>Wispr Desktop + 3 WAVs</h3><p>Without ASR API keys, Wispr Flow dictation and 3 bundled Hinglish WAV clips drive full quote evaluation.</p></div>
     </div>
   </div>
   <footer class="footbar"><span>Zero external CDN scripts · Graceful isSecureContext mic handling on HTTP grading IPs</span><span>Voice Reliability</span></footer>
@@ -1085,7 +1085,7 @@
       <div class="m3-card m3-filled-primary"><div class="kpi-label">Backend Suite</div><div class="kpi-val">51 Pytest</div><p>Parser, ASTM math, 409 lock, and privacy leak tests.</p></div>
       <div class="m3-card m3-tonal-primary"><div class="kpi-label">Catalog Seed</div><div class="kpi-val">160 SKUs</div><p>Auto-seeded on boot with 10 freight hubs.</p></div>
       <div class="m3-card m3-tonal-low"><div class="kpi-label">Parser Speed</div><div class="kpi-val">&lt;40 ms</div><p>p95 SQLite FTS5 + Hinglish FSM lookup.</p></div>
-      <div class="m3-card m3-tonal-secondary"><div class="kpi-label">Startup Keys</div><div class="kpi-val">0 Needed</div><p>Boots cleanly with zero .env secrets.</p></div>
+      <div class="m3-card m3-tonal-secondary"><div class="kpi-label">Keyless Boot</div><div class="kpi-val">Local Engine</div><p>Quote math runs with 0 keys via Wispr, Paste, and 3 WAVs.</p></div>
     </div>
     <div class="grid-2">
       <div class="m3-card"><h3>Multi-Stage Single Container (Port 3000)</h3><p>Root <code>docker-compose.yml</code> builds React 18 TypeScript SPA + Python 3.12 FastAPI + SQLite WAL/FTS5 with zero external DB containers.</p></div>
@@ -1108,14 +1108,14 @@
         <tbody>
           <tr><td><strong>Sarvam AI (<code>saaras:v4</code>)</strong></td><td>Primary Indic Hinglish ASR</td><td>₹100 free limit or API timeout</td><td>Degrades automatically to Groq Whisper, Deepgram nova-3, then Local Engine.</td></tr>
           <tr><td><strong>Wispr Flow Desktop Pro</strong></td><td>Primary Windows desk dictation</td><td>Rep lacks Pro or headless runner</td><td><code>New Quote</code> accepts pasted RFQs plus 3 bundled 16 kHz WAV clips.</td></tr>
-          <tr><td><strong>Browser <code>AudioWorklet</code></strong></td><td>Live <code>Speak</code> mic capture</td><td>HTTP runner IPs block getUserMedia</td><td><code>isSecureContext</code> guard avoids JS errors and defaults to Paste and WAVs.</td></tr>
+          <tr><td><strong>Browser <code>AudioWorklet</code></strong></td><td>Live <code>Speak</code> mic capture</td><td>HTTP runner or unset ASR keys</td><td>Keyless mode blocks live mic transparently and routes to Wispr, Paste, and WAV clips.</td></tr>
           <tr><td><strong>Commodity Spot Rates</strong></td><td>Copper / Stainless cost basis</td><td>Stale cost sheet causes loss</td><td><code>Rate Check (HTTP 409)</code> locks dispatch when cost age exceeds 7 days.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="m3-card m3-tonal-tertiary">
-      <h3>100% Keyless Judge Guarantee</h3>
-      <p>If every external voice API is disabled or unkeyed, Setu still starts on port 3000 and completes quoting, ASTM math, Rate Check, and exports locally.</p>
+      <h3>Keyless Architecture Scope (Honest Boundary)</h3>
+      <p>Without ASR API keys, browser live mic stays disabled (Setu embeds zero heavy offline Whisper weights), while Wispr Flow dictation, bundled WAV clips, ASTM math, Rate Check, and exports run 100% locally.</p>
     </div>
   </div>
   <footer class="footbar"><span>Explicitly covers HackOS Requirement (c): dependencies, cost caps, and fallbacks</span><span>Resilience</span></footer>
@@ -1123,29 +1123,29 @@
 
 <section class="slide" data-title="15. Unit Economics & Margin">
   <header class="topbar">
-    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Business Viability: Audited Unit Economics</span></div>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Business Viability: Voice-COGS Contribution Model</span></div>
     <span class="slide-pill">15 / 16</span>
   </header>
   <div class="main">
-    <h2>~72% Gross Margin at ₹2,500 to ₹5,000 / Desk / Month</h2>
+    <h2>~72% Voice-COGS Contribution Margin at ₹2,500 to ₹5,000 / Mo</h2>
     <div class="grid-3">
       <div class="m3-card"><h3>Usage Volume</h3><p>40 to 80 RFQs/rep/day (400 to 800 voice min/mo across Sarvam ₹0.45 to ₹0.49/min and Deepgram $0.0043 to $0.0058/min).</p></div>
-      <div class="m3-card m3-tonal-tertiary"><h3>Audited Cloud COGS</h3><p><strong>~₹250 to ₹400/rep/mo</strong> (~₹750 to ₹1,600/desk/mo). Paste parses cost ₹0 and Wispr Pro runs BYO.</p></div>
-      <div class="m3-card m3-tonal-secondary"><h3>Desk SaaS Pricing</h3><p><strong>₹2,500 to ₹5,000/desk/mo</strong> yields 5x to 10x higher ACV than retail apps with ~65% to 75% gross margin.</p></div>
+      <div class="m3-card m3-tonal-tertiary"><h3>Audited Voice API COGS</h3><p><strong>~₹250 to ₹400/rep/mo</strong> (~₹750 to ₹1,600/desk/mo). Paste parses cost ₹0 and Wispr Pro runs BYO.</p></div>
+      <div class="m3-card m3-tonal-secondary"><h3>Desk SaaS Pricing</h3><p><strong>₹2,500 to ₹5,000/desk/mo</strong> yields ~65% to 75% contribution margin after voice API COGS (pre-support/hosting).</p></div>
     </div>
     <div class="m3-card" style="padding: 20px 24px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3>4-Rep SME Desk Breakdown (₹4,000/mo Plan)</h3>
-        <span style="font-weight:800;font-size:17px;color:var(--md-secondary);">~₹2,900 Gross Profit / Desk / Mo (~72%)</span>
+        <h3>4-Rep SME Desk Model (₹4,000/mo Plan)</h3>
+        <span style="font-weight:800;font-size:17px;color:var(--md-secondary);">~₹2,900 Contribution / Desk / Mo (~72%)</span>
       </div>
       <div class="meter-track"><div class="meter-cogs"></div><div class="meter-margin"></div></div>
       <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--md-on-surface-variant);">
         <span><strong>~28% Blended Cloud ASR COGS</strong> (~₹1,100/mo)</span>
-        <span><strong>~72% Software Gross Margin</strong> (0 LLM token bloat on math)</span>
+        <span><strong>~72% Margin After Voice COGS</strong> (excludes hosting &amp; onboarding)</span>
       </div>
     </div>
   </div>
-  <footer class="footbar"><span>Honest per-minute API math with zero artificial micro-COGS assumptions</span><span>Unit Economics</span></footer>
+  <footer class="footbar"><span>Honest per-minute ASR unit math distinguishing voice COGS from full operating overhead</span><span>Unit Economics</span></footer>
 </section>
 
 <section class="slide" data-title="16. Launch Plan & GTM">
@@ -1162,7 +1162,7 @@
         <ul>
           <li>Onboard 15 stainless-steel pipe and XLPE cable stockists in <strong>Mumbai (Taloja, Kalamboli, Bhiwandi)</strong> and <strong>Pune (Chakan, Bhosari)</strong>.</li>
           <li>Import each partner's Excel mill rate matrix into their private local SQLite Cost Vault in under 15 minutes.</li>
-          <li>Track median quote turnaround drop (22 min down to under 20s) and blocked stale-rate leakage.</li>
+          <li>Field-validate baseline manual time (~25 min est.) vs Setu (&lt;15s measured eval) and blocked stale-rate loss.</li>
         </ul>
       </div>
       <div class="m3-card m3-tonal-secondary">
@@ -1170,7 +1170,7 @@
         <h3>Months 2 to 6: Tally Channel and Clusters</h3>
         <ul>
           <li>Partner with regional Tally Prime resellers and steel, cable, and packaging merchant associations in <strong>Peenya, Vapi, Morbi, and Coimbatore</strong>.</li>
-          <li>Ship vertical 100-to-1,000-term Wispr CSV packs for Pharma Fittings, Fasteners, Polymers, and Packaging.</li>
+          <li>Ship vertical Wispr CSV packs plus Phase 2 <strong>Kannada voice validation</strong> for the Bengaluru Peenya cluster.</li>
           <li>Expand from RFQ quoting into one-click Tally Prime quotation-to-sales-order sync.</li>
         </ul>
       </div>
@@ -1237,8 +1237,8 @@
       },
       {
         raw: '"5 ply Kraft box HS code 48 19 2000 piece Vapi 5 percent GST"',
-        clean: '"5-Ply Corrugated box HSN 4819, 2000 pcs, Vapi delivery, 5% GST"',
-        errs: ['5-Ply broken', 'HSN 4819 split', 'Vapi delivery missed'],
+        clean: '"5-Ply Corrugated box HSN 481910, 2000 pcs, Vapi delivery, 5% GST"',
+        errs: ['5-Ply broken', 'HSN 481910 split', 'Vapi delivery missed'],
         delta: 'Zero 18% over-tax error'
       }
     ];
