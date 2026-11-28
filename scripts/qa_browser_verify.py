@@ -50,11 +50,16 @@ def run_qa(base_url: str, screenshots_dir: Path) -> None:
         page.goto(base_url, wait_until="networkidle")
         page.get_by_text("QUO-2026-").first.wait_for(timeout=10000)
 
-        # Verify keyless status badge visible & clicking Speak surfaces API key not set cleanly
+        # Verify keyless status badge visible & Speak is directly disabled with red API-key-not-set notice
         badge = page.get_by_text("Cloud ASR/LLM keys not set — Deterministic Local Engine Active")
         assert badge.is_visible(), "Keyless engine status badge missing!"
-        page.get_by_role("button", name="Speak").click()
-        page.get_by_text("API key not set").first.wait_for(timeout=5000)
+        speak_btn = page.get_by_role("button", name="Speak")
+        assert speak_btn.is_disabled(), "Speak button should be disabled when keyless!"
+        err_note = page.get_by_text("Live mic denied — API key not set").first
+        err_note.wait_for(timeout=5000)
+        note_text = err_note.inner_text()
+        for hidden_env in ("SARVAM_API_KEY", "DEEPGRAM_API_KEY", "GROQ_API_KEY"):
+            assert hidden_env not in note_text, f"Exposed env var name {hidden_env}!"
 
         # Screenshot 1: Clean Consumer Light Desktop
         page.screenshot(path=str(screenshots_dir / "bhaavbol-desktop-light.png"), full_page=True)

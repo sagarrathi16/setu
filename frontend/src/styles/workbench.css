@@ -390,6 +390,16 @@ body {
   border-radius: 14px;
 }
 
+.btn-mic-denied {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+  border-color: var(--md-error);
+}
+
+.btn-mic-denied:disabled {
+  opacity: 0.82;
+}
+
 .btn-clip {
   min-height: 36px;
   padding: 0 14px;
@@ -414,6 +424,13 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.mic-fallback-note.is-error {
+  background: var(--md-error-container);
+  border: 1px solid var(--md-error);
+  color: var(--md-on-error-container);
+  font-weight: 600;
 }
 
 .mic-live-meter {

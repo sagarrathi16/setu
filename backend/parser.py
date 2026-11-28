@@ -502,8 +502,43 @@ def _extract_qty_and_unit(clause: str, sku: dict[str, Any]) -> tuple[float, str]
     return float(sku["moq"]), sku["unit_base"]
 
 
-def _score_sku_match(clause: str, size_hint: str | None, sku: dict[str, Any]) -> float:
+_WORD_RE = re.compile(r"\b\w+\b")
+_TOKEN_RE = re.compile(r"[a-z0-9.]+")
+_SCH_RE = re.compile(r"\b(?:sch(?:edule)?\s*-?\s*)(10|40|80)\b")
+_HSN_RE = re.compile(r"\b(7304|7306|7307|8544|4819)\b")
+
+
+def _prepare_clause_signals(clause: str, size_hint: str | None) -> dict[str, Any]:
     low = clause.lower()
+    words = set(_WORD_RE.findall(low))
+    sch_m = _SCH_RE.search(low)
+    hsn_m = _HSN_RE.search(low)
+    return {
+        "low": low,
+        "words": words,
+        "tokens": {t for t in _TOKEN_RE.findall(low) if len(t) >= 2},
+        "size_l": size_hint.lower() if size_hint else None,
+        "sch_str": f"sch {sch_m.group(1)}" if sch_m else None,
+        "hsn_code": hsn_m.group(1) if hsn_m else None,
+        "is_flange": any(w in low for w in ("flange", "elbow", "tee", "fitting", "sorf", "wnrf", "blind")),
+        "is_cable": any(w in low for w in ("cable", "wire", "xlpe", "armoured", "armored", "sqmm", "square mm", "core", "polycab")),
+        "is_pack": any(w in low for w in ("carton", "box", "corrugated", "ply", "packing", "4819")),
+        "is_pipe": "pipe" in low or "tube" in low or "sch" in low,
+        "fitting_subs": [sub.replace("-", " ") for sub in ("weld-neck", "weld neck", "wnrf", "blind", "slip-on", "slip on", "elbow", "tee", "socket") if sub in low],
+        "cable_cores": [core for core in ("3.5 core", "4 core", "2 core") if core in low],
+        "pack_plies": [ply.replace(" ", "-") for ply in ("3-ply", "5-ply", "7-ply", "3 ply", "5 ply", "7 ply") if ply in low],
+    }
+
+
+def _score_sku_match(
+    clause: str,
+    size_hint: str | None,
+    sku: dict[str, Any],
+    signals: dict[str, Any] | None = None,
+) -> float:
+    sig = signals if signals is not None else _prepare_clause_signals(clause, size_hint)
+    low = sig["low"]
+    words = sig["words"]
     grade_l = sku["grade_or_spec"].lower()
     size_l = sku["size_label"].lower()
     cat_l = sku["category"].lower()
@@ -511,11 +546,10 @@ def _score_sku_match(clause: str, size_hint: str | None, sku: dict[str, Any]) ->
 
     score = 0.0
 
-    # Category strong signal
-    is_flange = any(w in low for w in ("flange", "elbow", "tee", "fitting", "sorf", "wnrf", "blind"))
-    is_cable = any(w in low for w in ("cable", "wire", "xlpe", "armoured", "armored", "sqmm", "square mm", "core", "polycab"))
-    is_pack = any(w in low for w in ("carton", "box", "corrugated", "ply", "packing", "4819"))
-    is_pipe = "pipe" in low or "tube" in low or "sch" in low
+    is_flange = sig["is_flange"]
+    is_cable = sig["is_cable"]
+    is_pack = sig["is_pack"]
+    is_pipe = sig["is_pipe"]
 
     if is_flange:
         score += 40.0 if cat_l == "fitting" else -25.0
@@ -535,9 +569,9 @@ def _score_sku_match(clause: str, size_hint: str | None, sku: dict[str, Any]) ->
         score += 35.0 if grade_l.startswith("ss 304l") else -10.0
     elif "304" in low:
         score += 35.0 if (grade_l.startswith("ss 304") and "304l" not in grade_l) else (-20.0 if "316" in grade_l else 0.0)
-    elif "ms" in re.findall(r"\b\w+\b", low) or "mild steel" in low or "1239" in low:
+    elif "ms" in words or "mild steel" in low or "1239" in low:
         score += 32.0 if "1239" in grade_l else -10.0
-    elif "gi" in re.findall(r"\b\w+\b", low) or "galvanized" in low:
+    elif "gi" in words or "galvanized" in low:
         score += 35.0 if "gi" in grade_l else -10.0
 
     # Seamless vs ERW preference
@@ -549,47 +583,46 @@ def _score_sku_match(clause: str, size_hint: str | None, sku: dict[str, Any]) ->
         score += 6.0  # Default economical ERW when unspecified
 
     # Schedule / Core / Ply matching
-    sch_m = re.search(r"\b(?:sch(?:edule)?\s*-?\s*)(10|40|80)\b", low)
-    if sch_m:
-        sch_str = f"sch {sch_m.group(1)}"
+    sch_str = sig["sch_str"]
+    if sch_str:
         score += 28.0 if sch_str in size_l else -15.0
     elif cat_l == "pipe" and "sch 40" in size_l:
         score += 5.0
 
     # Size match
-    if size_hint:
-        score += 30.0 if size_hint.lower() in size_l else -12.0
+    if sig["size_l"]:
+        score += 30.0 if sig["size_l"] in size_l else -12.0
 
     # Fitting subtype
-    for sub in ("weld-neck", "weld neck", "wnrf", "blind", "slip-on", "slip on", "elbow", "tee", "socket"):
-        if sub in low and sub.replace("-", " ") in sku["name"].lower().replace("-", " "):
-            score += 24.0
+    if sig["fitting_subs"]:
+        name_norm = sku["name"].lower().replace("-", " ")
+        for sub_norm in sig["fitting_subs"]:
+            if sub_norm in name_norm:
+                score += 24.0
 
     # Cable core count & conductor
     if is_cable:
-        if "copper" in low or "cu" in re.findall(r"\b\w+\b", low) or "polycab" in low:
+        if "copper" in low or "cu" in words or "polycab" in low:
             score += 20.0 if "cu" in grade_l or "copper" in blob else -20.0
-        elif "alum" in low or "al" in re.findall(r"\b\w+\b", low):
+        elif "alum" in low or "al" in words:
             score += 20.0 if "al" in grade_l or "aluminium" in blob else -20.0
-        for core in ("3.5 core", "4 core", "2 core"):
-            if core in low and core in size_l:
+        for core in sig["cable_cores"]:
+            if core in size_l:
                 score += 22.0
 
     # Carton ply matching
     if is_pack:
-        for ply in ("3-ply", "5-ply", "7-ply", "3 ply", "5 ply", "7 ply"):
-            if ply in low and ply.replace(" ", "-") in grade_l:
+        for ply_norm in sig["pack_plies"]:
+            if ply_norm in grade_l:
                 score += 24.0
 
     # HSN explicit bonus
-    hsn_m = re.search(r"\b(7304|7306|7307|8544|4819)\b", low)
-    if hsn_m and sku["hsn_code"] == hsn_m.group(1):
+    if sig["hsn_code"] and sku["hsn_code"] == sig["hsn_code"]:
         score += 25.0
 
     # Lexical token overlap fallback
-    tokens = {t for t in re.findall(r"[a-z0-9.]+", low) if len(t) >= 2}
-    blob_tokens = set(re.findall(r"[a-z0-9.]+", blob))
-    score += len(tokens & blob_tokens) * 2.5
+    blob_tokens = set(_TOKEN_RE.findall(blob))
+    score += len(sig["tokens"] & blob_tokens) * 2.5
 
     return score
 
@@ -617,10 +650,11 @@ def parse_rfq_text(raw_text: str, db_path: Path | None = None) -> ParsedRFQ:
 
     for c_text in clause_texts:
         size_hint = _extract_size_hint(c_text)
+        signals = _prepare_clause_signals(c_text, size_hint)
         best_sku = None
         best_score = -1e9
         for sku in skus:
-            sc = _score_sku_match(c_text, size_hint, sku)
+            sc = _score_sku_match(c_text, size_hint, sku, signals=signals)
             if sc > best_score:
                 best_score = sc
                 best_sku = sku

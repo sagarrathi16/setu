@@ -285,9 +285,8 @@ async def transcribe_audio_bytes(
         "keyless_fallback": True,
         "error_code": "key_not_set",
         "notice": (
-            "Audio captured cleanly (16 kHz PCM), but SARVAM_API_KEY / DEEPGRAM_API_KEY / "
-            "GROQ_API_KEY are not set in this keyless container. Dictate via Wispr Flow Desktop, "
-            "paste raw IndiaMART text, or play any bundled Hinglish WAV clip."
+            "Live mic denied — API key not set. Dictate via Wispr Flow Desktop, "
+            "paste raw IndiaMART text, or play any sample clip."
         ),
         "bytes_received": len(audio_bytes),
     }

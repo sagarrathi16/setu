@@ -99,7 +99,7 @@ export function QuoteComposer({
     }
     if (isKeyless) {
       setLocalMicWarning(
-        'Live mic unavailable — API key not set (SARVAM_API_KEY / DEEPGRAM_API_KEY / GROQ_API_KEY). Use Wispr Flow, paste text, or play Samples.',
+        'Live mic denied — API key not set. Use Wispr Flow, paste text, or play Samples.',
       );
       return;
     }
@@ -220,11 +220,12 @@ export function QuoteComposer({
           <>
             <button
               type="button"
-              className={`btn ${isRecording ? 'btn-recording' : 'btn-tonal'}`}
-              title={isKeyless ? 'API key not set — click for details' : 'Record voice inquiry'}
+              className={`btn ${isKeyless ? 'btn-mic-denied' : isRecording ? 'btn-recording' : 'btn-tonal'}`}
+              disabled={isKeyless}
+              title={isKeyless ? 'API key not set' : 'Record voice inquiry'}
               onClick={handleMicToggle}
             >
-              {isRecording ? <Square size={14} /> : <Mic size={15} />}
+              {isKeyless ? <MicOff size={14} /> : isRecording ? <Square size={14} /> : <Mic size={15} />}
               <span>{isRecording ? 'Stop' : 'Speak'}</span>
             </button>
             {isRecording && (
@@ -269,14 +270,17 @@ export function QuoteComposer({
       )}
 
       {(!micCap.supported || localMicWarning || micNotice || isKeyless) && (
-        <div className="mic-fallback-note" role="status">
+        <div
+          className={`mic-fallback-note ${localMicWarning || (isKeyless && !micNotice) ? 'is-error' : ''}`}
+          role="status"
+        >
           <Volume2 size={14} style={{ flexShrink: 0 }} />
           <span style={{ flex: 1 }}>
             {localMicWarning ||
               micNotice ||
               (!micCap.supported
                 ? micCap.reason
-                : 'Live mic: API key not set — dictate with Wispr Flow, paste text, or play Samples.')}
+                : 'Live mic denied — API key not set. Use Wispr Flow, paste text, or play Samples.')}
           </span>
           {retryProviders.length > 0 && (
             <span className="mic-retry-row">
