@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Setu | Material 3 Expressive Pitch Deck (India Runs on Voice)</title>
+<title>Setu | Material 3 Expressive Selectable-Text Pitch Deck (16 Slides)</title>
 <style>
   @page {
     size: 1280px 720px;
@@ -22,12 +22,10 @@
 
     --md-on-surface: #121923;
     --md-on-surface-variant: #4a5768;
-    --md-outline: #8594a6;
     --md-outline-variant: #dce4ee;
 
     --md-primary: #1a56db;
     --md-primary-deep: #0b3a9c;
-    --md-on-primary: #ffffff;
     --md-primary-container: #dce8ff;
     --md-on-primary-container: #0a2d73;
 
@@ -50,9 +48,7 @@
     --md-shadow: 0 2px 16px rgba(18, 25, 35, 0.06);
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
 
   html, body {
     margin: 0;
@@ -73,7 +69,7 @@
   .slide {
     width: 1280px;
     height: 720px;
-    padding: 28px 44px 24px;
+    padding: 26px 42px 22px;
     background: var(--md-bg);
     scroll-snap-align: start;
     page-break-after: always;
@@ -90,12 +86,11 @@
     break-after: auto;
   }
 
-  /* Expressive Top App Bar */
   .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 18px;
+    padding: 9px 18px;
     background: var(--md-surface-lowest);
     border: 1px solid var(--md-outline-variant);
     border-radius: var(--md-shape-pill);
@@ -113,7 +108,7 @@
     height: 28px;
     border-radius: 10px;
     background: var(--md-primary);
-    color: var(--md-on-primary);
+    color: #ffffff;
     display: grid;
     place-items: center;
     font-weight: 800;
@@ -124,12 +119,9 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--md-on-surface);
-    letter-spacing: 0.01em;
   }
 
   .slide-pill {
-    display: inline-flex;
-    align-items: center;
     padding: 4px 12px;
     border-radius: var(--md-shape-pill);
     background: var(--md-primary-container);
@@ -147,50 +139,38 @@
     min-height: 0;
   }
 
-  /* Hero Expressive Surface (Slide 1 & accents) */
   .hero-surface {
     background: var(--md-surface-lowest);
     border: 1px solid var(--md-outline-variant);
     border-radius: var(--md-shape-hero);
-    padding: 28px 34px;
+    padding: 30px 36px;
     box-shadow: var(--md-shadow);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   .m3-chip {
     display: inline-flex;
     align-items: center;
     width: fit-content;
-    padding: 5px 14px;
+    padding: 4px 12px;
     border-radius: var(--md-shape-pill);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.02em;
     background: var(--md-primary-container);
     color: var(--md-on-primary-container);
   }
 
-  .chip-secondary {
-    background: var(--md-secondary-container);
-    color: var(--md-on-secondary-container);
-  }
-
-  .chip-tertiary {
-    background: var(--md-tertiary-container);
-    color: var(--md-on-tertiary-container);
-  }
-
-  .chip-error {
-    background: var(--md-error-container);
-    color: var(--md-on-error-container);
-  }
+  .chip-secondary { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .chip-tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+  .chip-error { background: var(--md-error-container); color: var(--md-on-error-container); }
+  .chip-neutral { background: var(--md-surface-high); color: var(--md-on-surface); }
 
   h1 {
     margin: 0;
-    font-size: 42px;
-    line-height: 1.1;
+    font-size: 46px;
+    line-height: 1.08;
     letter-spacing: -0.025em;
     font-weight: 800;
     color: var(--md-on-surface);
@@ -198,105 +178,11 @@
 
   h2 {
     margin: 0;
-    font-size: 29px;
-    line-height: 1.16;
+    font-size: 30px;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     font-weight: 800;
     color: var(--md-on-surface);
-  }
-
-  .lead {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.45;
-    color: var(--md-on-surface-variant);
-    max-width: 1060px;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-
-  .grid-2-wide {
-    display: grid;
-    grid-template-columns: 1.06fr 0.94fr;
-    gap: 18px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-
-  /* M3 Tonal Cards */
-  .m3-card {
-    background: var(--md-surface-lowest);
-    border: 1px solid var(--md-outline-variant);
-    border-radius: var(--md-shape-card);
-    padding: 18px 20px;
-    box-shadow: var(--md-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .m3-tonal-low {
-    background: var(--md-surface-low);
-    border-color: var(--md-outline-variant);
-    box-shadow: none;
-  }
-
-  .m3-tonal-primary {
-    background: var(--md-primary-container);
-    border-color: #b6d0ff;
-    color: var(--md-on-primary-container);
-    box-shadow: none;
-  }
-
-  .m3-tonal-secondary {
-    background: var(--md-secondary-container);
-    border-color: #a7f3d0;
-    color: var(--md-on-secondary-container);
-    box-shadow: none;
-  }
-
-  .m3-tonal-tertiary {
-    background: var(--md-tertiary-container);
-    border-color: #fcd34d;
-    color: var(--md-on-tertiary-container);
-    box-shadow: none;
-  }
-
-  .m3-tonal-error {
-    background: var(--md-error-container);
-    border-color: #fca5a5;
-    color: var(--md-on-error-container);
-    box-shadow: none;
-  }
-
-  .m3-filled-primary {
-    background: var(--md-primary);
-    border-color: var(--md-primary);
-    color: #ffffff;
-  }
-
-  .m3-filled-primary h3,
-  .m3-filled-primary p,
-  .m3-filled-primary li {
-    color: #ffffff;
-  }
-
-  .m3-filled-primary .kpi-label {
-    color: #dce8ff;
   }
 
   h3 {
@@ -306,6 +192,14 @@
     line-height: 1.25;
   }
 
+  .lead {
+    margin: 0;
+    font-size: 18.5px;
+    line-height: 1.45;
+    color: var(--md-on-surface-variant);
+    max-width: 1040px;
+  }
+
   p, li {
     margin: 0;
     font-size: 14.5px;
@@ -313,24 +207,65 @@
     color: var(--md-on-surface-variant);
   }
 
-  .m3-tonal-primary p, .m3-tonal-primary li { color: #0f3685; }
-  .m3-tonal-secondary p, .m3-tonal-secondary li { color: #164e2e; }
-  .m3-tonal-tertiary p, .m3-tonal-tertiary li { color: #692e0d; }
-  .m3-tonal-error p, .m3-tonal-error li { color: #711a1a; }
-
   ul {
     margin: 2px 0 0;
     padding-left: 18px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
+  code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: rgba(26, 86, 219, 0.1);
+    color: var(--md-primary-deep);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-2-ui { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 20px; align-items: stretch; }
+  .grid-2-ui-rev { display: grid; grid-template-columns: 1.22fr 0.78fr; gap: 20px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .m3-card {
+    background: var(--md-surface-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-shape-card);
+    padding: 18px 22px;
+    box-shadow: var(--md-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .m3-tonal-low { background: var(--md-surface-low); box-shadow: none; }
+  .m3-tonal-primary { background: var(--md-primary-container); border-color: #b6d0ff; color: var(--md-on-primary-container); box-shadow: none; }
+  .m3-tonal-secondary { background: var(--md-secondary-container); border-color: #a7f3d0; color: var(--md-on-secondary-container); box-shadow: none; }
+  .m3-tonal-tertiary { background: var(--md-tertiary-container); border-color: #fcd34d; color: var(--md-on-tertiary-container); box-shadow: none; }
+  .m3-tonal-error { background: var(--md-error-container); border-color: #fca5a5; color: var(--md-on-error-container); box-shadow: none; }
+
+  .m3-filled-primary {
+    background: var(--md-primary);
+    border-color: var(--md-primary);
+    color: #ffffff;
+  }
+  .m3-filled-primary h3, .m3-filled-primary p, .m3-filled-primary li { color: #ffffff; }
+  .m3-filled-primary .kpi-label { color: #dce8ff; }
+  .m3-filled-primary code { background: rgba(255,255,255,0.18); color: #ffffff; }
+
+  .m3-tonal-primary p, .m3-tonal-primary li { color: #0f3685; }
+  .m3-tonal-secondary p, .m3-tonal-secondary li { color: #164e2e; }
+  .m3-tonal-tertiary p, .m3-tonal-tertiary li { color: #692e0d; }
+  .m3-tonal-error p, .m3-tonal-error li { color: #711a1a; }
+
   .kpi-val {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
     font-variant-numeric: tabular-nums;
   }
 
@@ -341,90 +276,84 @@
     letter-spacing: 0.05em;
   }
 
-  code {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    background: rgba(26, 86, 219, 0.1);
-    color: var(--md-primary-deep);
-    padding: 2px 6px;
-    border-radius: 6px;
-  }
-
-  .m3-filled-primary code {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-  }
-
-  .quote-pill {
+  /* Pure HTML/CSS Interactive App Window Mockups (Zero Raster Images) */
+  .app-window {
     background: var(--md-surface-lowest);
-    border: 1px solid #f59e0b;
-    border-radius: var(--md-shape-inner);
-    padding: 11px 14px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--md-on-surface);
-  }
-
-  .quote-pill-err {
-    background: var(--md-surface-lowest);
-    border: 1px solid #ef4444;
-    border-radius: var(--md-shape-inner);
-    padding: 11px 14px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--md-on-error-container);
-  }
-
-  .step-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
-    background: var(--md-primary);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .step-amber { background: var(--md-tertiary); }
-  .step-green { background: var(--md-secondary); }
-
-  /* M3 Stepper Strip */
-  .stepper {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    padding: 14px 16px;
-    background: var(--md-surface-container);
+    border: 1px solid #cbd5e1;
     border-radius: var(--md-shape-card);
+    box-shadow: 0 8px 28px rgba(18, 25, 35, 0.09);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
-  .step-node {
-    background: var(--md-surface-lowest);
-    border-radius: var(--md-shape-inner);
-    padding: 10px 12px;
-    border: 1px solid var(--md-outline-variant);
-  }
-
-  .step-node b {
-    display: block;
-    font-size: 12.5px;
-    color: var(--md-primary);
-    margin-bottom: 2px;
-  }
-
-  .step-node span {
-    display: block;
-    font-size: 13px;
-    line-height: 1.35;
+  .app-chrome {
+    background: var(--md-surface-low);
+    border-bottom: 1px solid var(--md-outline-variant);
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
     color: var(--md-on-surface-variant);
   }
 
-  /* M3 Table */
+  .app-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #22c55e; }
+
+  .app-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .app-input-bar {
+    background: var(--md-bg);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--md-primary-deep);
+    line-height: 1.35;
+  }
+
+  .app-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-lowest);
+    color: var(--md-on-surface);
+  }
+  .ui-btn-primary { background: var(--md-primary); border-color: var(--md-primary); color: #ffffff; }
+  .ui-btn-green { background: var(--md-secondary); border-color: var(--md-secondary); color: #ffffff; }
+  .ui-btn-amber { background: var(--md-tertiary-container); border-color: #f59e0b; color: var(--md-on-tertiary-container); }
+  .ui-btn-disabled { background: var(--md-surface-high); border-color: #cbd5e1; color: #64748b; opacity: 0.72; }
+
   .m3-table-wrap {
     background: var(--md-surface-lowest);
     border: 1px solid var(--md-outline-variant);
@@ -433,24 +362,36 @@
     overflow: hidden;
   }
 
+  .mini-table {
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 13.5px;
   }
+
+  .mini-table table { font-size: 12.5px; }
 
   th, td {
     text-align: left;
-    padding: 11px 15px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--md-outline-variant);
     vertical-align: top;
-    line-height: 1.4;
+    line-height: 1.35;
+  }
+
+  .mini-table th, .mini-table td {
+    padding: 8px 11px;
   }
 
   th {
     background: var(--md-surface-low);
     color: var(--md-on-surface);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -458,17 +399,50 @@
 
   tr:last-child td { border-bottom: none; }
 
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--md-primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
   .meter-track {
     background: var(--md-surface-high);
     border-radius: var(--md-shape-pill);
-    height: 18px;
+    height: 22px;
     overflow: hidden;
     display: flex;
     margin: 4px 0;
   }
-
   .meter-cogs { width: 28%; background: #d97706; }
   .meter-margin { width: 72%; background: #15803d; }
+
+  .tab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--md-surface-low);
+    color: var(--md-on-surface-variant);
+    border: 1px solid var(--md-outline-variant);
+    cursor: pointer;
+  }
+  .tab-pill.active {
+    background: var(--md-primary);
+    border-color: var(--md-primary);
+    color: #ffffff;
+  }
 
   .footbar {
     display: flex;
@@ -480,22 +454,20 @@
     border-top: 1px solid var(--md-outline-variant);
   }
 
-  /* Interactive Browser Navigation Bar (Hidden in PDF Print) */
   .deck-nav {
     position: fixed;
     right: 18px;
-    bottom: 16px;
+    bottom: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--md-outline-variant);
     border-radius: var(--md-shape-pill);
     padding: 6px 12px;
-    box-shadow: 0 4px 20px rgba(18, 25, 35, 0.12);
+    box-shadow: 0 4px 20px rgba(18, 25, 35, 0.14);
     font-size: 12px;
     font-weight: 700;
-    color: var(--md-on-surface);
     z-index: 50;
   }
 
@@ -504,21 +476,55 @@
     background: var(--md-primary-container);
     color: var(--md-on-primary-container);
     border-radius: 999px;
-    padding: 4px 10px;
+    padding: 5px 11px;
     font-weight: 700;
     cursor: pointer;
   }
 
-  @media print {
-    html, body {
-      background: var(--md-bg);
-      scroll-snap-type: none;
-    }
-    .deck-nav { display: none !important; }
+  .deck-nav button.primary {
+    background: var(--md-primary);
+    color: #ffffff;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+  .overview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 25, 35, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    z-index: 80;
+  }
+
+  .overview-overlay.open { display: flex; }
+
+  .overview-panel {
+    background: var(--md-bg);
+    border-radius: var(--md-shape-hero);
+    padding: 22px;
+    max-width: 960px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .ov-item {
+    background: var(--md-surface-lowest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--md-on-surface);
+  }
+
+  @media print {
+    html, body { background: var(--md-bg); scroll-snap-type: none; }
+    .deck-nav, .overview-overlay { display: none !important; }
   }
 </style>
 </head>
@@ -526,532 +532,676 @@
 
 <main id="deck">
 
-<!-- SLIDE 1: MATERIAL 3 EXPRESSIVE HERO -->
-<section class="slide">
+<section class="slide" data-title="01. Setu Overview">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Setu · India Runs on Voice (Scaler x Wispr Flow)</span>
-    </div>
-    <span class="slide-pill">01 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Setu · India Runs on Voice (Scaler x Wispr Flow)</span></div>
+    <span class="slide-pill">01 / 16</span>
   </header>
-
   <div class="main">
     <div class="hero-surface">
       <span class="m3-chip">Theme: Livelihoods and small business · Basis: A new idea</span>
       <h1>Messy Hinglish RFQ to Verified GST Quote in <span style="color: var(--md-primary);">Under 15 Seconds</span></h1>
-      <p class="lead">On IndiaMART and TradeIndia, the first 1 to 2 suppliers to send an accurate quotation win the ₹50K to ₹10L order. Setu replaces 25 minutes of manual Excel weight math and margin checks with voice-first desktop quoting while keeping factory costs sealed inside a local SQLite Cost Vault.</p>
+      <p class="lead">On IndiaMART and TradeIndia, the first 1 to 2 suppliers win the ₹50K to ₹10L order. Setu replaces 25 minutes of Excel weight math and margin checks with voice-first desktop quoting while keeping factory costs sealed locally.</p>
     </div>
-
     <div class="grid-3">
       <div class="m3-card m3-filled-primary">
         <div class="kpi-label">Turnaround Speed</div>
-        <div class="kpi-val">25 min to &lt;15s</div>
-        <p>Resolves Hinglish self-corrections, ASTM pipe kg per meter math, 6m mill bundles, freight, and 18% or 5% HSN GST.</p>
+        <div class="kpi-val">25m to &lt;15s</div>
+        <p>Hinglish self-corrections, ASTM mass math, 6m bundles, freight, and GST.</p>
       </div>
       <div class="m3-card m3-tonal-primary">
         <div class="kpi-label">Paying Indian ICP</div>
         <div class="kpi-val">200,000+ SMEs</div>
-        <p>Industrial wholesalers and manufacturers already spending ₹30K to ₹3L per year buying leads on IndiaMART and TradeIndia.</p>
+        <p>Industrial distributors already spending ₹30K to ₹3L/yr on IndiaMART leads.</p>
       </div>
       <div class="m3-card m3-tonal-secondary">
-        <div class="kpi-label">Profit and Cost Seal</div>
+        <div class="kpi-label">Profit Protection</div>
         <div class="kpi-val">0% Cost Leak</div>
-        <p>Rate Check (HTTP 409) blocks dispatch on stale metal rates older than 7 days, sub-MOQ orders, and floor breaches.</p>
+        <p>HTTP 409 Rate Check locks stale rates, sub-MOQ orders, and floor breaches.</p>
       </div>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Keyless Single-Container Boot: docker compose up on http://localhost:3000</span>
-    <span>160 Industrial SKUs · 10 Freight Hubs · 51 Pytest Cases</span>
-  </footer>
+  <footer class="footbar"><span>Keyless Single Container: docker compose up on http://localhost:3000</span><span>160 SKUs · 10 Freight Hubs · 51 Pytest Cases</span></footer>
 </section>
 
-<!-- SLIDE 2: PROBLEM STATEMENT -->
-<section class="slide">
+<section class="slide" data-title="02. The Speed-to-Quote Problem">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Section A: Problem Statement and Revenue Bleed</span>
-    </div>
-    <span class="slide-pill">02 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: Problem Statement</span></div>
+    <span class="slide-pill">02 / 16</span>
   </header>
-
   <div class="main">
-    <h2>Why 25-Minute Manual Excel Quoting Loses ₹50K to ₹10L Deals</h2>
-    <div class="grid-2-wide">
-      <div class="m3-card">
-        <h3>The IndiaMART BuyLead Speed Race</h3>
-        <ul>
-          <li><strong>Simultaneous Lead Broadcast:</strong> IndiaMART BuyLeads expire fast. Buyers shortlist the first 1 to 2 vendors across Bhiwandi, Chakan, Peenya, and Vapi who send complete weights, freight, and GST clarity.</li>
-          <li><strong>Four-Tab Desk Bottleneck:</strong> Inside-sales coordinators flip across IndiaMART Lead Manager, multi-tab Excel mill rate sheets, ASTM calculators, and WhatsApp Web for 20 to 30 minutes per quote.</li>
-          <li><strong>Commodity Volatility Bleed:</strong> Weekly LME copper and nickel swings wipe out 10% to 12% margins if a rep accidentally quotes from a 12-day-old cost sheet or applies 18% GST to 5% packaging cartons.</li>
-        </ul>
-      </div>
-      <div class="m3-card m3-tonal-tertiary">
-        <h3>Real Hinglish Chaos From Buyers and Reps</h3>
-        <div class="quote-pill">"SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive"</div>
-        <ul>
-          <li><strong>Self-Correction Trap:</strong> Quoting 500m instead of 800m drops 38% of the order value.</li>
-          <li><strong>Engineering Math Required:</strong> Must convert 800 m x 5.44 kg/m = <strong>4,352.0 kg</strong> (<strong>134 x 6m</strong> mill pipes) plus Bhiwandi freight.</li>
-          <li><strong>GST Back-Calculation:</strong> Inclusive 18% requires exact pre-GST taxable separation so margin stays above floor.</li>
-        </ul>
-      </div>
+    <h2>On IndiaMART, a 25-Minute Excel Quote Always Loses the Order</h2>
+    <div class="m3-card" style="padding: 22px 26px;">
+      <svg viewBox="0 0 1120 220" width="100%" height="220" role="img" aria-label="BuyLead Response Time Comparison">
+        <rect x="0" y="0" width="1120" height="220" rx="16" fill="#f8fafc"/>
+        <text x="28" y="34" font-size="14" font-weight="700" fill="#121923">Typical IndiaMART BuyLead Response Window (Minutes After Lead Drops)</text>
+        <text x="28" y="84" font-size="15" font-weight="700" fill="#15803d">Winning Rivals (Top 2 Shortlisted)</text>
+        <rect x="330" y="64" width="160" height="30" rx="15" fill="#15803d"/>
+        <text x="505" y="85" font-size="14" font-weight="700" fill="#15803d">1 to 5 min (PO Won)</text>
+        <text x="28" y="136" font-size="15" font-weight="700" fill="#b91c1c">Manual Excel + Calculator Desk</text>
+        <rect x="330" y="116" width="630" height="30" rx="15" fill="#dc2626"/>
+        <text x="974" y="137" font-size="14" font-weight="700" fill="#b91c1c">22 to 30 min (Lost)</text>
+        <text x="28" y="188" font-size="15" font-weight="700" fill="#1a56db">Setu Voice Quote Desk</text>
+        <rect x="330" y="168" width="46" height="30" rx="15" fill="#1a56db"/>
+        <text x="392" y="189" font-size="14" font-weight="700" fill="#1a56db">Under 15 seconds (Weights + Freight + GST + Margin Locked)</text>
+      </svg>
     </div>
-
-    <div class="stepper">
-      <div class="step-node"><b>00:00 · Lead Drops</b><span>Messy Hinglish RFQ arrives on WhatsApp or IndiaMART</span></div>
-      <div class="step-node"><b>00:05 · Rival Quotes</b><span>First 2 accurate quotes lock buyer shortlist</span></div>
-      <div class="step-node"><b>00:22 · Manual Desk</b><span>Rep still hunting Excel rates and pipe weights</span></div>
-      <div class="step-node" style="border-color: #fca5a5; background: var(--md-error-container);"><b style="color: var(--md-error);">Outcome: Lost PO</b><span style="color: var(--md-on-error-container);">₹3L/yr IndiaMART lead spend wasted on slow reply</span></div>
+    <div class="grid-3">
+      <div class="m3-card m3-tonal-low"><h3>4-Tab Desk Friction</h3><p>Reps flip across IndiaMART Lead Manager, Excel mill sheets, weight tables, and WhatsApp Web.</p></div>
+      <div class="m3-card m3-tonal-tertiary"><h3>Volatile Metal Costs</h3><p>Weekly LME copper and nickel swings erase 10% to 12% profit when using old rate sheets.</p></div>
+      <div class="m3-card m3-tonal-error"><h3>Expensive Lead Waste</h3><p>Suppliers pay ₹30K to ₹3L/yr for BuyLeads that expire while reps calculate manually.</p></div>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Verified ASTM A312 (0.02491) and IS 1239 weight formulas · 18% (HSN 7304, 7306, 7307, 8544) vs 5% (HSN 4819) GST</span>
-    <span>Problem Analysis</span>
-  </footer>
+  <footer class="footbar"><span>Buyers shortlist the first 1 to 2 vendors with full weight, freight, and GST clarity</span><span>Problem Analysis</span></footer>
 </section>
 
-<!-- SLIDE 3: SOLUTION & 4 LOOPS -->
-<section class="slide">
+<section class="slide" data-title="03. Hinglish RFQ Complexity">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Section A: How Setu Solves It End to End</span>
-    </div>
-    <span class="slide-pill">03 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: Real Buyer Speech Complexity</span></div>
+    <span class="slide-pill">03 / 16</span>
   </header>
-
   <div class="main">
-    <h2>One Hinglish Input Into Four Deterministic Verification Loops (&lt;15s)</h2>
+    <h2>One Messy Hinglish Sentence Carries Four Hidden Margin Traps</h2>
+    <div class="m3-card m3-tonal-primary" style="padding: 22px 26px;">
+      <div class="kpi-label">Actual Spoken / Pasted IndiaMART RFQ</div>
+      <div style="font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: #0a2d73; line-height: 1.4;">
+        "SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive"
+      </div>
+    </div>
     <div class="grid-4">
-      <div class="m3-card m3-tonal-primary">
-        <div class="step-badge">1</div>
-        <h3>Hinglish and Correction Parser</h3>
-        <p>Extracts quantities, grades, schedules, cities, Indian numerals (<code>hazar</code>, <code>lakh</code>, <code>ton</code>, <code>dedh</code>), <code>50nb</code> aliases, and <code>nahi/cancel</code> edits in under 15 ms with zero LLM price risk.</p>
+      <div class="m3-card m3-tonal-tertiary">
+        <span class="m3-chip chip-tertiary">1. Self-Correction</span>
+        <h3>500 nahi 800m</h3>
+        <p>Quoting the retracted 500m quantity loses 38% of the order value immediately.</p>
       </div>
       <div class="m3-card">
-        <div class="step-badge">2</div>
-        <h3>Weight and GST Engine</h3>
-        <p>Matches <strong>160 SKUs</strong> via SQLite FTS5, computes ASTM meter-to-kg and 6m mill bundles, adds FTL/LTL freight across 10 hubs, and handles Extra vs Inclusive GST.</p>
+        <span class="m3-chip">2. ASTM Engineering</span>
+        <h3>5.44 kg/m Math</h3>
+        <p>800 m converts to 4,352.0 kg and rounds up to 134 standard 6m mill pipes.</p>
       </div>
-      <div class="m3-card m3-tonal-tertiary">
-        <div class="step-badge step-amber">3</div>
-        <h3>Rate Check (HTTP 409)</h3>
-        <p>Blocks dispatch on stale (&gt;7d) metal sheets, floor-margin breaches, or sub-MOQ orders. Unlocks via <code>"copper cable cost 805 kar do"</code> or inline Cost Vault update.</p>
-      </div>
-      <div class="m3-card m3-tonal-secondary">
-        <div class="step-badge step-green">4</div>
-        <h3>Zero-Leak Dispatch</h3>
-        <p><code>BuyerQuotePublic</code> strips factory cost, supplier vendor, and margins from Printable HTML Quotation, WhatsApp <code>wa.me</code> slip, and Tally CSV exports.</p>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="m3-card m3-tonal-low">
-        <h3>Private Desk View (DeskQuotePrivate, Internal Only)</h3>
-        <p>Shows mill purchase cost (such as ₹235/kg), vendor source (Venus Pipes or Polycab Halol), rate age (2d fresh vs 12d stale), exact gross margin %, and Rate Check audit flags.</p>
+      <div class="m3-card">
+        <span class="m3-chip">3. Corridor Freight</span>
+        <h3>Bhiwandi Hub</h3>
+        <p>Applies exact Bhiwandi FTL/LTL slab instead of flat ballpark transport guesses.</p>
       </div>
       <div class="m3-card m3-tonal-secondary">
-        <h3>Buyer-Safe Output (BuyerQuotePublic, 0% Leak Verified)</h3>
-        <p>Emits client-ready Printable GST Quotation HTML, one-click <code>wa.me</code> WhatsApp summary with 6m pipe bundles and freight, plus Tally-ready CSV (<code>*-tally.csv</code>).</p>
+        <span class="m3-chip chip-secondary">4. Inclusive GST</span>
+        <h3>Pre-Tax Separation</h3>
+        <p>Back-calculates taxable base under 18% GST (7306) so real margin stays safe.</p>
       </div>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Separate Pydantic v2 boundary schemas enforce 0% factory-cost leakage (verified by test_privacy.py)</span>
-    <span>Solution Architecture</span>
-  </footer>
+  <footer class="footbar"><span>Setu handles quantities, schedules, grades, cities, and discounts in one deterministic pass</span><span>Spec Decoding</span></footer>
 </section>
 
-<!-- SLIDE 4: TARGET CUSTOMER & MARKET SIZING -->
-<section class="slide">
+<section class="slide" data-title="04. Interactive View: Quote Desk">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Section B: Target Users and Realistic Market Sizing</span>
-    </div>
-    <span class="slide-pill">04 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: Interactive Quote Desk Layout</span></div>
+    <span class="slide-pill">04 / 16</span>
   </header>
-
   <div class="main">
-    <h2>200,000+ Paying IndiaMART Suppliers With Proven Lead Budgets</h2>
+    <div class="grid-2-ui">
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+        <h2>Live Working Desk on Port 3000</h2>
+        <div class="m3-card m3-tonal-primary">
+          <h3>Instant Spec Resolution</h3>
+          <p><code>500 nahi 800 meter</code> cleanly resolves to <strong>800 m (4,352.0 kg, 134 x 6m pipes)</strong> for ₹15,25,715 total.</p>
+        </div>
+        <div class="m3-card m3-tonal-secondary">
+          <h3>Private Profit Ribbon</h3>
+          <p>Shows <strong>₹2,04,544 (15.93%)</strong> profit only to the sales rep, never in buyer exports.</p>
+        </div>
+        <div class="m3-card">
+          <h3>One-Click Outputs</h3>
+          <p>Send on WhatsApp (<code>wa.me</code>), Print Quote HTML, and Tally CSV export.</p>
+        </div>
+      </div>
+
+      <div class="app-window">
+        <div class="app-chrome">
+          <div class="app-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span style="margin-left:6px;">Setu Quote Desk · QUO-2026-0027</span></div>
+          <span class="m3-chip chip-secondary">GREEN_READY · 5.72 ms</span>
+        </div>
+        <div class="app-body">
+          <div class="app-input-bar">
+            "SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive"
+          </div>
+          <div class="mini-table">
+            <table>
+              <thead><tr><th>Buyer Item (HSN 7306)</th><th>Resolved Qty &amp; Mass</th><th>Rate (Incl.)</th><th>Line Total</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>SS 304 ERW Pipe 2 inch Sch 40</strong></td>
+                  <td>800 m (4,352.0 kg · 134 x 6m)</td>
+                  <td>₹348.10/kg</td>
+                  <td><strong>₹15,14,931</strong></td>
+                </tr>
+                <tr>
+                  <td>Bhiwandi FTL Corridor Freight</td>
+                  <td>Next Day · ₹2.10/kg + 18% GST</td>
+                  <td>₹9,139 + tax</td>
+                  <td><strong>₹10,784</strong></td>
+                </tr>
+                <tr style="background:#f8fafc;">
+                  <td colspan="2"><strong>Buyer Quotation Grand Total (Taxable ₹12,92,979 + GST ₹2,32,736)</strong></td>
+                  <td>18% GST</td>
+                  <td style="color:var(--md-primary);font-size:15px;"><strong>₹15,25,715</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="m3-card m3-tonal-secondary" style="padding:10px 14px;flex-direction:row;justify-content:space-between;align-items:center;">
+            <div><strong>Private Vault:</strong> Factory Cost ₹248/kg (Jindal Hisar, 2d Fresh)</div>
+            <div style="font-weight:800;font-size:14px;">Net Profit: ₹2,04,544 (15.93%)</div>
+          </div>
+          <div class="app-btn-row">
+            <span class="ui-btn ui-btn-green">Send on WhatsApp</span>
+            <span class="ui-btn ui-btn-primary">Print Quote HTML</span>
+            <span class="ui-btn">Export Tally CSV</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Pure vector Material 3 layout matching live Setu response data</span><span>Interactive Layout 1 of 4</span></footer>
+</section>
+
+<section class="slide" data-title="05. System Pipeline">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: End-to-End Execution Pipeline</span></div>
+    <span class="slide-pill">05 / 16</span>
+  </header>
+  <div class="main">
+    <h2>Four Deterministic Stages Replace Guesswork and LLM Hallucination</h2>
+    <div class="m3-card" style="padding: 20px 24px;">
+      <svg viewBox="0 0 1120 155" width="100%" height="155" role="img" aria-label="Setu 4-stage pipeline">
+        <rect x="8" y="18" width="245" height="118" rx="18" fill="#dce8ff" stroke="#93c5fd"/>
+        <text x="26" y="48" font-size="13" font-weight="800" fill="#1a56db">STAGE 1 · VOICE / PASTE</text>
+        <text x="26" y="76" font-size="16" font-weight="700" fill="#0a2d73">Wispr Pro / Speak Mic</text>
+        <text x="26" y="102" font-size="13" fill="#0f3685">16 kHz PCM + 100-term CSV</text>
+
+        <polygon points="262,67 282,77 262,87" fill="#64748b"/>
+
+        <rect x="292" y="18" width="245" height="118" rx="18" fill="#eef3f9" stroke="#cbd5e1"/>
+        <text x="310" y="48" font-size="13" font-weight="800" fill="#121923">STAGE 2 · PARSE (&lt;15 MS)</text>
+        <text x="310" y="76" font-size="16" font-weight="700" fill="#121923">Hinglish FSM + FTS5</text>
+        <text x="310" y="102" font-size="13" fill="#4a5768">160 SKUs + ASTM A312 math</text>
+
+        <polygon points="546,67 566,77 546,87" fill="#64748b"/>
+
+        <rect x="576" y="18" width="245" height="118" rx="18" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="594" y="48" font-size="13" font-weight="800" fill="#b45309">STAGE 3 · GUARD (409)</text>
+        <text x="594" y="76" font-size="16" font-weight="700" fill="#78350f">Rate Check Engine</text>
+        <text x="594" y="102" font-size="13" fill="#692e0d">Stale &gt;7d, MOQ, Floor check</text>
+
+        <polygon points="830,67 850,77 830,87" fill="#64748b"/>
+
+        <rect x="860" y="18" width="250" height="118" rx="18" fill="#dcfce7" stroke="#86efac"/>
+        <text x="878" y="48" font-size="13" font-weight="800" fill="#15803d">STAGE 4 · BUYER OUTPUT</text>
+        <text x="878" y="76" font-size="16" font-weight="700" fill="#14532d">Zero-Leak Dispatch</text>
+        <text x="878" y="102" font-size="13" fill="#164e2e">HTML Quote, wa.me, Tally CSV</text>
+      </svg>
+    </div>
+    <div class="grid-2">
+      <div class="m3-card"><h3>Indian Numerals and Aliases</h3><p>Handles <code>hazar</code>, <code>lakh</code>, <code>ton</code>, <code>dedh</code>, <code>dhai</code>, <code>50nb</code> pipe mappings, Devanagari specs, and city spelling rescue (<code>chakna</code> to <code>Chakan</code>).</p></div>
+      <div class="m3-card m3-tonal-low"><h3>Two GST Tax Regimes</h3><p>Computes exact 18% GST on Pipes, Fittings, and Cables (HSN 7304, 7306, 7307, 8544) vs 5% GST on Corrugated Cartons (HSN 4819).</p></div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Zero LLM token usage in pricing, weight math, or GST separation</span><span>Architecture</span></footer>
+</section>
+
+<section class="slide" data-title="06. Zero-Leak Cost Vault">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: Strict Cost Vault Privacy Boundary</span></div>
+    <span class="slide-pill">06 / 16</span>
+  </header>
+  <div class="main">
+    <h2>Factory Costs Stay Sealed Inside the Desk (0% Buyer Leakage)</h2>
+    <div class="grid-2">
+      <div class="m3-card m3-tonal-tertiary" style="gap: 12px;">
+        <span class="m3-chip chip-tertiary">Internal Only · DeskQuotePrivate</span>
+        <h3>What the Sales Rep Sees</h3>
+        <ul>
+          <li>Mill Purchase Cost (<code>factory_cost_inr</code>)</li>
+          <li>Supplier Name (Venus Pipes, Polycab Halol, Jindal)</li>
+          <li>Gross Margin % and Floor Margin %</li>
+          <li>Rate Age (2d Fresh vs 11d Stale) and HTTP 409 Reasons</li>
+        </ul>
+      </div>
+      <div class="m3-card m3-tonal-secondary" style="gap: 12px;">
+        <span class="m3-chip chip-secondary">Client Facing · BuyerQuotePublic</span>
+        <h3>What Leaves to the Buyer</h3>
+        <ul>
+          <li>Selling Rate, ASTM Weights, and 6m Mill Pipe Bundles</li>
+          <li>Corridor Freight and HSN GST Breakdown (18% or 5%)</li>
+          <li>Printable Formal HTML Quotation and <code>wa.me</code> Slip</li>
+          <li>Tally-Ready CSV (<code>setu-tally.csv</code>) with zero cost fields</li>
+        </ul>
+      </div>
+    </div>
+    <div class="m3-card m3-filled-primary" style="flex-direction:row;justify-content:space-between;align-items:center;">
+      <div>
+        <h3>Verified by Automated Privacy Leak Tests (<code>test_privacy.py</code>)</h3>
+        <p>Separate Pydantic v2 output schemas guarantee internal vendor names and costs never serialize into public JSON, HTML, WhatsApp, or Tally exports.</p>
+      </div>
+      <div class="kpi-val" style="font-size:30px;">0% Leak</div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Suppliers never upload confidential mill margins to cloud portals</span><span>Data Privacy</span></footer>
+</section>
+
+<section class="slide" data-title="07. Interactive View: Rate Check 409">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section A: Live Profit Guardrail (HTTP 409)</span></div>
+    <span class="slide-pill">07 / 16</span>
+  </header>
+  <div class="main">
+    <div class="grid-2-ui-rev">
+      <div class="app-window">
+        <div class="app-chrome">
+          <div class="app-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span style="margin-left:6px;">Rate Check Guard · HTTP 409</span></div>
+          <span class="m3-chip chip-tertiary">AMBER_LOCKED</span>
+        </div>
+        <div class="app-body">
+          <div class="app-input-bar">
+            "SS 316L 2 inch Sch 40 pipe 200m and 4 pcs 2 inch WNRF flange Pune 15% discount"
+          </div>
+          <div class="m3-card m3-tonal-tertiary" style="padding:12px 14px;gap:6px;">
+            <div style="font-weight:800;font-size:13.5px;">Rate Check Needed Before Sending (3 Breaches Detected)</div>
+            <ul style="gap:4px;">
+              <li><strong>Floor Breach:</strong> SS 316L 2 inch Sch 40 pipe pre-GST margin <strong>0.5%</strong> (floor 12.0%).</li>
+              <li><strong>Floor Breach:</strong> SS 304 WNRF 2 inch flange margin <strong>5.9%</strong> (floor 14.0%).</li>
+              <li><strong>Below MOQ:</strong> Flange order <strong>4 pcs</strong> is below minimum <strong>10 pcs</strong>.</li>
+            </ul>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="m3-card m3-tonal-low" style="padding:10px 14px;">
+              <div class="kpi-label" style="color:var(--md-on-surface-variant);">Quote Total</div>
+              <div style="font-size:20px;font-weight:800;">₹5,04,028</div>
+            </div>
+            <div class="m3-card m3-tonal-error" style="padding:10px 14px;">
+              <div class="kpi-label">At-Risk Net Profit</div>
+              <div style="font-size:20px;font-weight:800;">₹2,123 (0.50%)</div>
+            </div>
+          </div>
+          <div class="app-btn-row" style="justify-content:space-between;">
+            <div style="display:flex;gap:6px;">
+              <span class="ui-btn ui-btn-disabled">Unlock Rate to Send</span>
+              <span class="ui-btn ui-btn-disabled">Tally CSV Locked</span>
+            </div>
+            <span class="ui-btn ui-btn-amber">Send Anyway (Audit Log)</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+        <h2>Rate Check Stops Money-Losing Quotes</h2>
+        <div class="m3-card m3-tonal-tertiary">
+          <h3>Three Automatic Triggers</h3>
+          <p>Locks on stale metal rates (&gt;7d), margin below safe floor, or below-MOQ quantities.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Hard Dispatch Block</h3>
+          <p><code>Unlock Rate to Send</code> disables WhatsApp, Print, and Tally exports until resolved.</p>
+        </div>
+        <div class="m3-card m3-tonal-primary">
+          <h3>1-Command Voice Fix</h3>
+          <p>Say <code>"copper cable cost 805 kar do"</code> or tap <code>Send Anyway</code> for audited override.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Prevents accidental negative-margin quotes during volatile LME metal swings</span><span>Interactive Layout 2 of 4</span></footer>
+</section>
+
+<section class="slide" data-title="08. Target Users & Market Size">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section B: Who It Is For and Market Size</span></div>
+    <span class="slide-pill">08 / 16</span>
+  </header>
+  <div class="main">
+    <h2>200,000+ SMEs Already Paying ₹30K to ₹3L/Year for Leads</h2>
     <div class="grid-3">
       <div class="m3-card m3-tonal-low">
-        <div class="kpi-label" style="color: var(--md-on-surface-variant);">TAM · Indian B2B Suppliers</div>
+        <div class="kpi-label" style="color:var(--md-on-surface-variant);">TAM · All Indian Suppliers</div>
         <div class="kpi-val">8M+ MSMEs</div>
-        <p>Registered Indian manufacturers, stockists, and industrial wholesalers quoting daily over WhatsApp and phone.</p>
+        <p>Registered Indian manufacturers, stockists, and wholesalers quoting daily over WhatsApp and phone calls.</p>
       </div>
       <div class="m3-card m3-tonal-primary">
         <div class="kpi-label">SAM · Paid Digital Lead Desks</div>
         <div class="kpi-val">200,000+ SMEs</div>
-        <p>Paying IndiaMART and TradeIndia suppliers already spending ₹30K to ₹3L per year to buy RFQs with high urgency.</p>
+        <p>Paying IndiaMART and TradeIndia sellers with proven lead budgets and high speed-to-reply urgency.</p>
       </div>
       <div class="m3-card m3-tonal-secondary">
         <div class="kpi-label">SOM · Initial 4-Vertical Wedge</div>
         <div class="kpi-val">50,000+ Desks</div>
-        <p>SS/MS Pipes, Flanges, XLPE Cables, and Corrugated Packaging dealers in Taloja, Bhiwandi, Chakan, Peenya, and Vapi.</p>
+        <p>SS/MS Pipes, Flanges, XLPE Cables, and Packaging wholesalers across industrial hubs.</p>
       </div>
     </div>
-
     <div class="m3-table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>ICP Dimension</th>
-            <th>Ground Truth in India</th>
-            <th>Why Setu Wins Adoption Immediately</th>
-          </tr>
-        </thead>
+        <thead><tr><th>ICP Attribute</th><th>Ground Truth</th><th>Why Adoption Is Immediate</th></tr></thead>
         <tbody>
-          <tr>
-            <td><strong>Inside-Sales Coordinator</strong></td>
-            <td>2 to 10 reps per desk working full-time on Windows PCs (IndiaMART, Excel, Tally, WhatsApp Web).</td>
-            <td>100% desktop-native Wispr Flow fit; avoids mobile Android UPI Accessibility restrictions.</td>
-          </tr>
-          <tr>
-            <td><strong>Live Seeded Verticals</strong></td>
-            <td>160 SKUs across Pipes (7304, 7306), Flanges (7307), Cables (8544), Packaging (4819).</td>
-            <td>Automates cross-unit math (meters, kg, 6m lengths) and prevents 18% vs 5% GST errors.</td>
-          </tr>
-          <tr>
-            <td><strong>Order Value and ROI</strong></td>
-            <td>₹50,000 to ₹10,00,000 average commercial PO value across 10 freight corridors.</td>
-            <td>Winning just 1 extra BuyLead per quarter pays for 2+ years of Setu subscription.</td>
-          </tr>
+          <tr><td><strong>Desktop Sales Desk</strong></td><td>2 to 10 reps on Windows PCs (IndiaMART, Excel, Tally)</td><td>100% Wispr desktop fit; zero Android UPI Accessibility blocks</td></tr>
+          <tr><td><strong>Average PO Ticket</strong></td><td>₹50,000 to ₹10,00,000 across 10 freight hubs</td><td>Winning 1 extra BuyLead per quarter pays for years of Setu</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Expansion path via CSV schemas: Fasteners (Ludhiana), Polymers (Vapi), Ceramics (Morbi), Textiles (Surat)</span>
-    <span>Market and ICP</span>
-  </footer>
+  <footer class="footbar"><span>Expansion verticals ready via schema: Fasteners (Ludhiana), Ceramics (Morbi), Textiles (Surat)</span><span>Market Sizing</span></footer>
 </section>
 
-<!-- SLIDE 5: WISPR FLOW & DUAL VOICE -->
-<section class="slide">
+<section class="slide" data-title="09. Interactive View: Private Rate List">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Voice-First Depth: Desktop Wispr Flow and Browser DSP Mic</span>
-    </div>
-    <span class="slide-pill">05 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section B: Pre-Seeded 160-SKU Cost Vault</span></div>
+    <span class="slide-pill">09 / 16</span>
   </header>
-
   <div class="main">
-    <h2>Why Wispr Flow Pro Plus 100-Term Industrial Dictionary Is Load-Bearing</h2>
-    <div class="grid-2">
-      <div class="m3-card m3-tonal-error">
-        <span class="m3-chip chip-error">Without Industrial Dictionary</span>
-        <h3>Generic ASR Mangles Indian Specs and Hubs</h3>
-        <div class="quote-pill-err">"as as 3 not 4 pipe shedule forty 500 not 800 metre bhivandi delivery"</div>
-        <ul>
-          <li><strong>Broken Grade:</strong> <code>"SS 304"</code> becomes <code>"as as 3 not 4"</code>, causing zero catalog match.</li>
-          <li><strong>Broken Hub:</strong> <code>"Bhiwandi"</code>, <code>"Chakan"</code>, or <code>"Peenya"</code> misspells into wrong freight slabs.</li>
-          <li><strong>Broken Math:</strong> <code>"50nb"</code> or <code>"4819"</code> drops out, risking wrong HSN GST rates.</li>
-        </ul>
+    <div class="grid-2-ui">
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+        <h2>Four Verticals Ready Out of the Box</h2>
+        <div class="m3-card"><h3>84 Pipes + 32 Flanges</h3><p>SS 304/304L/316/316L and MS IS 1239 pipes (HSN 7304, 7306, 7307 at 18% GST).</p></div>
+        <div class="m3-card m3-tonal-tertiary"><h3>28 Power Cables</h3><p>XLPE Copper and Aluminium armoured cables (HSN 8544, 18% GST) with stale triggers.</p></div>
+        <div class="m3-card m3-tonal-secondary"><h3>16 Packaging Cartons</h3><p>3-Ply, 5-Ply, and 7-Ply corrugated boxes (HSN 4819 at 5% GST).</p></div>
       </div>
 
-      <div class="m3-card m3-tonal-primary">
-        <span class="m3-chip chip-secondary">With Setu Voice Pack and Wispr Flow Pro</span>
-        <h3>100-Term CSV Pack and Guarded Browser Mic</h3>
-        <ul>
-          <li><strong><code>wispr-setu-100.csv</code>:</strong> One-click headerless 1-column CSV export (100 verified terms under 60 chars: <code>SS 304</code>, <code>Sch 40</code>, <code>HSN 7306</code>, <code>Bhiwandi</code>, <code>Chakan</code>, <code>XLPE</code>) built for Wispr Flow Desktop bulk import.</li>
-          <li><strong><code>New Quote</code> Box and Command Mode:</strong> Dictate RFQs or highlight terms to refine quotes directly at the OS keyboard layer on Windows PCs.</li>
-          <li><strong>In-App <code>Speak</code> Mic and 3 WAV Clips:</strong> <code>AudioWorkletNode</code> 16 kHz Int16 PCM with quiet-mic DSP normalization, silence trim, playback preview, and 3 bundled 16 kHz WAV test clips.</li>
-        </ul>
+      <div class="app-window">
+        <div class="app-chrome">
+          <div class="app-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span style="margin-left:6px;">Private Rate List (160 Seeded SKUs)</span></div>
+          <span class="m3-chip">SQLite WAL + FTS5</span>
+        </div>
+        <div class="app-body">
+          <div class="tab-strip">
+            <span class="tab-pill active">All (160)</span>
+            <span class="tab-pill">Pipe (84)</span>
+            <span class="tab-pill">Fitting (32)</span>
+            <span class="tab-pill">Cable (28)</span>
+            <span class="tab-pill">Packaging (16)</span>
+            <span class="tab-pill">Old (&gt;7d)</span>
+          </div>
+          <div class="app-input-bar" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>Voice Bulk Update: "copper cable cost 805 kar do"</span>
+            <span class="ui-btn ui-btn-primary">Apply Bulk Rate</span>
+          </div>
+          <div class="mini-table">
+            <table>
+              <thead><tr><th>SKU Code</th><th>Mill Cost / List</th><th>Supplier &amp; HSN</th><th>Freshness</th></tr></thead>
+              <tbody>
+                <tr><td><code>PIPE-SS304-ERW-50NB</code></td><td>₹248 / ₹295</td><td>Jindal · HSN 7306 (18%)</td><td><span class="m3-chip chip-secondary">2d Fresh</span></td></tr>
+                <tr><td><code>PIPE-SS316-ERW-15NB</code></td><td>₹338 / ₹398</td><td>Venus · HSN 7306 (18%)</td><td><span class="m3-chip chip-tertiary">11d Stale</span></td></tr>
+                <tr><td><code>CAB-CU-4C-16SQMM</code></td><td>Copper XLPE</td><td>Polycab · HSN 8544 (18%)</td><td><span class="m3-chip">Bulk Voice</span></td></tr>
+                <tr><td><code>BOX-5PLY-CORR-EXPORT</code></td><td>5-Ply Kraft</td><td>Vapi Pack · HSN 4819 (5%)</td><td><span class="m3-chip chip-secondary">5% GST</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Zero browser Web Speech API · Zero external CDN dependencies · ASR spelling rescue (chakna to Chakan)</span>
-    <span>Voice-First Engineering</span>
-  </footer>
+  <footer class="footbar"><span>Voice bulk commands atomically update matching SKUs inside local SQLite storage</span><span>Interactive Layout 3 of 4</span></footer>
 </section>
 
-<!-- SLIDE 6: DEFENSIBILITY -->
-<section class="slide">
+<section class="slide" data-title="10. Interactive View: Wispr Voice Pack">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Defensibility: Why Incumbents and Hackathon Clones Lose</span>
-    </div>
-    <span class="slide-pill">06 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Voice-First Depth: Wispr Flow Dictionary Integration</span></div>
+    <span class="slide-pill">10 / 16</span>
   </header>
-
   <div class="main">
-    <h2>Suppliers Refuse Uploading Margins to Portals, so Setu Keeps Costs Local</h2>
-    <div class="m3-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Category / Alternative</th>
-            <th>What Exists Today</th>
-            <th>Why It Fails This Market</th>
-            <th>Setu Structural Wedge</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>IndiaMART / WhatsApp Bots</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">AiSensy, BotReply, TailorTalk</span></td>
-            <td>Scripted "share specs" replies and generic webhook bots.</td>
-            <td>Zero access to private fluctuating factory costs; SMEs never upload margin floors to cloud portals.</td>
-            <td>Supplier-owned local SQLite Cost Vault stays completely inside the desk container.</td>
-          </tr>
-          <tr>
-            <td><strong>Accounting ERPs</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">Tally Prime, Marg, Excel</span></td>
-            <td>Post-sale statutory GST billing and multi-screen ledgers.</td>
-            <td>15 to 25 min manual lookups lose the 5-minute BuyLead race; zero Hinglish correction parsing.</td>
-            <td>Sits upstream of Tally to win the RFQ in under 15s, then exports Tally-ready CSV.</td>
-          </tr>
-          <tr>
-            <td><strong>Kirana Udhaar Voice Apps</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">VoiceKhata, Khatabook clones</span></td>
-            <td>Micro-retail credit reminders on consumer phones.</td>
-            <td>Near-zero merchant WTP (OkCredit &gt;₹400Cr loss), zero ASTM mass math, zero stale rate protection.</td>
-            <td>GST-paying B2B wholesalers with ₹50K to ₹10L POs and mandatory Rate Check locks.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="m3-card m3-tonal-secondary">
-      <h3>Why Generic Voice-to-LLM Wrappers Break on B2B Quotes</h3>
-      <p>LLMs hallucinate steel weights and GST math on 19% WER Indic speech. Setu keeps voice strictly for intent extraction while pricing, ASTM bundling, and HTTP 409 margin locks execute 100% deterministically.</p>
-    </div>
-  </div>
-
-  <footer class="footbar">
-    <span>Zero overlap with Track 4 kirana udhaar clones · Built specifically for B2B wholesale realities</span>
-    <span>Competitive Moat</span>
-  </footer>
-</section>
-
-<!-- SLIDE 7: ENGINEERING PROOF -->
-<section class="slide">
-  <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Working Product: Single-Command Boot and Verification</span>
-    </div>
-    <span class="slide-pill">07 / 10</span>
-  </header>
-
-  <div class="main">
-    <h2>Keyless Single-Container Architecture Verified by 51 Pytest Cases</h2>
-    <div class="grid-2">
-      <div class="m3-card m3-filled-primary">
-        <h3>1-Command Keyless Boot (<code>docker compose up</code>)</h3>
-        <ul>
-          <li><strong>Unified Multi-Stage Container:</strong> React 18 TypeScript SPA served by Python 3.12 FastAPI and SQLite WAL/FTS5 on <code>http://localhost:3000/</code>.</li>
-          <li><strong>Zero Secrets Required:</strong> Boots with no <code>.env</code>, seeding 160 SKUs and 10 freight hubs with header status: <em>"Cloud ASR/LLM keys not set, Deterministic Local Engine Active"</em>.</li>
-          <li><strong>Self-Hosted and HTTP-Safe:</strong> Zero CDN fonts or scripts; guarded <code>isSecureContext</code> skips blocked mic APIs on remote runner IPs cleanly.</li>
-        </ul>
+    <div class="grid-2-ui-rev">
+      <div class="app-window">
+        <div class="app-chrome">
+          <div class="app-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span style="margin-left:6px;">Normal Voice Typing vs Wispr Dictionary</span></div>
+          <span class="ui-btn ui-btn-primary" style="padding:4px 10px;">Download wispr-setu-100.csv</span>
+        </div>
+        <div class="app-body">
+          <div class="tab-strip" id="wisprTabs">
+            <button type="button" class="tab-pill active" data-cmp="0">SS 304 Pipe</button>
+            <button type="button" class="tab-pill" data-cmp="1">Copper Cable</button>
+            <button type="button" class="tab-pill" data-cmp="2">Carton 5% GST</button>
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="m3-card m3-tonal-error" style="padding:12px 14px;gap:8px;">
+              <div style="font-weight:800;font-size:13px;">Without Dictionary (Raw ASR)</div>
+              <p id="cmpRaw" style="font-family:var(--font-mono);font-size:12.5px;">"as as 3 not 4 pipe shedule forty 500 not 800 metre bhivandi delivery 18 percent GST inclusive"</p>
+              <div id="cmpErrs" style="display:flex;flex-wrap:wrap;gap:5px;">
+                <span class="m3-chip chip-error">304 becomes 3 not 4</span>
+                <span class="m3-chip chip-error">Sch 40 broken</span>
+                <span class="m3-chip chip-error">bhivandi typo</span>
+              </div>
+            </div>
+            <div class="m3-card m3-tonal-secondary" style="padding:12px 14px;gap:8px;">
+              <div style="font-weight:800;font-size:13px;">With Setu Wispr CSV Pack</div>
+              <p id="cmpClean" style="font-family:var(--font-mono);font-size:12.5px;">"SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive"</p>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                <span class="m3-chip chip-secondary" id="cmpDelta">+42% token accuracy</span>
+                <span class="m3-chip chip-secondary">0 failed SKU lookup</span>
+              </div>
+            </div>
+          </div>
+          <div class="m3-card m3-tonal-low" style="padding:10px 14px;flex-direction:row;justify-content:space-between;">
+            <span><strong>100 Verified Entries:</strong> 14 Alloy Grades · 22 Sizes · 18 Fittings/Cables · 18 HSN/GST · 14 Hubs · 14 Hinglish Units</span>
+          </div>
+        </div>
       </div>
 
-      <div class="m3-card m3-tonal-secondary">
-        <h3>Audited Test Suite (51 Pytest + Vitest + Playwright)</h3>
-        <ul>
-          <li><strong>30+ Hinglish and Self-Correction Tests:</strong> Multi-line RFQs, Devanagari specs, <code>nahi</code> reversals, and unseen phrasings parsed under 40 ms p95.</li>
-          <li><strong>ASTM and GST Precision:</strong> Validates <code>5.44 kg/m</code> pipe weights, <code>134 x 6m</code> bundling, and <code>18%</code> vs <code>5%</code> (HSN 4819) tax splits.</li>
-          <li><strong>HTTP 409 and Privacy Leak Guards:</strong> Proves stale (&gt;7d) copper, sub-MOQ, and floor-margin locks block dispatch and <code>factory_cost_inr</code> never leaks to Buyer exports.</li>
-        </ul>
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+        <h2>Why Wispr Flow Is Load-Bearing</h2>
+        <div class="m3-card m3-tonal-error">
+          <h3>Without Dictionary</h3>
+          <p><code>"SS 304"</code> mangles into <code>"as as 3 not 4"</code> and breaks SKU lookup.</p>
+        </div>
+        <div class="m3-card m3-tonal-primary">
+          <h3><code>wispr-setu-100.csv</code></h3>
+          <p>1-click headerless 100-term CSV export (under 60 chars/term) matching Wispr Desktop import specs.</p>
+        </div>
+        <div class="m3-card m3-tonal-secondary">
+          <h3>+42% Token Accuracy</h3>
+          <p>Teaches Wispr <code>SS 304</code>, <code>Sch 40</code>, <code>HSN 7306</code>, <code>Bhiwandi</code>, and <code>Chakan</code> cleanly.</p>
+        </div>
       </div>
     </div>
-
-    <div class="grid-4">
-      <div class="m3-card m3-tonal-low"><div class="kpi-label" style="color:var(--md-primary);">Test Suite</div><div class="kpi-val" style="font-size:25px;">51 Pytest</div><p>Plus TypeScript, Vitest, and Playwright checks</p></div>
-      <div class="m3-card m3-tonal-low"><div class="kpi-label" style="color:var(--md-primary);">Catalog Depth</div><div class="kpi-val" style="font-size:25px;">160 SKUs</div><p>4 verticals across 10 freight corridors</p></div>
-      <div class="m3-card m3-tonal-low"><div class="kpi-label" style="color:var(--md-primary);">Parser Latency</div><div class="kpi-val" style="font-size:25px;">&lt;40 ms p95</div><p>100% deterministic local SQLite FTS5</p></div>
-      <div class="m3-card m3-tonal-low"><div class="kpi-label" style="color:var(--md-primary);">Profit Guard</div><div class="kpi-val" style="font-size:25px;">HTTP 409</div><p>Zero silent margin or stale-cost commits</p></div>
-    </div>
   </div>
-
-  <footer class="footbar">
-    <span>Built cleanly inside a single container on port 3000 with zero external DB containers</span>
-    <span>Production Craft</span>
-  </footer>
+  <footer class="footbar"><span>Click the industry tabs in HTML preview to switch live Wispr comparison examples</span><span>Interactive Layout 4 of 4</span></footer>
 </section>
 
-<!-- SLIDE 8: DEPENDENCIES & FALLBACK PLAN -->
-<section class="slide">
+<section class="slide" data-title="11. Resilient Voice Architecture">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Section C: External Dependencies and Explicit Fallback Plan</span>
-    </div>
-    <span class="slide-pill">08 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Voice-First Architecture: Browser DSP and Fallback Chain</span></div>
+    <span class="slide-pill">11 / 16</span>
   </header>
-
   <div class="main">
-    <h2>Zero Single Point of Failure Under API Outages or Quota Caps</h2>
-    <div class="m3-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Dependency / Tool</th>
-            <th>Role in Setu</th>
-            <th>Cost / Failure Risk</th>
-            <th>Implemented Graceful Fallback</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Sarvam AI (<code>saaras:v4</code>)</strong></td>
-            <td>Primary Hinglish code-mix ASR (+ 48 B2B keyterms)</td>
-            <td>₹100 free credit ceiling, rate limits, or timeout</td>
-            <td>Automatic circuit-breaker failover: Groq <code>whisper-large-v3-turbo</code>, then Deepgram <code>nova-3</code>, then Local Deterministic Engine.</td>
-          </tr>
-          <tr>
-            <td><strong>Wispr Flow Desktop Pro</strong></td>
-            <td>Primary Windows desk voice input + 100-term CSV pack</td>
-            <td>User lacks Pro plan or container runs headless</td>
-            <td><code>New Quote</code> box accepts pasted IndiaMART or WhatsApp text, and 3 bundled 16 kHz WAV clips run the full flow.</td>
-          </tr>
-          <tr>
-            <td><strong>Browser <code>AudioWorkletNode</code></strong></td>
-            <td>In-app <code>Speak</code> mic capture with DSP normalization</td>
-            <td>Non-HTTPS runner IPs (<code>172.x.x.x:3000</code>) block mic</td>
-            <td><code>isSecureContext</code> guard disables mic with zero JS errors; denies keyless mic cleanly with clear guidance.</td>
-          </tr>
-          <tr>
-            <td><strong>LME Copper / Steel Spot Prices</strong></td>
-            <td>Underlying mill cost basis for quotes</td>
-            <td>12-day stale sheet causes negative margin sales</td>
-            <td><strong>Rate Check (<code>HTTP 409</code>)</strong> blocks dispatch on &gt;7d stale SKUs until updated via voice (<code>"cost 805 kar do"</code>) or Vault.</td>
-          </tr>
-        </tbody>
-      </table>
+    <h2>DSP-Normalized In-App Mic With 4-Layer Automatic Failover</h2>
+    <div class="m3-card" style="padding: 18px 22px;">
+      <svg viewBox="0 0 1120 135" width="100%" height="135" role="img" aria-label="Voice ASR fallback chain">
+        <rect x="8" y="16" width="248" height="102" rx="16" fill="#dce8ff" stroke="#93c5fd"/>
+        <text x="24" y="45" font-size="12.5" font-weight="800" fill="#1a56db">1. PRIMARY INDIC ASR</text>
+        <text x="24" y="72" font-size="16" font-weight="700" fill="#0a2d73">Sarvam saaras:v4</text>
+        <text x="24" y="96" font-size="12.5" fill="#0f3685">codemix + 48 B2B keyterms</text>
+
+        <polygon points="264,57 284,67 264,77" fill="#64748b"/>
+
+        <rect x="292" y="16" width="248" height="102" rx="16" fill="#eef3f9" stroke="#cbd5e1"/>
+        <text x="308" y="45" font-size="12.5" font-weight="800" fill="#121923">2. HALLUCINATION RESCUE</text>
+        <text x="308" y="72" font-size="16" font-weight="700" fill="#121923">Groq Whisper Turbo</text>
+        <text x="308" y="96" font-size="12.5" fill="#4a5768">Automatic fallback on error</text>
+
+        <polygon points="548,57 568,67 548,77" fill="#64748b"/>
+
+        <rect x="576" y="16" width="248" height="102" rx="16" fill="#eef3f9" stroke="#cbd5e1"/>
+        <text x="592" y="45" font-size="12.5" font-weight="800" fill="#121923">3. TERTIARY CLOUD</text>
+        <text x="592" y="72" font-size="16" font-weight="700" fill="#121923">Deepgram nova-3</text>
+        <text x="592" y="96" font-size="12.5" fill="#4a5768">Multilingual streaming backup</text>
+
+        <polygon points="832,57 852,67 832,77" fill="#64748b"/>
+
+        <rect x="860" y="16" width="250" height="102" rx="16" fill="#dcfce7" stroke="#86efac"/>
+        <text x="876" y="45" font-size="12.5" font-weight="800" fill="#15803d">4. KEYLESS DEFAULT</text>
+        <text x="876" y="72" font-size="16" font-weight="700" fill="#14532d">Local Engine + 3 WAVs</text>
+        <text x="876" y="96" font-size="12.5" fill="#164e2e">100% functional without keys</text>
+      </svg>
     </div>
-
-    <div class="m3-card m3-tonal-tertiary">
-      <h3>Keyless Judge Guarantee</h3>
-      <p>Even if 100% of external cloud voice APIs are unreachable or unkeyed, Setu boots cleanly on port 3000 and executes every quoting, math, Rate Check, and export workflow locally.</p>
-    </div>
-  </div>
-
-  <footer class="footbar">
-    <span>Answers HackOS Requirement (c): Voice tools, AI models, external services, and fallback contingency</span>
-    <span>Reliability and Fallbacks</span>
-  </footer>
-</section>
-
-<!-- SLIDE 9: UNIT ECONOMICS -->
-<section class="slide">
-  <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Business Viability: Audited COGS and SaaS Unit Economics</span>
-    </div>
-    <span class="slide-pill">09 / 10</span>
-  </header>
-
-  <div class="main">
-    <h2>Realistic 65% to 75% Gross Margin at ₹2,500 to ₹5,000 / Desk / Month</h2>
     <div class="grid-3">
-      <div class="m3-card">
-        <h3>Seat Usage Profile</h3>
-        <p><strong>40 to 80 RFQs / rep / day</strong> across inbound WhatsApp, IndiaMART BuyLeads, and phone callbacks (400 to 800 voice min/mo blended across Sarvam at ₹0.45 to ₹0.49/min and Deepgram at $0.0043 to $0.0058/min).</p>
-      </div>
-      <div class="m3-card m3-tonal-tertiary">
-        <h3>Honest Cloud COGS</h3>
-        <p><strong>~₹250 to ₹400 / rep / month</strong> (~₹750 to ₹1,600 / desk / mo for 3 to 5 seats). Deterministic copy-paste parses and SQLite math cost <strong>₹0</strong>; Wispr Pro runs BYO on Windows desks.</p>
-      </div>
-      <div class="m3-card m3-tonal-secondary">
-        <h3>B2B Desk SaaS Pricing</h3>
-        <p><strong>₹2,500 to ₹5,000 / desk / month</strong> yields <strong>~65% to 75%</strong> blended gross margin (5x to 10x higher ACV than retail kirana apps, anchored against ₹50K to ₹10L PO values).</p>
-      </div>
-    </div>
-
-    <div class="m3-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3>Unit Margin Split per 4-Rep SME Desk (₹4,000/mo SaaS Plan)</h3>
-        <span style="font-weight:800;color:var(--md-secondary);">~₹2,900 Gross Profit / Desk / Mo (~72%)</span>
-      </div>
-      <div class="meter-track">
-        <div class="meter-cogs"></div>
-        <div class="meter-margin"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--md-on-surface-variant);">
-        <span><strong>~28% Blended Cloud ASR COGS</strong> (~₹1,100/mo across 4 reps)</span>
-        <span><strong>~72% Software Gross Margin</strong> (0 LLM token bloat on pricing and math)</span>
-      </div>
+      <div class="m3-card m3-tonal-low"><h3>16 kHz AudioWorkletNode</h3><p>Downsamples native 44.1/48 kHz browser audio to 16 kHz PCM WAV without Web Speech API.</p></div>
+      <div class="m3-card m3-tonal-low"><h3>Quiet-Mic DSP Cleanup</h3><p>Live voice meter, peak normalization, silence trim, and playback preview before submitting.</p></div>
+      <div class="m3-card m3-tonal-low"><h3>3 Self-Hosted WAV Clips</h3><p>Judges test real noisy Hinglish audio in 1 click even in offline grading containers.</p></div>
     </div>
   </div>
-
-  <footer class="footbar">
-    <span>Zero hallucinated COGS assumptions · Verified against live Sarvam and Deepgram per-minute rates</span>
-    <span>SaaS Economics</span>
-  </footer>
+  <footer class="footbar"><span>Zero external CDN scripts · Graceful isSecureContext mic handling on HTTP grading IPs</span><span>Voice Reliability</span></footer>
 </section>
 
-<!-- SLIDE 10: LAUNCH PLAN -->
-<section class="slide">
+<section class="slide" data-title="12. Why Setu Wins vs Alternatives">
   <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark">S</div>
-      <span class="section-label">Section D: Concrete Launch and Distribution Strategy</span>
-    </div>
-    <span class="slide-pill">10 / 10</span>
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Defensibility: Structural Moat</span></div>
+    <span class="slide-pill">12 / 16</span>
   </header>
-
   <div class="main">
-    <h2>Cluster-First Launch: Taloja, Bhiwandi, and Chakan Industrial Desks</h2>
-    <div class="grid-2">
-      <div class="m3-card m3-tonal-primary">
-        <h3>Phase 1 (Weeks 1 to 4): 15 Cluster Design Partners</h3>
-        <ul>
-          <li><strong>Direct Cluster Wedge:</strong> Onboard 15 stainless-steel pipe and XLPE cable stockists in <strong>Mumbai (Taloja, Kalamboli, Bhiwandi)</strong> and <strong>Pune (Chakan, Bhosari)</strong>.</li>
-          <li><strong>Zero-Friction Setup:</strong> Import each distributor's live Excel mill rate sheet into their private local SQLite Cost Vault in under 15 minutes alongside Wispr Flow Desktop.</li>
-          <li><strong>Success Metric:</strong> Measure median BuyLead response drop (22 min down to under 20 sec) and saved margin from stale-rate Rate Check blocks.</li>
-        </ul>
-      </div>
-
-      <div class="m3-card m3-tonal-secondary">
-        <h3>Phase 2 (Months 2 to 6): Channel and Vertical Scale</h3>
-        <ul>
-          <li><strong>Tally Partner and Trade Associations:</strong> Distribute through regional Tally Prime resellers and steel, cable, and packaging merchant associations across <strong>Peenya (Bengaluru), Vapi, Morbi, and Coimbatore</strong>.</li>
-          <li><strong>Vertical Dictionary Packs:</strong> Ship turnkey 100-to-1,000-term Wispr CSV packs for Pharma Fittings, Solar EPC Fasteners, Polymers, and Corrugated Cartons.</li>
-          <li><strong>CSV / Tally Workflow Lock-In:</strong> Expand from RFQ quoting into one-click Tally Prime quotation-to-sales-order sync.</li>
-        </ul>
-      </div>
+    <h2>Why WhatsApp Bots, ERPs, and Kirana Khata Apps Cannot Do This</h2>
+    <div class="m3-table-wrap">
+      <table>
+        <thead><tr><th>Alternative</th><th>Current Behavior</th><th>Why It Fails SMEs</th><th>Setu Advantage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>WhatsApp Bots</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">AiSensy, BotReply, TailorTalk</span></td><td>Scripted greetings and basic FAQ webhooks.</td><td>Zero access to private fluctuating factory cost sheets.</td><td>Supplier-owned local SQLite Cost Vault stays on desk.</td></tr>
+          <tr><td><strong>Accounting ERPs</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">Tally Prime, Marg, Excel</span></td><td>Post-sale statutory invoicing and ledger entry.</td><td>25-min manual lookups lose the 5-min BuyLead race.</td><td>Wins the RFQ in &lt;15s, then exports Tally CSV.</td></tr>
+          <tr><td><strong>Kirana Udhaar Apps</strong><br><span style="font-size:12px;color:var(--md-on-surface-variant);">VoiceKhata, Khatabook</span></td><td>Micro-retail credit reminders on phones.</td><td>Low WTP (OkCredit &gt;₹400Cr loss) and no ASTM math.</td><td>GST-paying B2B wholesalers with ₹50K to ₹10L POs.</td></tr>
+        </tbody>
+      </table>
     </div>
+    <div class="m3-card m3-tonal-secondary">
+      <h3>Why Generic Voice-to-LLM Wrappers Fail B2B Quotes</h3>
+      <p>LLMs hallucinate steel weights and GST rates on 19% WER Indic speech. Setu keeps voice strictly for intent extraction while pricing, ASTM bundling, and HTTP 409 locks run deterministically.</p>
+    </div>
+  </div>
+  <footer class="footbar"><span>Zero overlap with Track 4 kirana udhaar clones</span><span>Competitive Defensibility</span></footer>
+</section>
 
-    <div class="m3-card m3-filled-primary" style="flex-direction:row;justify-content:space-between;align-items:center;">
-      <div>
-        <h3>Verify Setu Locally in 1 Command</h3>
-        <p>Run <code>docker compose up</code> and open <code>http://localhost:3000</code> to test bundled WAVs, Cost Vault, and Voice Pack with zero keys.</p>
+<section class="slide" data-title="13. Engineering & Test Proof">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Working Product: Verification & Boot Gate</span></div>
+    <span class="slide-pill">13 / 16</span>
+  </header>
+  <div class="main">
+    <h2>Single-Container Keyless Boot Verified Across 51 Backend Tests</h2>
+    <div class="grid-4">
+      <div class="m3-card m3-filled-primary"><div class="kpi-label">Backend Suite</div><div class="kpi-val">51 Pytest</div><p>Parser, ASTM math, 409 lock, and privacy leak tests.</p></div>
+      <div class="m3-card m3-tonal-primary"><div class="kpi-label">Catalog Seed</div><div class="kpi-val">160 SKUs</div><p>Auto-seeded on boot with 10 freight hubs.</p></div>
+      <div class="m3-card m3-tonal-low"><div class="kpi-label">Parser Speed</div><div class="kpi-val">&lt;40 ms</div><p>p95 SQLite FTS5 + Hinglish FSM lookup.</p></div>
+      <div class="m3-card m3-tonal-secondary"><div class="kpi-label">Startup Keys</div><div class="kpi-val">0 Needed</div><p>Boots cleanly with zero .env secrets.</p></div>
+    </div>
+    <div class="grid-2">
+      <div class="m3-card"><h3>Multi-Stage Single Container (Port 3000)</h3><p>Root <code>docker-compose.yml</code> builds React 18 TypeScript SPA + Python 3.12 FastAPI + SQLite WAL/FTS5 with zero external DB containers.</p></div>
+      <div class="m3-card"><h3>Frontend + End-to-End Verified</h3><p>Passes TypeScript strict build checks (<code>noEmit</code>), Vitest unit checks, Vite production bundle, and headless Playwright verification.</p></div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Built from scratch inside the Round 2 hackathon window</span><span>Engineering Proof</span></footer>
+</section>
+
+<section class="slide" data-title="14. Dependencies & Fallback Plan">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section C: External Dependencies and Fallback Plan</span></div>
+    <span class="slide-pill">14 / 16</span>
+  </header>
+  <div class="main">
+    <h2>What Happens When External APIs Get Costly or Stop Working</h2>
+    <div class="m3-table-wrap">
+      <table>
+        <thead><tr><th>External Service</th><th>Role</th><th>Cost / Outage Risk</th><th>Built-In Graceful Fallback</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sarvam AI (<code>saaras:v4</code>)</strong></td><td>Primary Indic Hinglish ASR</td><td>₹100 free limit or API timeout</td><td>Degrades automatically to Groq Whisper, Deepgram nova-3, then Local Engine.</td></tr>
+          <tr><td><strong>Wispr Flow Desktop Pro</strong></td><td>Primary Windows desk dictation</td><td>Rep lacks Pro or headless runner</td><td><code>New Quote</code> accepts pasted RFQs plus 3 bundled 16 kHz WAV clips.</td></tr>
+          <tr><td><strong>Browser <code>AudioWorklet</code></strong></td><td>Live <code>Speak</code> mic capture</td><td>HTTP runner IPs block getUserMedia</td><td><code>isSecureContext</code> guard avoids JS errors and defaults to Paste and WAVs.</td></tr>
+          <tr><td><strong>Commodity Spot Rates</strong></td><td>Copper / Stainless cost basis</td><td>Stale cost sheet causes loss</td><td><code>Rate Check (HTTP 409)</code> locks dispatch when cost age exceeds 7 days.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="m3-card m3-tonal-tertiary">
+      <h3>100% Keyless Judge Guarantee</h3>
+      <p>If every external voice API is disabled or unkeyed, Setu still starts on port 3000 and completes quoting, ASTM math, Rate Check, and exports locally.</p>
+    </div>
+  </div>
+  <footer class="footbar"><span>Explicitly covers HackOS Requirement (c): dependencies, cost caps, and fallbacks</span><span>Resilience</span></footer>
+</section>
+
+<section class="slide" data-title="15. Unit Economics & Margin">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Business Viability: Audited Unit Economics</span></div>
+    <span class="slide-pill">15 / 16</span>
+  </header>
+  <div class="main">
+    <h2>~72% Gross Margin at ₹2,500 to ₹5,000 / Desk / Month</h2>
+    <div class="grid-3">
+      <div class="m3-card"><h3>Usage Volume</h3><p>40 to 80 RFQs/rep/day (400 to 800 voice min/mo across Sarvam ₹0.45 to ₹0.49/min and Deepgram $0.0043 to $0.0058/min).</p></div>
+      <div class="m3-card m3-tonal-tertiary"><h3>Audited Cloud COGS</h3><p><strong>~₹250 to ₹400/rep/mo</strong> (~₹750 to ₹1,600/desk/mo). Paste parses cost ₹0 and Wispr Pro runs BYO.</p></div>
+      <div class="m3-card m3-tonal-secondary"><h3>Desk SaaS Pricing</h3><p><strong>₹2,500 to ₹5,000/desk/mo</strong> yields 5x to 10x higher ACV than retail apps with ~65% to 75% gross margin.</p></div>
+    </div>
+    <div class="m3-card" style="padding: 20px 24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>4-Rep SME Desk Breakdown (₹4,000/mo Plan)</h3>
+        <span style="font-weight:800;font-size:17px;color:var(--md-secondary);">~₹2,900 Gross Profit / Desk / Mo (~72%)</span>
       </div>
-      <div style="text-align:right;">
-        <div style="font-size:18px;font-weight:800;color:#ffffff;">Setu Team</div>
-        <div style="font-size:13px;color:#dce8ff;">Scaler x Wispr Flow · Bengaluru Finale Ready</div>
+      <div class="meter-track"><div class="meter-cogs"></div><div class="meter-margin"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--md-on-surface-variant);">
+        <span><strong>~28% Blended Cloud ASR COGS</strong> (~₹1,100/mo)</span>
+        <span><strong>~72% Software Gross Margin</strong> (0 LLM token bloat on math)</span>
       </div>
     </div>
   </div>
+  <footer class="footbar"><span>Honest per-minute API math with zero artificial micro-COGS assumptions</span><span>Unit Economics</span></footer>
+</section>
 
-  <footer class="footbar">
-    <span>Answers HackOS Requirement (d): Concrete launch plan to reach first users and scale</span>
-    <span>Go-To-Market</span>
-  </footer>
+<section class="slide" data-title="16. Launch Plan & GTM">
+  <header class="topbar">
+    <div class="brand-lockup"><div class="brand-mark">S</div><span class="section-label">Section D: Concrete Launch and Distribution Strategy</span></div>
+    <span class="slide-pill">16 / 16</span>
+  </header>
+  <div class="main">
+    <h2>Cluster-First Launch: Taloja, Bhiwandi, and Chakan Sales Desks</h2>
+    <div class="grid-2">
+      <div class="m3-card m3-tonal-primary">
+        <div class="step-badge">1</div>
+        <h3>Weeks 1 to 4: 15 Cluster Design Partners</h3>
+        <ul>
+          <li>Onboard 15 stainless-steel pipe and XLPE cable stockists in <strong>Mumbai (Taloja, Kalamboli, Bhiwandi)</strong> and <strong>Pune (Chakan, Bhosari)</strong>.</li>
+          <li>Import each partner's Excel mill rate matrix into their private local SQLite Cost Vault in under 15 minutes.</li>
+          <li>Track median quote turnaround drop (22 min down to under 20s) and blocked stale-rate leakage.</li>
+        </ul>
+      </div>
+      <div class="m3-card m3-tonal-secondary">
+        <div class="step-badge" style="background:var(--md-secondary);">2</div>
+        <h3>Months 2 to 6: Tally Channel and Clusters</h3>
+        <ul>
+          <li>Partner with regional Tally Prime resellers and steel, cable, and packaging merchant associations in <strong>Peenya, Vapi, Morbi, and Coimbatore</strong>.</li>
+          <li>Ship vertical 100-to-1,000-term Wispr CSV packs for Pharma Fittings, Fasteners, Polymers, and Packaging.</li>
+          <li>Expand from RFQ quoting into one-click Tally Prime quotation-to-sales-order sync.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="m3-card m3-filled-primary" style="flex-direction:row;justify-content:space-between;align-items:center;">
+      <div><h3>Try Setu Live in 1 Command</h3><p>Run <code>docker compose up</code> and open <code>http://localhost:3000</code> with zero API keys.</p></div>
+      <div style="text-align:right;"><div style="font-size:18px;font-weight:800;">Setu Team</div><div style="font-size:13px;color:#dce8ff;">Scaler x Wispr Flow · Round 2</div></div>
+    </div>
+  </div>
+  <footer class="footbar"><span>Explicitly covers HackOS Requirement (d): launch plan and distribution</span><span>Go-To-Market</span></footer>
 </section>
 
 </main>
 
 <nav class="deck-nav" aria-label="Slide navigation">
   <button type="button" id="prevBtn">Prev</button>
-  <span id="navStatus">1 / 10</span>
+  <span id="navStatus">1 / 16</span>
   <button type="button" id="nextBtn">Next</button>
+  <button type="button" id="ovBtn" class="primary">Grid (G)</button>
 </nav>
+
+<div class="overview-overlay" id="ovOverlay" role="dialog" aria-label="Slide overview">
+  <div class="overview-panel" id="ovPanel"></div>
+</div>
 
 <script>
   (() => {
     const slides = Array.from(document.querySelectorAll('.slide'));
     const status = document.getElementById('navStatus');
+    const ovOverlay = document.getElementById('ovOverlay');
+    const ovPanel = document.getElementById('ovPanel');
     let idx = 0;
 
     function go(next) {
@@ -1060,14 +1210,67 @@
       status.textContent = `${idx + 1} / ${slides.length}`;
     }
 
+    slides.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ov-item';
+      btn.textContent = s.dataset.title || `Slide ${i + 1}`;
+      btn.addEventListener('click', () => {
+        ovOverlay.classList.remove('open');
+        go(i);
+      });
+      ovPanel.appendChild(btn);
+    });
+
+    const cmps = [
+      {
+        raw: '"as as 3 not 4 pipe shedule forty 500 not 800 metre bhivandi delivery 18 percent GST inclusive"',
+        clean: '"SS 304 pipe chahiye 2 inch Sch 40, 500 nahi 800 meter, Bhiwandi delivery, 18% GST inclusive"',
+        errs: ['304 becomes 3 not 4', 'Sch 40 broken', 'bhivandi typo'],
+        delta: '+42% token accuracy'
+      },
+      {
+        raw: '"poly cap 4 core 16 square mm XLPE armored cable 3 coil chakan pune stale rate"',
+        clean: '"Polycab 4 Core 16 sqmm XLPE Armoured cable 3 coil, Chakan Pune"',
+        errs: ['Polycab split', 'sqmm mangled', 'chakan lowercased'],
+        delta: '100% HSN 8544 match'
+      },
+      {
+        raw: '"5 ply Kraft box HS code 48 19 2000 piece Vapi 5 percent GST"',
+        clean: '"5-Ply Corrugated box HSN 4819, 2000 pcs, Vapi delivery, 5% GST"',
+        errs: ['5-Ply broken', 'HSN 4819 split', 'Vapi delivery missed'],
+        delta: 'Zero 18% over-tax error'
+      }
+    ];
+
+    const tabs = document.querySelectorAll('#wisprTabs .tab-pill');
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.classList.remove('active'));
+        t.classList.add('active');
+        const c = cmps[Number(t.dataset.cmp)];
+        document.getElementById('cmpRaw').textContent = c.raw;
+        document.getElementById('cmpClean').textContent = c.clean;
+        document.getElementById('cmpDelta').textContent = c.delta;
+        const errsEl = document.getElementById('cmpErrs');
+        errsEl.innerHTML = c.errs.map((e) => `<span class="m3-chip chip-error">${e}</span>`).join('');
+      });
+    });
+
     document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1));
     document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1));
+    document.getElementById('ovBtn').addEventListener('click', () => ovOverlay.classList.toggle('open'));
+    ovOverlay.addEventListener('click', (e) => { if (e.target === ovOverlay) ovOverlay.classList.remove('open'); });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === 'g' || e.key === 'G') {
+        ovOverlay.classList.toggle('open');
+      } else if (e.key === 'Escape') {
+        ovOverlay.classList.remove('open');
+      } else if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
         e.preventDefault();
         go(idx + 1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+      } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
         e.preventDefault();
         go(idx - 1);
       }
